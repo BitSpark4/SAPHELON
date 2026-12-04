@@ -25,8 +25,8 @@
 }
 
 .sectionHeader {
-  margin-bottom: 56px;
-  max-width: 680px;
+  margin-bottom: 48px;
+  max-width: 720px;
 }
 
 .sectionOverline {
@@ -57,7 +57,7 @@
   transition: color 0.25s ease;
 }
 
-/* Service Registry Cards */
+/* Service Registry Cards (Core 01-04) */
 .servicesStack {
   display: flex;
   flex-direction: column;
@@ -116,12 +116,12 @@
 .cardNumber {
   font-size: 13.5px;
   font-weight: var(--font-weight-extrabold);
-  color: #FFFFFF;
-  background: rgba(11, 16, 32, 0.8);
+  color: var(--brand-white);
+  background: var(--color-badge-dark-bg, rgba(11, 16, 32, 0.85));
   backdrop-filter: blur(8px);
   padding: 4px 10px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--color-card-border);
   letter-spacing: 0.08em;
 }
 
@@ -174,10 +174,132 @@
   transition: color 0.25s ease;
 }
 
+/* 3-Card Supporting Services Row */
+.supportingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.supportingCard {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-2xl);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  transition: transform var(--transition-normal), border-color var(--transition-normal), background-color 0.25s ease;
+}
+
+.supportingCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-saphelon-blue);
+}
+
+.supportingCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.supportingCardNumber {
+  font-size: 13px;
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-highlight);
+  background: var(--color-section-alt-bg);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-card-border);
+  letter-spacing: 0.08em;
+}
+
+.supportingCardTitle {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+.supportingCardText {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+/* Specialised CSV Band */
+.specialisedBand {
+  background: var(--color-card-bg);
+  border: 1px solid var(--brand-saphelon-blue);
+  border-radius: var(--radius-2xl);
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 40px;
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.08);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.specialisedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  color: var(--brand-saphelon-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--color-section-alt-bg);
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-card-border);
+  margin-bottom: 12px;
+}
+
+.specialisedTitle {
+  font-size: 26px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0 0 12px 0;
+}
+
+.specialisedText {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0 0 20px 0;
+}
+
+.specialisedScopeNotice {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-card-border);
+}
+
+.specialisedRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--color-section-alt-bg);
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-card-border);
+}
+
 /* Where to Start Matrix */
 .matrixGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
 }
 
@@ -185,7 +307,7 @@
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-xl);
-  padding: 28px 24px;
+  padding: 26px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -203,10 +325,11 @@
   line-height: 1.5;
   color: var(--color-text-secondary);
   transition: color 0.25s ease;
+  margin: 0;
 }
 
 .matrixLink {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-highlight);
   text-decoration: none;
@@ -292,6 +415,15 @@
   .cardImageCol {
     max-height: 260px;
     aspect-ratio: 16 / 9;
+  }
+
+  .supportingGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .specialisedBand {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
   }
 }
 

@@ -15,7 +15,7 @@ export const ABOUT_CONTENT = {
   },
   overview: {
     title: 'Who We Are',
-    p1: 'Saphelon Lab Private Limited is a Pune-based company focused on industrial technology and digital solutions. Our services span industrial automation, IIoT (Industrial Internet of Things) and Industry 4.0, AI and software solutions, complemented by Computer System Validation capabilities for pharmaceutical environments.',
+    p1: 'Saphelon Labs Private Limited is a Pune-based company focused on industrial technology and digital solutions. Our services span industrial automation, IIoT (Industrial Internet of Things) and Industry 4.0, AI and software solutions, complemented by Computer System Validation capabilities for pharmaceutical environments.',
     p2: 'We believe successful technology starts with understanding how a business operates. By connecting technical requirements with operational priorities, we aim to build solutions that are relevant, usable and aligned with your objectives.',
   },
   missionVision: {
@@ -73,7 +73,23 @@ export const ABOUT_CONTENT = {
   leadership: {
     title: 'Leadership',
     p: "SAPHELON's leadership focuses on developing practical engineering and technology solutions, building long-term customer relationships and creating a foundation for sustainable growth.",
-    showFounderCards: false, // Rule: no person names or photos; flag enables future profiles
+    showFounderCards: true,
+    founders: [
+      {
+        name: 'Rakesh Jaiswal',
+        title: 'Founder & CEO',
+        role: 'Director, Business & Client Relations',
+        experience: '',
+        linkedin: '',
+      },
+      {
+        name: 'Vishal Bhurke',
+        title: 'Co-Founder & COO',
+        role: 'Director, Operations & Delivery',
+        experience: '',
+        linkedin: '',
+      },
+    ],
   },
   cta: {
     heading: "Let's Build the Right Solution for Your Business.",

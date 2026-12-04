@@ -62,6 +62,20 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       <span className={styles.infoValue}>{details.company}</span>
                     </div>
 
+                    {details.cin && (
+                      <div className={styles.infoItem}>
+                        <span className={styles.infoLabel}>CIN</span>
+                        <span className={styles.infoValue}>{details.cin}</span>
+                      </div>
+                    )}
+
+                    {details.registeredOffice && (
+                      <div className={styles.infoItem}>
+                        <span className={styles.infoLabel}>Registered Office</span>
+                        <span className={styles.infoValue}>{details.registeredOffice}</span>
+                      </div>
+                    )}
+
                     <div className={styles.infoItem}>
                       <span className={styles.infoLabel}>Location</span>
                       <span className={styles.infoValue}>{details.location}</span>

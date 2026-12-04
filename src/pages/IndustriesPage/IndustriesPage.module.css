@@ -20,62 +20,92 @@
 .sectorList {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 88px;
 }
 
-.sectorCard {
+/* Alternating 2-Column Split Block */
+.sectorBlock {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 56px;
+  align-items: center;
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-2xl);
-  padding: 44px 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  transition: border-color var(--transition-normal);
+  border-radius: var(--radius-3xl);
+  padding: 44px;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-normal), background-color 0.25s ease;
 }
 
-.sectorCard:hover {
+.sectorBlock:hover {
   border-color: var(--brand-saphelon-blue);
 }
 
-.sectorImageBanner {
+.sectorBlockReversed {
+  grid-template-columns: 1.08fr 1fr;
+}
+
+.sectorBlockReversed .visualCol {
+  order: 2;
+}
+
+.sectorBlockReversed .textCol {
+  order: 1;
+}
+
+/* Visual Column Container */
+.visualCol {
   position: relative;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-2xl);
   overflow: hidden;
   border: 1px solid var(--color-card-border);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-  max-height: 280px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
   background: var(--color-section-alt-bg);
+  aspect-ratio: 16 / 11;
+  display: flex;
 }
 
 .sectorImg {
   width: 100%;
   height: 100%;
-  max-height: 280px;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.sectorCard:hover .sectorImg {
-  transform: scale(1.025);
+.sectorBlock:hover .sectorImg {
+  transform: scale(1.035);
 }
 
-.sectorImageBadge {
+.imageScrim {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(7, 11, 24, 0.65) 100%);
+  pointer-events: none;
+}
+
+:global([data-theme='mist']) .imageScrim {
+  background: linear-gradient(180deg, transparent 50%, rgba(11, 16, 32, 0.4) 100%);
+}
+
+.sectorBadge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(11, 16, 32, 0.82);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 6px 14px;
-  border-radius: 9999px;
-  font-size: 12px;
+  background: rgba(11, 16, 32, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
   font-weight: var(--font-weight-semibold);
-  color: #FFFFFF;
+  color: var(--brand-white);
+  max-width: calc(100% - 32px);
 }
 
 .badgeDot {
@@ -84,106 +114,108 @@
   border-radius: 50%;
   background-color: var(--brand-clarity-cyan);
   box-shadow: 0 0 8px var(--brand-clarity-cyan);
+  flex-shrink: 0;
+}
+
+/* Text Column */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
 .sectorHeader {
-  border-bottom: 1px solid var(--color-card-border);
-  padding-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectorIndex {
+  font-size: var(--font-size-overline);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-overline);
+  color: var(--color-text-highlight);
+  text-transform: uppercase;
+  transition: color 0.25s ease;
 }
 
 .sectorTitle {
-  font-size: 26px;
+  font-size: clamp(24px, 2.5vw, 32px);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
-  margin: 0 0 10px 0;
-}
-
-.sectorIntro {
-  font-size: var(--font-size-body-md);
-  line-height: var(--line-height-body);
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
-.columnsGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 36px;
-}
-
-.columnBox {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.columnHeading {
-  font-size: 16px;
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-highlight);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-tight);
   margin: 0;
   transition: color 0.25s ease;
 }
 
-.bulletList {
+.sectorIntro {
+  font-size: 16px;
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+/* 4 Capabilities List */
+.capabilitiesList {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
-.bulletItem {
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
+.capabilityItem {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
   transition: color 0.25s ease;
 }
 
-.bulletIcon {
+.capabilityIcon {
   color: var(--color-text-highlight);
   font-weight: bold;
   flex-shrink: 0;
   margin-top: 1px;
+  font-size: 14px;
   transition: color 0.25s ease;
 }
 
-.servicesBar {
+.capabilityBold {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-right: 4px;
+  transition: color 0.25s ease;
+}
+
+/* Capability Pill Badges */
+.pillsRow {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding-top: 16px;
+  padding-top: 18px;
   border-top: 1px solid var(--color-card-border);
 }
 
-.servicesLabel {
-  font-size: 13px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-right: 4px;
-}
-
-.serviceChip {
+.pillBadge {
   font-size: 12.5px;
-  font-weight: var(--font-weight-medium);
-  padding: 4px 12px;
+  font-weight: var(--font-weight-semibold);
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   background: var(--color-section-alt-bg);
   color: var(--color-text-primary);
   border: 1px solid var(--color-card-border);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-/* CTA */
+/* Closing CTA */
 .ctaSection {
   padding: var(--spacing-cta-y) 0;
   background: var(--color-cta-bg);
@@ -219,14 +251,28 @@
   margin: 0;
 }
 
-@media (max-width: 860px) {
-  .columnsGrid {
+@media (max-width: 960px) {
+  .sectorBlock,
+  .sectorBlockReversed {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 32px;
+    padding: 32px 24px;
   }
 
-  .sectorCard {
-    padding: 32px 24px;
+  .sectorBlockReversed .visualCol {
+    order: 0;
+  }
+
+  .sectorBlockReversed .textCol {
+    order: 1;
+  }
+
+  .visualCol {
+    aspect-ratio: 16 / 10;
+  }
+
+  .sectorList {
+    gap: 48px;
   }
 
   .container {

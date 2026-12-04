@@ -1,7 +1,9 @@
 /**
  * AboutPage route component rendering the full company story, values,
  * mark geometry, and operational principles.
- * Source: SAPHELON-Content-Master.md Section 2.
+ * Features a split-screen Company Overview pairing an engineering visual
+ * with Who We Are, Mission, and Vision. Leadership remains strictly text-only.
+ * Source: SAPHELON-Content-Master.md Section 2 and Phase 1 Scope-Locked Upgrades.
  */
 
 import React from 'react';
@@ -25,7 +27,7 @@ export interface AboutPageProps {
 
 export const AboutPage: React.FC<AboutPageProps> = ({
   theme = 'contour',
-  setTheme = () => {},
+  setTheme = () => { },
 }) => {
   const { hero, overview, missionVision, values, nameAndMark, principles, leadership, cta } =
     ABOUT_CONTENT;
@@ -49,22 +51,30 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           subtitle={hero.subtitle}
         />
 
-        {/* 2. Who We Are */}
+        {/* 2. Split-Screen Company Overview: Visual + Who We Are + Mission & Vision */}
         <section className={styles.section}>
           <div className={styles.container}>
-            <div className={styles.overviewGrid}>
-              <div className={styles.overviewText}>
-                <div className={styles.sectionHeader}>
-                  <div className={styles.sectionOverline}>OVERVIEW</div>
-                  <h2 className={styles.sectionTitle}>{overview.title}</h2>
+            <div className={styles.overviewSplitGrid}>
+              {/* Left Column: Engineering Visual & Highlights */}
+              <div className={styles.visualColumn}>
+                <div className={styles.overviewImageWrap}>
+                  <img
+                    src="/images/about-team-collaboration.jpg"
+                    alt="SAPHELON cross-disciplinary engineers collaborating in Pune lab on automation and software architectures"
+                    className={styles.overviewImg}
+                    loading="lazy"
+                  />
+                  <div className={styles.imageScrim} />
+                  <div className={styles.visualBadge}>
+                    <span className={styles.badgeDot} />
+                    <span>Pune Engineering & Technology Lab</span>
+                  </div>
                 </div>
-                <p className={styles.bodyText}>{overview.p1}</p>
-                <p className={styles.bodyText}>{overview.p2}</p>
 
                 <div className={styles.highlightsRow}>
                   <div className={styles.highlightPill}>
-                    <span className={styles.highlightNum}>5+</span>
-                    <span className={styles.highlightLabel}>Core Disciplines</span>
+                    <span className={styles.highlightNum}>8 Services</span>
+                    <span className={styles.highlightLabel}>4 Domains</span>
                   </div>
                   <div className={styles.highlightPill}>
                     <span className={styles.highlightNum}>Pune</span>
@@ -72,44 +82,39 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </div>
                   <div className={styles.highlightPill}>
                     <span className={styles.highlightNum}>GAMP 5</span>
-                    <span className={styles.highlightLabel}>Validation Rigor</span>
+                    <span className={styles.highlightLabel}>Aligned Validation Support</span>
                   </div>
                 </div>
               </div>
 
-              <div className={styles.overviewImageWrap}>
-                <img
-                  src="/images/about-team-collaboration.jpg"
-                  alt="SAPHELON engineering team gathered in modern tech office analyzing system schematics"
-                  className={styles.overviewImg}
-                  loading="lazy"
-                />
-                <div className={styles.overviewCaption}>
-                  <strong>Engineering Confidence:</strong> Cross-disciplinary engineers collaborating in our lab on plant floor automation, edge connectivity, and enterprise software.
+              {/* Right Column: Who We Are narrative & Mission/Vision */}
+              <div className={styles.contentColumn}>
+                <div className={styles.sectionHeader}>
+                  <div className={styles.sectionOverline}>COMPANY OVERVIEW</div>
+                  <h2 className={styles.sectionTitle}>{overview.title}</h2>
+                </div>
+
+                <p className={styles.bodyText}>{overview.p1}</p>
+                <p className={styles.bodyText}>{overview.p2}</p>
+
+                {/* Integrated Mission & Vision */}
+                <div className={styles.missionVisionContainer}>
+                  <div className={styles.missionCard}>
+                    <span className={styles.cardLabel}>{missionVision.mission.label}</span>
+                    <p className={styles.cardText}>{missionVision.mission.text}</p>
+                  </div>
+                  <div className={styles.visionCard}>
+                    <span className={styles.cardLabel}>{missionVision.vision.label}</span>
+                    <p className={styles.cardText}>{missionVision.vision.text}</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3. Mission & Vision */}
+        {/* 3. Values (What We Stand For) */}
         <section className={styles.altSection}>
-          <div className={styles.container}>
-            <div className={styles.missionVisionGrid}>
-              <div className={styles.missionCard}>
-                <span className={styles.cardLabel}>{missionVision.mission.label}</span>
-                <p className={styles.cardText}>{missionVision.mission.text}</p>
-              </div>
-              <div className={styles.visionCard}>
-                <span className={styles.cardLabel}>{missionVision.vision.label}</span>
-                <p className={styles.cardText}>{missionVision.vision.text}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Values (What We Stand For) */}
-        <section className={styles.section}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
               <div className={styles.sectionOverline}>OUR VALUES</div>
@@ -127,8 +132,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
         </section>
 
-        {/* 5. The Name and The Mark */}
-        <section className={styles.altSection}>
+        {/* 4. The Name and The Mark */}
+        <section className={styles.section}>
           <div className={styles.container}>
             <div className={styles.markLayout}>
               <div>
@@ -148,8 +153,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </div>
         </section>
 
-        {/* 6. How We Work & Leadership */}
-        <section className={styles.section}>
+        {/* 5. How We Work & Leadership (Strictly Text-Only) */}
+        <section className={styles.altSection}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
               <div className={styles.sectionOverline}>METHODOLOGY</div>
@@ -168,6 +173,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </Link>
             </div>
 
+            {/* Leadership */}
             <div className={styles.leadershipBox}>
               <h3 className={styles.sectionTitle} style={{ fontSize: '22px' }}>
                 {leadership.title}
@@ -175,11 +181,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <p className={styles.bodyText} style={{ margin: 0 }}>
                 {leadership.p}
               </p>
+
+              {leadership.showFounderCards && leadership.founders && (
+                <div className={styles.foundersGrid}>
+                  {leadership.founders.map((founder) => (
+                    <div key={founder.name} className={styles.founderCard}>
+                      <h4 className={styles.founderName}>{founder.name}</h4>
+                      <p className={styles.founderTitle}>{founder.title}</p>
+                      <p className={styles.founderRole}>{founder.role}</p>
+                      {founder.experience ? (
+                        <p className={styles.founderExp}>{founder.experience}</p>
+                      ) : null}
+                      {founder.linkedin ? (
+                        <a
+                          href={founder.linkedin}
+                          className={styles.founderLinkedin}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          LinkedIn Profile →
+                        </a>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </section>
 
-        {/* 7. Closing CTA */}
+        {/* 6. Closing CTA */}
         <section className={styles.ctaSection}>
           <div className={styles.ctaContainer}>
             <h2 className={styles.ctaTitle}>{cta.heading}</h2>

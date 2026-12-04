@@ -87,32 +87,50 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(
                       </span>
                     </NavLink>
 
-                    {/* Services Dropdown Menu */}
-                    <div className={styles.dropdownMenu} role="menu">
-                      {SERVICES_DROPDOWN_ITEMS.map((item) => (
-                        <React.Fragment key={item.slug}>
-                          {item.isSpecialised && (
-                            <div className={styles.dropdownDivider} />
-                          )}
-                          <Link
-                            to={item.href}
-                            className={styles.dropdownItem}
-                            role="menuitem"
-                          >
-                            <span className={styles.dropdownItemTitle}>
-                              {item.name}
-                            </span>
-                          </Link>
-                        </React.Fragment>
-                      ))}
+                    {/* Dropdown Menu */}
+                    <div
+                      className={cn(
+                        styles.dropdownMenu,
+                        link.label === 'Services' && styles.dropdownMenuServices
+                      )}
+                      role="menu"
+                    >
+                      {link.label === 'Services' ? (
+                        <>
+                          <div className={styles.dropdownCategoryHeader}>Core Services</div>
+                          {SERVICES_DROPDOWN_ITEMS.filter((i) => i.category === 'core').map((item) => (
+                            <Link key={item.slug} to={item.href} className={styles.dropdownItem} role="menuitem">
+                              <span className={styles.dropdownItemTitle}>{item.name}</span>
+                            </Link>
+                          ))}
 
-                      <Link
-                        to={ROUTES.services}
-                        className={styles.viewAllServicesLink}
-                        role="menuitem"
-                      >
-                        Explore All Services →
-                      </Link>
+                          <div className={styles.dropdownDivider} />
+                          <div className={styles.dropdownCategoryHeader}>Supporting Services</div>
+                          {SERVICES_DROPDOWN_ITEMS.filter((i) => i.category === 'supporting').map((item) => (
+                            <Link key={item.slug} to={item.href} className={styles.dropdownItem} role="menuitem">
+                              <span className={styles.dropdownItemTitle}>{item.name}</span>
+                            </Link>
+                          ))}
+
+                          <div className={styles.dropdownDivider} />
+                          <div className={styles.dropdownCategoryHeader}>Specialised</div>
+                          {SERVICES_DROPDOWN_ITEMS.filter((i) => i.category === 'specialised').map((item) => (
+                            <Link key={item.slug} to={item.href} className={styles.dropdownItem} role="menuitem">
+                              <span className={styles.dropdownItemTitle}>{item.name}</span>
+                            </Link>
+                          ))}
+
+                          <Link to={ROUTES.services} className={styles.viewAllServicesLink} role="menuitem">
+                            Explore All Services →
+                          </Link>
+                        </>
+                      ) : (
+                        link.dropdown.map((item) => (
+                          <Link key={item.name} to={item.href} className={styles.dropdownItem} role="menuitem">
+                            <span className={styles.dropdownItemTitle}>{item.name}</span>
+                          </Link>
+                        ))
+                      )}
                     </div>
                   </li>
                 );
@@ -180,8 +198,8 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(
 
                 {link.dropdown && (
                   <ul className={styles.mobileSubmenu}>
-                    {SERVICES_DROPDOWN_ITEMS.map((sub) => (
-                      <li key={sub.slug}>
+                    {link.dropdown.map((sub) => (
+                      <li key={sub.name}>
                         <NavLink
                           to={sub.href}
                           className={({ isActive }) =>

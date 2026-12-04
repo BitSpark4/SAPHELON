@@ -1,7 +1,7 @@
 /**
- * IndustriesPage route component rendering sector profiles, operational challenges,
- * and service alignments for pharmaceuticals, manufacturing, engineering, and digital businesses.
- * Source: SAPHELON-Content-Master.md Section 9.
+ * IndustriesPage route component rendering alternating 2-column split blocks
+ * across 6 target industrial sectors.
+ * Source: SAPHELON-Content-Master.md Section 9 and Phase 1 Scope-Locked Upgrades.
  */
 
 import React from 'react';
@@ -14,25 +14,13 @@ import {
   ThemeSwitcher,
 } from '../../components';
 import { INDUSTRIES_CONTENT, ROUTES } from '../../constants';
+import { cn } from '../../utils';
 import type { ThemeMode } from '../../types';
 
 export interface IndustriesPageProps {
   theme?: ThemeMode;
   setTheme?: (theme: ThemeMode) => void;
 }
-
-const SECTOR_IMAGES: Record<string, { src: string; alt: string; badge: string }> = {
-  pharma: {
-    src: '/images/pharma-csv-facility.jpg',
-    alt: 'Pharmaceutical validation cleanroom and automated packaging facility',
-    badge: 'Regulated Cleanroom & CSV Facility',
-  },
-  'heavy-engineering': {
-    src: '/images/iiot-smart-factory.jpg',
-    alt: 'Smart factory robotic automation cell and IIoT sensor telemetry',
-    badge: 'Industry 4.0 Discrete Manufacturing Cell',
-  },
-};
 
 export const IndustriesPage: React.FC<IndustriesPageProps> = ({
   theme = 'contour',
@@ -59,71 +47,76 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
           subtitle={hero.subtitle}
         />
 
-        {/* 2. Sector Deep Dives */}
+        {/* 2. Alternating Sector Deep Dives (6 Sectors) */}
         <section className={styles.section}>
           <div className={styles.container}>
             <div className={styles.sectorList}>
-              {sectors.map((sector) => (
-                <article key={sector.id} className={styles.sectorCard}>
-                  {SECTOR_IMAGES[sector.id] && (
-                    <div className={styles.sectorImageBanner}>
+              {sectors.map((sector, index) => {
+                // Alternating layout: even index = Image Left / Content Right; odd index = Content Left / Image Right
+                const isReversed = index % 2 !== 0;
+
+                return (
+                  <article
+                    key={sector.id}
+                    className={cn(
+                      styles.sectorBlock,
+                      isReversed && styles.sectorBlockReversed
+                    )}
+                  >
+                    {/* Visual Column */}
+                    <div className={styles.visualCol}>
                       <img
-                        src={SECTOR_IMAGES[sector.id].src}
-                        alt={SECTOR_IMAGES[sector.id].alt}
+                        src={sector.imageUrl}
+                        alt={sector.imageAlt}
                         className={styles.sectorImg}
                         loading="lazy"
                       />
-                      <div className={styles.sectorImageBadge}>
+                      <div className={styles.imageScrim} />
+                      <div className={styles.sectorBadge}>
                         <span className={styles.badgeDot} />
-                        <span>{SECTOR_IMAGES[sector.id].badge}</span>
+                        <span>{sector.badge}</span>
                       </div>
                     </div>
-                  )}
 
-                  <div className={styles.sectorHeader}>
-                    <h2 className={styles.sectorTitle}>{sector.title}</h2>
-                    <p className={styles.sectorIntro}>{sector.intro}</p>
-                  </div>
+                    {/* Content Column */}
+                    <div className={styles.textCol}>
+                      <div className={styles.sectorHeader}>
+                        <div className={styles.sectorIndex}>
+                          SECTOR {String(index + 1).padStart(2, '0')}
+                        </div>
+                        <h2 className={styles.sectorTitle}>{sector.title}</h2>
+                        <p className={styles.sectorIntro}>{sector.intro}</p>
+                      </div>
 
-                  <div className={styles.columnsGrid}>
-                    {/* Common Challenges */}
-                    <div className={styles.columnBox}>
-                      <h3 className={styles.columnHeading}>Common Challenges</h3>
-                      <ul className={styles.bulletList}>
-                        {sector.challenges.map((ch, idx) => (
-                          <li key={idx} className={styles.bulletItem}>
-                            <span className={styles.bulletIcon} aria-hidden="true">✕</span>
-                            <span>{ch}</span>
+                      {/* 4 Capabilities with Bold Lead-ins */}
+                      <ul className={styles.capabilitiesList}>
+                        {sector.capabilities.map((cap, cIdx) => (
+                          <li key={cIdx} className={styles.capabilityItem}>
+                            <span className={styles.capabilityIcon} aria-hidden="true">
+                              ✓
+                            </span>
+                            <span>
+                              <strong className={styles.capabilityBold}>
+                                {cap.boldTitle}:
+                              </strong>
+                              {cap.description}
+                            </span>
                           </li>
                         ))}
                       </ul>
-                    </div>
 
-                    {/* How We Help */}
-                    <div className={styles.columnBox}>
-                      <h3 className={styles.columnHeading}>How SAPHELON Helps</h3>
-                      <ul className={styles.bulletList}>
-                        {sector.howWeHelp.map((help, idx) => (
-                          <li key={idx} className={styles.bulletItem}>
-                            <span className={styles.bulletIcon} aria-hidden="true">✓</span>
-                            <span>{help}</span>
-                          </li>
+                      {/* 3-4 Rounded Capability Pill Badges */}
+                      <div className={styles.pillsRow}>
+                        {sector.pills.map((pill, pIdx) => (
+                          <span key={pIdx} className={styles.pillBadge}>
+                            {pill}
+                          </span>
                         ))}
-                      </ul>
+                      </div>
                     </div>
-                  </div>
-
-                  {/* Relevant Services */}
-                  <div className={styles.servicesBar}>
-                    <span className={styles.servicesLabel}>Aligned Services:</span>
-                    {sector.services.map((srv, idx) => (
-                      <span key={idx} className={styles.serviceChip}>
-                        {srv}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

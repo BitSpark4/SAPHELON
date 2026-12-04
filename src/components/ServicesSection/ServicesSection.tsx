@@ -28,6 +28,20 @@ export const ServicesSection: React.FC = () => {
             <ServiceCard key={service.id} service={service} index={idx} />
           ))}
         </div>
+
+        {SERVICES_CONTENT.supportingItems && SERVICES_CONTENT.supportingItems.length > 0 && (
+          <div className={styles.supportingWrapper}>
+            <div className={styles.supportingHeader}>
+              <div className={styles.supportingOverline}>TARGETED ENGINEERING DISCIPLINES</div>
+              <h3 className={styles.supportingTitle}>Supporting Services</h3>
+            </div>
+            <div className={styles.supportingGrid}>
+              {SERVICES_CONTENT.supportingItems.map((service, idx) => (
+                <ServiceCard key={service.id} service={service} index={idx + 4} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

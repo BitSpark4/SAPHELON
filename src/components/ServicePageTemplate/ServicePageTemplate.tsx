@@ -1,7 +1,14 @@
 /**
- * ServicePageTemplate component providing the 8-part standardized layout
+ * ServicePageTemplate component providing the upgraded 8-part standardised layout
  * for all five SAPHELON service detail pages.
- * Source: SAPHELON-Content-Plan.md Section 5.
+ * Features:
+ * - 2-Column Split Top Overview Block (Technical Architecture Diagram / Media + Narrative)
+ * - 3-Column Structured Key Solutions Card Grid with Visual Header Slots & Concrete Technical Scope
+ * - Deliverables & Outcomes Split Section with Explicit CSV Boundary Notice
+ * - Shared 4-Phase Engagement Strip
+ * - Accessible FAQ Accordion
+ * - Contextual Closing CTA Banner
+ * Source: SAPHELON-Content-Master.md and Phase 1 Scope-Locked Upgrades.
  */
 
 import React, { useState } from 'react';
@@ -10,6 +17,8 @@ import { PageHero } from '../PageHero';
 import { Button } from '../Button';
 import { ApproachSection } from '../ApproachSection';
 import { AnimatedServiceIcon } from '../AnimatedServiceIcon';
+import { ServiceDiagram } from './ServiceDiagrams';
+import { ServiceSolutionIcon } from './ServiceSolutionIcon';
 import { ROUTES, SERVICES_REGISTRY } from '../../constants';
 import { cn } from '../../utils';
 import type { ServiceDetailContent } from '../../types';
@@ -20,6 +29,7 @@ export interface ServicePageTemplateProps {
 
 export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ service }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [visualMode, setVisualMode] = useState<'diagram' | 'photo'>('diagram');
 
   const matchedRegistry = SERVICES_REGISTRY.find((s) => s.slug === service.slug);
   const serviceImageUrl = service.imageUrl || matchedRegistry?.imageUrl;
@@ -34,6 +44,8 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
+  const diagramType = service.overview?.diagramType || service.slug;
+
   return (
     <article className={styles.wrapper}>
       {/* 1. Page Hero */}
@@ -44,80 +56,157 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
         titleAccent={service.titleAccent}
       />
 
-      {/* 2. Promise Banner & Intro */}
+      {/* 2. Top Overview Block (2-Column Split Section) */}
       <section className={styles.section}>
         <div className={styles.container}>
-          <div className={styles.promiseBanner}>
-            <div className={styles.promiseContent}>
-              <div className={styles.promiseHeaderRow}>
-                <AnimatedServiceIcon slug={service.slug} size={56} />
-                <div className={styles.promiseHeading}>{service.promise}</div>
+          <div className={styles.overviewBlock}>
+            {/* Left Column: Overview Narrative */}
+            <div className={styles.overviewNarrativeCol}>
+              <div className={styles.overviewPromiseRow}>
+                <AnimatedServiceIcon slug={service.slug} size={52} />
+                <div className={styles.overviewPromiseHeading}>{service.promise}</div>
               </div>
-              <p className={styles.introText}>{service.intro}</p>
-            </div>
-            {serviceImageUrl && (
-              <div className={styles.serviceHeroMedia}>
-                <img
-                  src={serviceImageUrl}
-                  alt={`${service.title}${service.titleAccent} engineering environment`}
-                  className={styles.serviceHeroImg}
-                  loading="lazy"
-                />
-                <div className={styles.serviceHeroScrim} />
-              </div>
-            )}
-          </div>
 
-          {/* Principles if defined (e.g. AI or IIoT) */}
-          {service.principles && service.principles.length > 0 && (
-            <div className={styles.principlesList}>
-              {service.principles.map((pr, idx) => (
-                <div key={idx} className={styles.principleItem}>
-                  {pr}
+              <div className={styles.sectionOverline}>SERVICE OVERVIEW</div>
+
+              <h2 className={styles.overviewTitle}>
+                {service.overview?.title || service.promise}
+              </h2>
+
+              {service.overview?.narrative ? (
+                service.overview.narrative.map((p, idx) => (
+                  <p key={idx} className={styles.overviewParagraph}>
+                    {p}
+                  </p>
+                ))
+              ) : (
+                <p className={styles.overviewParagraph}>{service.intro}</p>
+              )}
+
+              {/* Technical Highlights Row */}
+              {service.overview?.highlights && service.overview.highlights.length > 0 && (
+                <div className={styles.overviewHighlightsGrid}>
+                  {service.overview.highlights.map((h, hIdx) => (
+                    <div key={hIdx} className={styles.highlightItem}>
+                      <span className={styles.highlightValue}>{h.value}</span>
+                      <span className={styles.highlightLabel}>{h.label}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
-          )}
 
-          {/* 3. What We Do: Subsections (e.g. IIoT Connect & Use) or Areas Grid */}
+            {/* Right Column: Visual / Architecture Diagram Container */}
+            <div className={styles.overviewVisualCol}>
+              {serviceImageUrl && (
+                <div className={styles.diagramTabs} role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={visualMode === 'diagram'}
+                    className={cn(
+                      styles.diagramTab,
+                      visualMode === 'diagram' && styles.diagramTabActive
+                    )}
+                    onClick={() => setVisualMode('diagram')}
+                  >
+                    System Architecture
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={visualMode === 'photo'}
+                    className={cn(
+                      styles.diagramTab,
+                      visualMode === 'photo' && styles.diagramTabActive
+                    )}
+                    onClick={() => setVisualMode('photo')}
+                  >
+                    Engineering Environment
+                  </button>
+                </div>
+              )}
+
+              {visualMode === 'diagram' ? (
+                <div className={styles.diagramContainer}>
+                  <ServiceDiagram type={diagramType} />
+                </div>
+              ) : (
+                serviceImageUrl && (
+                  <div className={styles.serviceHeroMedia}>
+                    <img
+                      src={serviceImageUrl}
+                      alt={`${service.title}${service.titleAccent} engineering environment`}
+                      className={styles.serviceHeroImg}
+                      loading="lazy"
+                    />
+                    <div className={styles.serviceHeroScrim} />
+                    <div className={styles.mediaBadge}>
+                      <span className={styles.badgeDot} />
+                      <span>{service.title}{service.titleAccent} Lab</span>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Our Key Solutions (3-Column Card Grid) */}
+      <section className={styles.altSection}>
+        <div className={styles.container}>
           <div className={styles.sectionHeader}>
-            <div className={styles.sectionOverline}>CAPABILITIES</div>
-            <h2 className={styles.sectionTitle}>{service.areasHeading}</h2>
+            <div className={styles.sectionOverline}>DELIVERABLE TECHNICAL CAPABILITIES</div>
+            <h2 className={styles.sectionTitle}>Our Key Solutions</h2>
+            <p className={styles.sectionSubtitle}>
+              Structured engineering capabilities delivered with transparent scope, concrete deliverables, and documented acceptance criteria:
+            </p>
           </div>
 
-          {service.subSections && service.subSections.length > 0 ? (
-            <div>
-              {service.subSections.map((sub, sIdx) => (
-                <div key={sIdx} className={styles.subSection}>
-                  <div className={styles.subSectionHeader}>
-                    <h3 className={styles.subSectionTitle}>{sub.heading}</h3>
-                    {sub.subheading && (
-                      <p className={styles.subSectionSubtitle}>{sub.subheading}</p>
-                    )}
+          {service.keySolutions && service.keySolutions.length > 0 ? (
+            <div className={styles.solutionsGrid}>
+              {service.keySolutions.map((solution, sIdx) => (
+                <div key={sIdx} className={styles.solutionCard}>
+                  <div className={styles.solutionHeaderSlot}>
+                    <div className={styles.iconSlot}>
+                      <ServiceSolutionIcon type={solution.visualType} size={36} />
+                    </div>
+                    <span className={styles.cardIndex}>
+                      SOL {String(sIdx + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <div className={styles.areasGrid}>
-                    {sub.items.map((item, iIdx) => (
-                      <div key={iIdx} className={styles.areaCard}>
-                        <div className={styles.areaNumber}>
-                          {String(iIdx + 1).padStart(2, '0')}
-                        </div>
-                        <h4 className={styles.areaTitle}>{item.title}</h4>
-                        <p className={styles.areaDesc}>{item.description}</p>
-                      </div>
+
+                  <h3 className={styles.solutionTitle}>{solution.title}</h3>
+
+                  <ul className={styles.solutionBulletsList}>
+                    {solution.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx} className={styles.solutionBulletItem}>
+                        <span className={styles.solutionBulletIcon} aria-hidden="true">
+                          ✓
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>
           ) : (
-            <div className={styles.areasGrid}>
+            /* Fallback to legacy areas grid if keySolutions is not provided */
+            <div className={styles.solutionsGrid}>
               {service.areas.map((item, idx) => (
-                <div key={idx} className={styles.areaCard}>
-                  <div className={styles.areaNumber}>
-                    {String(idx + 1).padStart(2, '0')}
+                <div key={idx} className={styles.solutionCard}>
+                  <div className={styles.solutionHeaderSlot}>
+                    <div className={styles.iconSlot}>
+                      <ServiceSolutionIcon size={36} />
+                    </div>
+                    <span className={styles.cardIndex}>
+                      AREA {String(idx + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <h3 className={styles.areaTitle}>{item.title}</h3>
-                  <p className={styles.areaDesc}>{item.description}</p>
+                  <h3 className={styles.solutionTitle}>{item.title}</h3>
+                  <p className={styles.overviewParagraph}>{item.description}</p>
                 </div>
               ))}
             </div>
@@ -126,7 +215,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
       </section>
 
       {/* 4. Deliverables & Outcomes Split Section */}
-      <section className={styles.altSection}>
+      <section className={styles.section}>
         <div className={styles.container}>
           <div className={styles.splitGrid}>
             {/* Typical Deliverables */}
@@ -148,7 +237,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
             {/* Outcomes We Aim For */}
             <div className={styles.outcomesBox}>
               <h3 className={styles.boxTitle}>{service.outcomesHeading}</h3>
-              <p className={styles.boxNote}>Strategic outcomes driven by reliable execution:</p>
+              <p className={styles.boxNote}>Strategic outcomes driven by disciplined execution:</p>
               <ul className={styles.checkList}>
                 {service.outcomes.map((o, oIdx) => (
                   <li key={oIdx} className={styles.checkItem}>
@@ -160,7 +249,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
             </div>
           </div>
 
-          {/* Standards & Scope Notices (e.g. for CSV GAMP 5 & 21 CFR Part 11) */}
+          {/* Standards & Scope Notices (Preserving explicit CSV boundary: SAPHELON supports validation; does not certify systems) */}
           {(service.standardsNote || (service.scopeNotes && service.scopeNotes.length > 0)) && (
             <div className={styles.standardsNotice}>
               {service.standardsNote && (
@@ -184,7 +273,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
       <ApproachSection />
 
       {/* 6. Frequently Asked Questions Accordion */}
-      <section className={styles.section}>
+      <section className={styles.altSection}>
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionOverline}>COMMON QUESTIONS</div>

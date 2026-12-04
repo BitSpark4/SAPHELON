@@ -19,6 +19,7 @@ export const NAV_LINKS = [
   { label: 'Services', href: ROUTES.services },
   { label: 'Industries', href: ROUTES.industries },
   { label: 'Our Approach', href: ROUTES.approach },
+  { label: 'Careers', href: ROUTES.careers },
   { label: 'Contact Us', href: ROUTES.contact },
 ] as const;
 
@@ -104,7 +105,7 @@ export const FOOTER_CONTENT = {
   quickLinksTitle: 'Quick Links',
   servicesTitle: 'Our Services',
   contactTitle: 'Get in Touch',
-  copyright: '© 2026 SAPHELON Lab Private Limited. All rights reserved.',
+  copyright: '© 2026 Saphelon Labs Private Limited. All rights reserved.',
   privacyPolicyText: 'Privacy Policy',
   termsText: 'Terms of Use',
 } as const;

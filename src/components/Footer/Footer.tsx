@@ -29,15 +29,8 @@ export const Footer: React.FC = () => {
             </p>
 
             {/* Hidden until supplied slots */}
-            {FOOTER_CONTENT.registeredOffice && (
-              <p className={styles.text}>{FOOTER_CONTENT.registeredOffice}</p>
-            )}
-            {(FOOTER_CONTENT.cin || FOOTER_CONTENT.gstin) && (
-              <p className={styles.text}>
-                {FOOTER_CONTENT.cin && `CIN: ${FOOTER_CONTENT.cin}`}
-                {FOOTER_CONTENT.cin && FOOTER_CONTENT.gstin && ' · '}
-                {FOOTER_CONTENT.gstin && `GSTIN: ${FOOTER_CONTENT.gstin}`}
-              </p>
+            {FOOTER_CONTENT.gstin && (
+              <p className={styles.text}>GSTIN: {FOOTER_CONTENT.gstin}</p>
             )}
           </div>
 

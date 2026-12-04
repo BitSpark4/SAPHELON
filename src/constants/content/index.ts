@@ -13,8 +13,10 @@ export * from './approach';
 export * from './home';
 export * from './about';
 export * from './contact';
+export * from './careers';
 export * from './legal';
 export * from './seo';
+export * from './overview';
 
 import { HOME_CONTENT } from './home';
 import { SERVICES_REGISTRY } from './services';
@@ -29,6 +31,16 @@ export const SERVICES_CONTENT = {
   exploreText: 'Explore All Services →',
   exploreHref: ROUTES.services,
   items: SERVICES_REGISTRY.slice(0, 4).map((s) => ({
+    id: s.id,
+    title: s.name,
+    description: s.cardText,
+    linkText: 'Learn More →',
+    href: s.href,
+    slug: s.slug,
+    animatedIconUrl: s.animatedIconUrl || null,
+    imageUrl: s.imageUrl,
+  })),
+  supportingItems: SERVICES_REGISTRY.slice(4, 7).map((s) => ({
     id: s.id,
     title: s.name,
     description: s.cardText,

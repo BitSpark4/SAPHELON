@@ -22,8 +22,8 @@
 }
 
 .sectionHeader {
-  margin-bottom: 56px;
-  max-width: 720px;
+  margin-bottom: 48px;
+  max-width: 760px;
 }
 
 .sectionOverline {
@@ -54,46 +54,47 @@
   transition: color 0.25s ease;
 }
 
-/* Promise Banner */
-.promiseBanner {
+/* ==========================================================================
+   1. Top Overview Block (2-Column Split Section)
+   ========================================================================== */
+.overviewBlock {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: center;
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-xl);
-  padding: 36px;
-  margin-bottom: 64px;
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 36px;
-  align-items: center;
+  border-radius: var(--radius-3xl);
+  padding: 44px;
   box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color var(--transition-normal), background-color 0.25s ease;
 }
 
-.promiseBanner::before {
+.overviewBlock::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-accent-blue) 0%, transparent 100%);
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-clarity-cyan) 0%, var(--brand-saphelon-blue) 50%, var(--brand-innovation-violet) 100%);
 }
 
-.promiseContent {
+.overviewNarrativeCol {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.promiseHeaderRow {
-  display: flex;
-  align-items: center;
   gap: 20px;
 }
 
-.promiseHeading {
+.overviewPromiseRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.overviewPromiseHeading {
   font-size: 24px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-highlight);
@@ -102,21 +103,110 @@
   transition: color 0.25s ease;
 }
 
-.introText {
-  font-size: var(--font-size-body-lg);
-  line-height: var(--line-height-body-relaxed);
+.overviewTitle {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
   color: var(--color-text-primary);
   margin: 0;
+  transition: color 0.25s ease;
+}
+
+.overviewParagraph {
+  font-size: 15.5px;
+  line-height: var(--line-height-body-relaxed);
+  color: var(--color-text-secondary);
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+.overviewHighlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-card-border);
+}
+
+.highlightItem {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-section-alt-bg);
+  border: 1px solid var(--color-card-border);
+}
+
+.highlightValue {
+  font-size: 15px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-highlight);
+  line-height: 1.2;
+}
+
+.highlightLabel {
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* Overview Visual / Diagram Container */
+.overviewVisualCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.diagramContainer {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+  background: var(--color-section-alt-bg);
+  padding: 8px;
+  transition: transform var(--transition-normal);
+}
+
+.diagramContainer:hover {
+  transform: translateY(-2px);
+}
+
+.diagramTabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.diagramTab {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  border: 1px solid var(--color-card-border);
+  background: var(--color-card-bg);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.diagramTabActive {
+  background: var(--brand-saphelon-blue);
+  color: var(--brand-white);
+  border-color: var(--brand-saphelon-blue);
 }
 
 .serviceHeroMedia {
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  max-height: 280px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-card-border);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
 }
 
 .serviceHeroImg {
@@ -127,86 +217,106 @@
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.promiseBanner:hover .serviceHeroImg {
-  transform: scale(1.04);
+.overviewBlock:hover .serviceHeroImg {
+  transform: scale(1.03);
 }
 
 .serviceHeroScrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(10, 16, 26, 0.5) 100%);
+  background: linear-gradient(180deg, transparent 50%, rgba(7, 11, 24, 0.65) 100%);
   pointer-events: none;
 }
 
-:global([data-theme='mist']) .serviceHeroMedia {
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
 :global([data-theme='mist']) .serviceHeroScrim {
-  background: linear-gradient(180deg, transparent 55%, rgba(240, 244, 248, 0.35) 100%);
+  background: linear-gradient(180deg, transparent 50%, rgba(11, 16, 32, 0.35) 100%);
 }
 
-@media (max-width: 900px) {
-  .promiseBanner {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 24px;
-  }
+.mediaBadge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 16, 32, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--brand-white);
 }
 
-/* Principles */
-.principlesList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 56px;
+.badgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--brand-clarity-cyan);
+  box-shadow: 0 0 8px var(--brand-clarity-cyan);
 }
 
-.principleItem {
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-card-border);
-  border-left: 4px solid var(--color-text-highlight);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  padding: 20px 24px;
-  font-size: 15.5px;
-  line-height: var(--line-height-body);
-  color: var(--color-text-secondary);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-/* Areas Grid */
-.areasGrid {
+/* ==========================================================================
+   2. Our Key Solutions (3-Column Card Grid)
+   ========================================================================== */
+.solutionsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
 }
 
-.areaCard {
+.solutionCard {
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-xl);
-  padding: 32px 28px;
+  border-radius: var(--radius-2xl);
+  padding: 34px 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: transform var(--transition-normal), border-color var(--transition-normal), background-color 0.25s ease;
+  gap: 18px;
+  position: relative;
+  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal), background-color 0.25s ease;
 }
 
-.areaCard:hover {
-  transform: translateY(-4px);
+.solutionCard:hover {
+  transform: translateY(-5px);
   border-color: var(--brand-saphelon-blue);
+  box-shadow: var(--shadow-card);
 }
 
-.areaNumber {
-  font-size: 14px;
+.solutionHeaderSlot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iconSlot {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  background: var(--color-section-alt-bg);
+  border: 1px solid var(--color-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast), background-color 0.25s ease;
+}
+
+.solutionCard:hover .iconSlot {
+  border-color: var(--color-text-highlight);
+}
+
+.cardIndex {
+  font-size: 13px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-highlight);
-  letter-spacing: 0.06em;
-  transition: color 0.25s ease;
+  letter-spacing: 0.08em;
+  font-family: monospace;
 }
 
-.areaTitle {
-  font-size: 19px;
+.solutionTitle {
+  font-size: 19.5px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
   margin: 0;
@@ -214,39 +324,38 @@
   transition: color 0.25s ease;
 }
 
-.areaDesc {
-  font-size: 15px;
-  line-height: var(--line-height-body);
-  color: var(--color-text-secondary);
+.solutionBulletsList {
+  list-style: none;
   margin: 0;
-  transition: color 0.25s ease;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
 }
 
-/* Subsections for IIoT */
-.subSection {
-  margin-bottom: 48px;
-}
-
-.subSectionHeader {
-  margin-bottom: 24px;
-}
-
-.subSectionTitle {
-  font-size: 22px;
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
-  margin: 0 0 6px 0;
-  transition: color 0.25s ease;
-}
-
-.subSectionSubtitle {
-  font-size: 15px;
+.solutionBulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
   color: var(--color-text-secondary);
-  margin: 0;
   transition: color 0.25s ease;
 }
 
-/* Deliverables & Outcomes 2-Column Section */
+.solutionBulletIcon {
+  color: var(--color-text-highlight);
+  font-weight: bold;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: color 0.25s ease;
+}
+
+/* ==========================================================================
+   3. Deliverables & Outcomes Split Section
+   ========================================================================== */
 .splitGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -321,7 +430,9 @@
   color: var(--color-text-primary);
 }
 
-/* FAQ Accordion */
+/* ==========================================================================
+   4. FAQ Accordion
+   ========================================================================== */
 .faqList {
   display: flex;
   flex-direction: column;
@@ -377,7 +488,9 @@
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-/* Contextual CTA */
+/* ==========================================================================
+   5. Contextual Closing CTA
+   ========================================================================== */
 .ctaSection {
   padding: var(--spacing-cta-y) 0;
   background: var(--color-cta-bg);
@@ -414,24 +527,32 @@
   transition: color 0.25s ease;
 }
 
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .overviewBlock {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 32px;
+  }
+
+  .solutionsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
 @media (max-width: 860px) {
   .splitGrid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-  .promiseBanner {
-    padding: 24px;
+  .overviewHighlightsGrid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .promiseHeaderRow {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .deliverablesBox,
-  .outcomesBox {
-    padding: 28px 24px;
+  .solutionsGrid {
+    grid-template-columns: 1fr;
   }
 
   .container {

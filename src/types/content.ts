@@ -5,8 +5,9 @@
 
 export interface NavServiceDropdownItem {
   name: string;
-  slug: string;
+  slug?: string;
   href: string;
+  category?: 'core' | 'supporting' | 'specialised';
   isSpecialised?: boolean;
 }
 
@@ -51,6 +52,7 @@ export interface ServiceRegistryItem {
   slug: string;
   href: string;
   cardText: string;
+  category?: 'core' | 'supporting' | 'specialised';
   isSpecialised?: boolean;
   keyAreas?: string[];
   animatedIconUrl?: string | null;
@@ -60,6 +62,24 @@ export interface ServiceRegistryItem {
 export interface ServiceAreaItem {
   title: string;
   description: string;
+}
+
+export interface ServiceSolutionCard {
+  title: string;
+  description?: string;
+  bullets: string[];
+  visualType?: 'plc' | 'scada' | 'batch' | 'migration' | 'panel' | 'testing' | 'edge' | 'oee' | 'logbook' | 'scale' | 'mes' | 'alerts' | 'discovery' | 'anomaly' | 'vision' | 'extraction' | 'rag' | 'workflow' | 'web-app' | 'dashboard' | 'checklist' | 'api' | 'internal-tools' | 'modernisation' | 'modernization' | 'gamp-v' | 'qualification' | 'cfr11' | 'bms-ems' | 'gap-audit' | 'dossier' | string;
+}
+
+export interface ServiceOverviewContent {
+  title: string;
+  subtitle?: string;
+  narrative: string[];
+  diagramType?: 'automation' | 'iiot' | 'ai' | 'software' | 'csv' | string;
+  highlights?: Array<{
+    label: string;
+    value: string;
+  }>;
 }
 
 export interface FaqItem {
@@ -76,6 +96,8 @@ export interface ServiceDetailContent {
   imageUrl?: string;
   promise: string;
   intro: string;
+  overview?: ServiceOverviewContent;
+  keySolutions?: ServiceSolutionCard[];
   areasHeading: string;
   areas: ServiceAreaItem[];
   subSections?: Array<{
@@ -103,13 +125,163 @@ export interface IndustryItem {
   description: string;
 }
 
+export interface IndustryCapability {
+  boldTitle: string;
+  description: string;
+}
+
 export interface IndustrySector {
   id: string;
   title: string;
   intro: string;
-  challenges: string[];
-  howWeHelp: string[];
-  services: string[];
+  capabilities: IndustryCapability[];
+  pills: string[];
+  imageUrl: string;
+  imageAlt: string;
+  badge: string;
+  challenges?: string[];
+  howWeHelp?: string[];
+  services?: string[];
+}
+
+export interface JobRole {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  type: string;
+  experience: string;
+  description: string;
+  keyResponsibilities: string[];
+  requirements: string[];
+}
+
+export interface CareersPillar {
+  id: string;
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+export interface CareersContent {
+  hero: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    subtitle: string;
+  };
+  whyWorkWithUs: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    pillars: CareersPillar[];
+  };
+  howWeWork?: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    values: Array<{
+      title: string;
+      description: string;
+    }>;
+  };
+  areasWeHire?: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    disciplines: Array<{
+      id: string;
+      title: string;
+      description: string;
+    }>;
+  };
+  whatWeLookFor?: {
+    eyebrow: string;
+    title: string;
+    points: string[];
+  };
+  howWeHire?: {
+    eyebrow: string;
+    title: string;
+    steps: Array<{
+      stepNumber: string;
+      title: string;
+      description: string;
+    }>;
+  };
+  talentPool: {
+    title: string;
+    subtitle: string;
+    description: string;
+    disciplines: string[];
+    ctaNote: string;
+  };
+  openRoles: JobRole[];
+  careersEmail?: string;
+  form: {
+    title: string;
+    subtitle: string;
+    expertiseOptions: string[];
+    submitButtonText: string;
+    consentText?: string;
+    successTitle: string;
+    successMessage: string;
+    errorMessage: string;
+  };
+}
+
+export interface CompanyOverviewContent {
+  hero: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    subtitle: string;
+  };
+  snapshot: {
+    legalName: string;
+    location: string;
+    focus: string;
+    servicesCount: string;
+    registeredOffice: string | null;
+    cin: string | null;
+    gstin: string | null;
+    companyProfilePdf: string | null;
+  };
+  capabilityGroups: Array<{
+    id: string;
+    name: string;
+    description: string;
+    services: Array<{
+      name: string;
+      href: string;
+      description: string;
+    }>;
+  }>;
+  industriesIntro: string;
+  approachSummary: string;
+  whySaphelon: Array<{
+    id: string;
+    title: string;
+    description: string;
+  }>;
+  cta: {
+    heading: string;
+    subtitle: string;
+    buttonText: string;
+    buttonHref: string;
+  };
+}
+
+export interface CareersFormData {
+  fullName: string;
+  email: string;
+  phone: string;
+  areaOfExpertise: string;
+  experienceYears: string;
+  portfolioUrl: string;
+  briefNote: string;
+  consent: boolean;
+  botField?: string;
 }
 
 export interface CsvStepItem {

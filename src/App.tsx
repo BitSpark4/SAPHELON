@@ -12,10 +12,12 @@ import { BrandDefs, ScrollToTop, PageSeo } from './components';
 import {
   HomePage,
   AboutPage,
+  OverviewPage,
   ServicesHubPage,
   ServiceDetailPage,
   IndustriesPage,
   ApproachPage,
+  CareersPage,
   ContactPage,
   PrivacyPolicyPage,
   TermsOfUsePage,
@@ -48,6 +50,12 @@ export const App: React.FC = () => {
           <Route
             path={ROUTES.about}
             element={<AboutPage theme={theme} setTheme={setTheme} />}
+          />
+
+          {/* Company Overview */}
+          <Route
+            path={ROUTES.overview}
+            element={<OverviewPage theme={theme} setTheme={setTheme} />}
           />
 
           {/* 03 Services Hub */}
@@ -104,6 +112,42 @@ export const App: React.FC = () => {
             }
           />
 
+          {/* 05 Control Panel Design */}
+          <Route
+            path={ROUTES.controlPanelDesign}
+            element={
+              <ServiceDetailPage
+                slug="control-panel-design"
+                theme={theme}
+                setTheme={setTheme}
+              />
+            }
+          />
+
+          {/* 06 Application Modernisation */}
+          <Route
+            path={ROUTES.applicationModernisation}
+            element={
+              <ServiceDetailPage
+                slug="application-modernisation"
+                theme={theme}
+                setTheme={setTheme}
+              />
+            }
+          />
+
+          {/* 07 Technical Support & Validation */}
+          <Route
+            path={ROUTES.technicalSupportValidation}
+            element={
+              <ServiceDetailPage
+                slug="technical-support-validation"
+                theme={theme}
+                setTheme={setTheme}
+              />
+            }
+          />
+
           {/* 08 Pharmaceutical & CSV Solutions */}
           <Route
             path={ROUTES.pharmaceuticalCsv}
@@ -132,6 +176,12 @@ export const App: React.FC = () => {
           <Route
             path={ROUTES.approach}
             element={<ApproachPage theme={theme} setTheme={setTheme} />}
+          />
+
+          {/* Careers */}
+          <Route
+            path={ROUTES.careers}
+            element={<CareersPage theme={theme} setTheme={setTheme} />}
           />
 
           {/* 11 Contact Us */}

@@ -1,7 +1,12 @@
 /**
- * ServicesHubPage route component rendering the comprehensive services portfolio,
- * "Where to Start" decision matrix, and engagement models.
- * Source: SAPHELON-Content-Master.md Section 3.
+ * ServicesHubPage route component rendering the comprehensive services portfolio:
+ * - 4 Core Pillars (01-04)
+ * - 3 Supporting Services (05-07)
+ * - Specialised Pharmaceutical & CSV Solutions Band (08)
+ * - "Where to Start" decision matrix (8 paths)
+ * - Engagement Models
+ * - Closing CTA
+ * Source: SAPHELON-Content-Master.md Section 3 and v1.2 Scope.
  */
 
 import React from 'react';
@@ -33,6 +38,12 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
 }) => {
   const { hero, whereToStart, engagement, cta } = SERVICES_HUB_CONTENT;
 
+  const coreServices = SERVICES_REGISTRY.filter((s) => s.category === 'core');
+  const supportingServices = SERVICES_REGISTRY.filter((s) => s.category === 'supporting');
+  const specialisedService = SERVICES_REGISTRY.find(
+    (s) => s.category === 'specialised' || s.isSpecialised
+  );
+
   const breadcrumbs = [
     { label: 'Home', href: ROUTES.home },
     { label: 'Services' },
@@ -52,11 +63,19 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
           subtitle={hero.subtitle}
         />
 
-        {/* 2. Full-Width Service Registry Cards */}
+        {/* 2. Core Pillars (01-04) */}
         <section className={styles.section}>
           <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionOverline}>CORE CAPABILITIES</div>
+              <h2 className={styles.sectionTitle}>The Four Core Pillars</h2>
+              <p className={styles.sectionSubtitle}>
+                Our foundational engineering and digital capabilities deployed across industrial facilities and operations.
+              </p>
+            </div>
+
             <div className={styles.servicesStack}>
-              {SERVICES_REGISTRY.map((service, sIdx) => (
+              {coreServices.map((service, sIdx) => (
                 <div
                   key={service.slug}
                   className={`${styles.serviceCard} service-card`}
@@ -108,7 +127,97 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
           </div>
         </section>
 
-        {/* 3. Not Sure Where to Start? Decision Matrix */}
+        {/* 3. Supporting Services (05-07) */}
+        <section className={styles.altSection}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionOverline}>SUPPORTING DISCIPLINES</div>
+              <h2 className={styles.sectionTitle}>Supporting Services</h2>
+              <p className={styles.sectionSubtitle}>
+                Specialised engineering capabilities that ensure control panels are designed right before build, legacy software is revitalised, and systems are verified through structured testing.
+              </p>
+            </div>
+
+            <div className={styles.supportingGrid}>
+              {supportingServices.map((service, sIdx) => (
+                <div key={service.slug} className={styles.supportingCard}>
+                  <div>
+                    <div className={styles.supportingCardHeader}>
+                      <AnimatedServiceIcon
+                        slug={service.slug}
+                        size={40}
+                        index={sIdx + 4}
+                      />
+                      <span className={styles.supportingCardNumber}>{service.id}</span>
+                    </div>
+                    <h3 className={styles.supportingCardTitle} style={{ marginTop: '16px' }}>
+                      {service.name}
+                    </h3>
+                    <p className={styles.supportingCardText} style={{ marginTop: '8px' }}>
+                      {service.cardText}
+                    </p>
+                  </div>
+
+                  <div>
+                    {service.keyAreas && (
+                      <ul className={styles.cardFeatures} style={{ marginBottom: '20px' }}>
+                        {service.keyAreas.map((area, aIdx) => (
+                          <li key={aIdx} className={styles.featureItem}>
+                            <span className={styles.featureBullet} aria-hidden="true">✓</span>
+                            <span>{area}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <Button href={service.href} variant="secondary" size="sm" hasArrow>
+                      Explore Service
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Specialised CSV Solutions Band */}
+        {specialisedService && (
+          <section className={styles.section}>
+            <div className={styles.container}>
+              <div className={styles.specialisedBand}>
+                <div>
+                  <div className={styles.specialisedBadge}>
+                    <span>Specialised Practice</span>
+                    <span>•</span>
+                    <span>Service {specialisedService.id}</span>
+                  </div>
+                  <h2 className={styles.specialisedTitle}>{specialisedService.name}</h2>
+                  <p className={styles.specialisedText}>{specialisedService.cardText}</p>
+                  <p className={styles.specialisedScopeNotice}>
+                    Explicit Boundary: SAPHELON provides structured technical and validation support aligned with GAMP 5 and 21 CFR Part 11. Final release, qualification sign-offs, and compliance endorsement remain the responsibility of your Quality Assurance unit.
+                  </p>
+                </div>
+
+                <div className={styles.specialisedRightCol}>
+                  {specialisedService.keyAreas && (
+                    <ul className={styles.cardFeatures}>
+                      {specialisedService.keyAreas.map((area, aIdx) => (
+                        <li key={aIdx} className={styles.featureItem}>
+                          <span className={styles.featureBullet} aria-hidden="true">◆</span>
+                          <span style={{ fontWeight: 600, color: 'var(--color-text-primary)' }}>{area}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <Button href={specialisedService.href} variant="primary" size="md" hasArrow>
+                    Explore CSV Solutions
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 5. Not Sure Where to Start? Decision Matrix (8 Paths) */}
         <section className={styles.altSection}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
@@ -141,7 +250,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
           </div>
         </section>
 
-        {/* 4. How We Can Work Together (Engagement Models) */}
+        {/* 6. How We Can Work Together (Engagement Models) */}
         <section className={styles.section}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
@@ -161,7 +270,7 @@ export const ServicesHubPage: React.FC<ServicesHubPageProps> = ({
           </div>
         </section>
 
-        {/* 5. Closing CTA */}
+        {/* 7. Closing CTA */}
         <section className={styles.ctaSection}>
           <div className={styles.ctaContainer}>
             <h2 className={styles.ctaTitle}>{cta.heading}</h2>

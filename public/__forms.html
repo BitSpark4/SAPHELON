@@ -26,8 +26,10 @@
       <input type="tel" name="phone" />
       <select name="industry">
         <option value="Pharmaceuticals & Life Sciences">Pharmaceuticals & Life Sciences</option>
-        <option value="Manufacturing & Industrial Operations">Manufacturing & Industrial Operations</option>
-        <option value="Engineering & Industrial Technology">Engineering & Industrial Technology</option>
+        <option value="Manufacturing & Automotive">Manufacturing & Automotive</option>
+        <option value="Chemicals & Process Industries">Chemicals & Process Industries</option>
+        <option value="Water & Wastewater (WTP/ETP/RO)">Water & Wastewater (WTP/ETP/RO)</option>
+        <option value="OEM Machine Builders">OEM Machine Builders</option>
         <option value="Digitally Transforming Businesses">Digitally Transforming Businesses</option>
         <option value="Other Industry">Other Industry</option>
       </select>
@@ -36,12 +38,45 @@
         <option value="IIoT & Industry 4.0">IIoT & Industry 4.0</option>
         <option value="Artificial Intelligence">Artificial Intelligence</option>
         <option value="Software Solutions">Software Solutions</option>
+        <option value="Control Panel Design">Control Panel Design</option>
+        <option value="Application Modernisation">Application Modernisation</option>
+        <option value="Technical Support & Validation">Technical Support & Validation</option>
         <option value="Pharmaceutical & CSV Solutions">Pharmaceutical & CSV Solutions</option>
-        <option value="Other / Not Sure Yet">Other / Not Sure Yet</option>
+        <option value="Other">Other</option>
+        <option value="Not Sure Yet">Not Sure Yet</option>
       </select>
       <input type="radio" name="preferredContactMethod" value="email" />
       <input type="radio" name="preferredContactMethod" value="phone" />
       <textarea name="message"></textarea>
+      <input type="checkbox" name="consent" value="yes" />
+    </form>
+
+    <form
+      name="careers"
+      method="POST"
+      action="/"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="careers" />
+      <input type="hidden" name="bot-field" />
+      <input type="text" name="fullName" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <select name="areaOfExpertise">
+        <option value="Industrial Automation (PLC / SCADA / HMI)">Industrial Automation (PLC / SCADA / HMI)</option>
+        <option value="Electrical & Control Panel Design">Electrical & Control Panel Design</option>
+        <option value="IIoT & Edge Connectivity (IoT / Gateways / Telemetry)">IIoT & Edge Connectivity (IoT / Gateways / Telemetry)</option>
+        <option value="Software Solutions (Full-Stack / Web Apps / APIs)">Software Solutions (Full-Stack / Web Apps / APIs)</option>
+        <option value="Artificial Intelligence (Industrial Data / Anomaly Detection / RAG)">Artificial Intelligence (Industrial Data / Anomaly Detection / RAG)</option>
+        <option value="Computer System Validation (CSV / GAMP 5 / QA)">Computer System Validation (CSV / GAMP 5 / QA)</option>
+        <option value="Instrumentation & Commissioning (FAT / SAT)">Instrumentation & Commissioning (FAT / SAT)</option>
+        <option value="Other Engineering Discipline">Other Engineering Discipline</option>
+      </select>
+      <input type="text" name="experienceYears" />
+      <input type="url" name="portfolioUrl" />
+      <textarea name="briefNote"></textarea>
       <input type="checkbox" name="consent" value="yes" />
     </form>
   </body>

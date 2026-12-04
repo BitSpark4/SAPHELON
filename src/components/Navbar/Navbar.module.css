@@ -80,7 +80,7 @@
   position: absolute;
   top: 100%;
   left: -20px;
-  width: 290px;
+  width: 320px;
   background-color: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-lg);
@@ -88,11 +88,29 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   display: none;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   z-index: 100;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   animation: fadeIn 0.18s ease-out;
+}
+
+.dropdownMenuServices {
+  width: 360px;
+}
+
+.dropdownCategoryHeader {
+  font-size: 10.5px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-highlight);
+  padding: 8px 12px 4px;
+  margin-top: 4px;
+}
+
+.dropdownCategoryHeader:first-child {
+  margin-top: 0;
 }
 
 @keyframes fadeIn {

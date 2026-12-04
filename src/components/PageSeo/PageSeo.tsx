@@ -23,6 +23,9 @@ function getSeoForPath(pathname: string): RouteSeoResult {
   if (normalized === ROUTES.about) {
     return { seo: SEO_DATA.about, canonical: 'https://saphelon.com/about', isNotFound: false };
   }
+  if (normalized === ROUTES.overview) {
+    return { seo: SEO_DATA.overview, canonical: 'https://saphelon.com/overview', isNotFound: false };
+  }
   if (normalized === ROUTES.services) {
     return { seo: SEO_DATA.services, canonical: 'https://saphelon.com/services', isNotFound: false };
   }
@@ -38,6 +41,15 @@ function getSeoForPath(pathname: string): RouteSeoResult {
   if (normalized === ROUTES.softwareSolutions) {
     return { seo: SEO_DATA.softwareSolutions, canonical: 'https://saphelon.com/services/software-solutions', isNotFound: false };
   }
+  if (normalized === ROUTES.controlPanelDesign) {
+    return { seo: SEO_DATA.controlPanelDesign, canonical: 'https://saphelon.com/services/control-panel-design', isNotFound: false };
+  }
+  if (normalized === ROUTES.applicationModernisation) {
+    return { seo: SEO_DATA.applicationModernisation, canonical: 'https://saphelon.com/services/application-modernisation', isNotFound: false };
+  }
+  if (normalized === ROUTES.technicalSupportValidation) {
+    return { seo: SEO_DATA.technicalSupportValidation, canonical: 'https://saphelon.com/services/technical-support-validation', isNotFound: false };
+  }
   if (normalized === ROUTES.pharmaceuticalCsv || normalized === '/services/pharmaceutical-csv') {
     return { seo: SEO_DATA.pharmaceuticalCsv, canonical: 'https://saphelon.com/services/pharmaceutical-csv', isNotFound: false };
   }
@@ -46,6 +58,9 @@ function getSeoForPath(pathname: string): RouteSeoResult {
   }
   if (normalized === ROUTES.approach) {
     return { seo: SEO_DATA.approach, canonical: 'https://saphelon.com/our-approach', isNotFound: false };
+  }
+  if (normalized === ROUTES.careers) {
+    return { seo: SEO_DATA.careers, canonical: 'https://saphelon.com/careers', isNotFound: false };
   }
   if (normalized === ROUTES.contact) {
     return { seo: SEO_DATA.contact, canonical: 'https://saphelon.com/contact', isNotFound: false };

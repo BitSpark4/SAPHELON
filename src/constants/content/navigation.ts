@@ -1,47 +1,90 @@
 /**
  * Navigation Constants for Header, Navbar, and Mobile Menu.
- * Source: SAPHELON-Content-Master.md Section 0.2
+ * Source: SAPHELON-Content-Master.md Section 0.2 and v1.2 Addendum.
  */
 
 import { ROUTES } from '../routes';
-import type { NavLinkItem } from '../../types';
+import type { NavLinkItem, NavServiceDropdownItem } from '../../types';
 
-export const SERVICES_DROPDOWN_ITEMS = [
+export const SERVICES_DROPDOWN_ITEMS: NavServiceDropdownItem[] = [
+  // Core Services
   {
     name: 'Industrial Automation',
     slug: 'industrial-automation',
     href: ROUTES.industrialAutomation,
-    isSpecialised: false,
+    category: 'core',
   },
   {
     name: 'IIoT & Industry 4.0',
     slug: 'iiot-industry-4-0',
     href: ROUTES.iiotIndustry40,
-    isSpecialised: false,
+    category: 'core',
   },
   {
     name: 'Artificial Intelligence',
     slug: 'artificial-intelligence',
     href: ROUTES.artificialIntelligence,
-    isSpecialised: false,
+    category: 'core',
   },
   {
     name: 'Software Solutions',
     slug: 'software-solutions',
     href: ROUTES.softwareSolutions,
-    isSpecialised: false,
+    category: 'core',
   },
+
+  // Supporting Services
+  {
+    name: 'Control Panel Design',
+    slug: 'control-panel-design',
+    href: ROUTES.controlPanelDesign,
+    category: 'supporting',
+  },
+  {
+    name: 'Application Modernisation',
+    slug: 'application-modernisation',
+    href: ROUTES.applicationModernisation,
+    category: 'supporting',
+  },
+  {
+    name: 'Technical Support & Validation',
+    slug: 'technical-support-validation',
+    href: ROUTES.technicalSupportValidation,
+    category: 'supporting',
+  },
+
+  // Specialised Services
   {
     name: 'Pharmaceutical & CSV Solutions',
     slug: 'pharmaceutical-csv',
     href: ROUTES.pharmaceuticalCsv,
-    isSpecialised: false,
+    category: 'specialised',
+    isSpecialised: true,
+  },
+];
+
+export const ABOUT_DROPDOWN_ITEMS: NavServiceDropdownItem[] = [
+  {
+    name: 'About Us',
+    href: ROUTES.about,
+  },
+  {
+    name: 'Company Overview',
+    href: ROUTES.overview,
+  },
+  {
+    name: 'Careers',
+    href: ROUTES.careers,
   },
 ];
 
 export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Home', href: ROUTES.home },
-  { label: 'About Us', href: ROUTES.about },
+  {
+    label: 'About Us',
+    href: ROUTES.about,
+    dropdown: ABOUT_DROPDOWN_ITEMS,
+  },
   {
     label: 'Services',
     href: ROUTES.services,

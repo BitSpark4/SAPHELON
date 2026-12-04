@@ -8,9 +8,9 @@ import type { SeoMeta } from '../../types';
 
 export const SEO_DATA: Record<string, SeoMeta> = {
   home: {
-    title: 'SAPHELON | Industrial Automation, IIoT, Industry 4.0 & AI',
+    title: 'SAPHELON | Industrial Automation, IIoT, AI & CSV Solutions, Pune',
     description:
-      'SAPHELON in Pune delivers industrial automation, IIoT, Industry 4.0, AI and software solutions, with CSV support for pharma.',
+      'Pune-based engineering company delivering PLC/SCADA automation, IIoT, AI, custom software and pharmaceutical CSV validation support. Discuss your project.',
   },
   about: {
     title: 'About SAPHELON | Engineering Confidence',
@@ -20,7 +20,7 @@ export const SEO_DATA: Record<string, SeoMeta> = {
   services: {
     title: 'Engineering & Digital Services | SAPHELON',
     description:
-      'Explore industrial automation, IIoT and Industry 4.0, AI, software development and pharmaceutical CSV services from SAPHELON.',
+      'Industrial automation, IIoT, AI, software, control panel design, modernisation and CSV services from Pune, India. Explore all 8 services.',
   },
   industrialAutomation: {
     title: 'Industrial Automation: PLC, SCADA, HMI | SAPHELON',
@@ -42,10 +42,30 @@ export const SEO_DATA: Record<string, SeoMeta> = {
     description:
       'Custom web applications, dashboards, workflow tools and integrations built around how your teams actually work.',
   },
+  controlPanelDesign: {
+    title: 'Control Panel Design & Schematics | SAPHELON',
+    description:
+      'Electrical schematics, panel layouts, BOM component selection, and wiring documentation engineered in Pune, India.',
+  },
+  applicationModernisation: {
+    title: 'Application Modernisation & Migration | SAPHELON',
+    description:
+      'Modernise legacy internal tools, databases, and enterprise software to secure web platforms with zero unplanned downtime.',
+  },
+  technicalSupportValidation: {
+    title: 'Technical Support & Validation | SAPHELON',
+    description:
+      'Preventive system health checks, on-site troubleshooting, FAT/SAT execution support, and structured testing records.',
+  },
   pharmaceuticalCsv: {
     title: 'Pharmaceutical CSV Support | SAPHELON',
     description:
-      'Computer System Validation support for pharmaceutical and regulated environments: planning, traceability, testing and documentation.',
+      'GAMP 5-aligned CSV support in India: URS/FS, IQ/OQ/PQ, 21 CFR Part 11 reviews and cleanroom monitoring qualification. We support; your QA approves.',
+  },
+  overview: {
+    title: 'Company Overview | SAPHELON at a Glance',
+    description:
+      'At-a-glance snapshot of SAPHELON: industrial automation, IIoT, software, AI, and CSV engineering capabilities in Pune.',
   },
   industries: {
     title: 'Industries We Support | SAPHELON',
@@ -56,6 +76,11 @@ export const SEO_DATA: Record<string, SeoMeta> = {
     title: 'Our Project Delivery Approach | SAPHELON',
     description:
       'See how SAPHELON handles requirements, planning, implementation, verification and handover on every project.',
+  },
+  careers: {
+    title: 'Careers at SAPHELON | Engineering & Tech Jobs in Pune',
+    description:
+      'Explore engineering careers at SAPHELON in Pune. Join our team in industrial automation, IIoT, software engineering, AI, and CSV validation.',
   },
   contact: {
     title: 'Contact SAPHELON | Business Enquiries',
