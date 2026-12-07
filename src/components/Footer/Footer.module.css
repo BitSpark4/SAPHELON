@@ -72,6 +72,29 @@
   color: #FFFFFF;
 }
 
+.moreServicesBtn {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-card-border);
+  background: rgba(0, 78, 252, 0.14);
+  color: var(--brand-clarity-cyan);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.moreServicesBtn:hover {
+  background: var(--brand-saphelon-blue);
+  border-color: var(--brand-saphelon-blue);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
 .socialRow {
   display: flex;
   gap: 16px;

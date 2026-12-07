@@ -8,11 +8,8 @@ import React from 'react';
 import styles from './Hero.module.css';
 import { Button } from '../Button';
 import { HOME_CONTENT } from '../../constants';
-import { cn } from '../../utils';
-import type { ThemeMode } from '../../types';
 
 export interface HeroProps {
-  theme?: ThemeMode;
   heroContentRef?: React.Ref<HTMLDivElement>;
 }
 
@@ -30,77 +27,51 @@ export const HERO_RINGS = [
   [-415, -260, 1790, 1060, 222, 30, 1],
 ] as const;
 
-export const Hero: React.FC<HeroProps> = ({ theme = 'contour', heroContentRef }) => {
+export const Hero: React.FC<HeroProps> = ({ heroContentRef }) => {
   const { hero } = HOME_CONTENT;
 
   return (
     <section id="top" className={styles.hero} data-part="hero">
-      {/* 1. Contour Theme Background Art (Angled Gradient Rings & Scrim) */}
-      {theme === 'contour' && (
-        <>
-          <svg
-            className={styles.ringsArt}
-            data-art="rings"
-            viewBox="0 0 960 540"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
+      {/* Contour Theme Background Art (Angled Gradient Rings & Scrim) */}
+      <svg
+        className={styles.ringsArt}
+        data-art="rings"
+        viewBox="0 0 960 540"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient
+            id="h-str"
+            gradientUnits="userSpaceOnUse"
+            x1="-300"
+            y1="800"
+            x2="1260"
+            y2="-260"
           >
-            <defs>
-              <linearGradient
-                id="h-str"
-                gradientUnits="userSpaceOnUse"
-                x1="-300"
-                y1="800"
-                x2="1260"
-                y2="-260"
-              >
-                <stop offset="0" stopColor="#A416FC" />
-                <stop offset="0.3" stopColor="#4D38FC" />
-                <stop offset="0.55" stopColor="#004EFC" />
-                <stop offset="0.8" stopColor="#0097FC" />
-                <stop offset="1" stopColor="#1BE0FD" />
-              </linearGradient>
-            </defs>
-            <g transform="rotate(25.88 480 270)" fill="none" stroke="url(#h-str)">
-              {HERO_RINGS.map(([x, y, w, h, rx, strokeWidth, strokeOpacity], idx) => (
-                <rect
-                  key={idx}
-                  x={x}
-                  y={y}
-                  width={w}
-                  height={h}
-                  rx={rx}
-                  strokeWidth={strokeWidth}
-                  strokeOpacity={strokeOpacity}
-                />
-              ))}
-            </g>
-          </svg>
-          <div className={styles.scrim} data-art="scrim" />
-        </>
-      )}
-
-      {/* 2. Mist Theme Background Art (Subtle Color Mark Watermark) */}
-      {theme === 'mist' && (
-        <svg
-          className={cn(styles.markWatermark, styles.markWatermarkMist)}
-          data-art="mark"
-          aria-hidden="true"
-        >
-          <use href="#sm" />
-        </svg>
-      )}
-
-      {/* 3. Blue Theme Background Art (Subtle White Mono Mark Watermark) */}
-      {theme === 'blue' && (
-        <svg
-          className={cn(styles.markWatermark, styles.markWatermarkBlue)}
-          data-art="mark"
-          aria-hidden="true"
-        >
-          <use href="#sm-mono" />
-        </svg>
-      )}
+            <stop offset="0" stopColor="#A416FC" />
+            <stop offset="0.3" stopColor="#4D38FC" />
+            <stop offset="0.55" stopColor="#004EFC" />
+            <stop offset="0.8" stopColor="#0097FC" />
+            <stop offset="1" stopColor="#1BE0FD" />
+          </linearGradient>
+        </defs>
+        <g transform="rotate(25.88 480 270)" fill="none" stroke="url(#h-str)">
+          {HERO_RINGS.map(([x, y, w, h, rx, strokeWidth, strokeOpacity], idx) => (
+            <rect
+              key={idx}
+              x={x}
+              y={y}
+              width={w}
+              height={h}
+              rx={rx}
+              strokeWidth={strokeWidth}
+              strokeOpacity={strokeOpacity}
+            />
+          ))}
+        </g>
+      </svg>
+      <div className={styles.scrim} data-art="scrim" />
 
       {/* Foreground Content */}
       <div ref={heroContentRef} className={styles.content}>

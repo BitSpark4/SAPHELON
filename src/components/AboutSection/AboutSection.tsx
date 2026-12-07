@@ -21,14 +21,14 @@ export const AboutSection: React.FC = () => {
 
           <div className={styles.imageCard}>
             <img
-              src="/images/about-team-collaboration.jpg"
-              alt="SAPHELON engineering team analyzing IIoT architecture in engineering lab"
+              src={about.imageUrl}
+              alt={about.imageAlt}
               className={styles.aboutImage}
               loading="lazy"
             />
             <div className={styles.imageBadge}>
               <span className={styles.badgeDot} />
-              <span>Multi-Disciplinary Engineering Lab</span>
+              <span>{about.imageBadge}</span>
             </div>
           </div>
         </div>

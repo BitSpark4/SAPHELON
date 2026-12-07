@@ -16,18 +16,15 @@ import {
   ROUTES,
 } from '../../constants';
 import { cn } from '../../utils';
-import type { ThemeMode } from '../../types';
 
 export interface NavbarProps {
-  theme?: ThemeMode;
   navMarkRef?: React.Ref<SVGSVGElement>;
   navWordRef?: React.Ref<HTMLSpanElement>;
   navLinksRef?: React.Ref<HTMLDivElement>;
 }
 
 export const Navbar = forwardRef<HTMLElement, NavbarProps>(
-  ({ theme = 'contour', navMarkRef, navWordRef, navLinksRef }, _ref) => {
-    const isMonoMark = theme === 'blue';
+  ({ navMarkRef, navWordRef, navLinksRef }, _ref) => {
     const [mobileOpen, setMobileOpen] = useState(false);
     const location = useLocation();
 
@@ -56,7 +53,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(
         <Link to={ROUTES.home} className={styles.brand} aria-label="SAPHELON Home">
           <BrandMark
             ref={navMarkRef}
-            variant={isMonoMark ? 'mono' : 'color'}
+            variant="color"
             width={30}
             height={38}
           />

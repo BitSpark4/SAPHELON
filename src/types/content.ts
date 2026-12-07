@@ -26,6 +26,10 @@ export interface BrandConstants {
   location: string;
   email: string;
   phone: string;
+  phones?: Array<{
+    display: string;
+    href: string;
+  }>;
   website: string | null;
   address: string | null;
   cin: string | null;
@@ -41,6 +45,8 @@ export interface ServiceItem {
   description: string;
   linkText: string;
   href: string;
+  secondaryLinkText?: string;
+  secondaryHref?: string;
   slug?: string;
   animatedIconUrl?: string | null;
   imageUrl?: string;
@@ -51,6 +57,8 @@ export interface ServiceRegistryItem {
   name: string;
   slug: string;
   href: string;
+  secondaryLinkText?: string;
+  secondaryHref?: string;
   cardText: string;
   category?: 'core' | 'supporting' | 'specialised';
   isSpecialised?: boolean;
@@ -132,16 +140,27 @@ export interface IndustryCapability {
 
 export interface IndustrySector {
   id: string;
+  number?: string;
+  filterLabel?: string;
   title: string;
   intro: string;
+  challengeSummary?: string;
+  deliverableHighlights?: string[];
+  serviceTags?: string[];
   capabilities: IndustryCapability[];
   pills: string[];
   imageUrl: string;
   imageAlt: string;
   badge: string;
+  statusBadge?: string;
   challenges?: string[];
   howWeHelp?: string[];
   services?: string[];
+}
+
+export interface CrossIndustryStandard {
+  title: string;
+  description: string;
 }
 
 export interface JobRole {
@@ -161,6 +180,7 @@ export interface CareersPillar {
   title: string;
   description: string;
   icon?: string;
+  stickerVariant?: string;
 }
 
 export interface CareersContent {
@@ -169,6 +189,16 @@ export interface CareersContent {
     title: string;
     titleAccent: string;
     subtitle: string;
+    primaryCtaLabel?: string;
+    secondaryCtaLabel?: string;
+    cultureCard?: {
+      title: string;
+      rows: Array<{
+        stickerVariant: string;
+        title: string;
+        meta: string;
+      }>;
+    };
   };
   whyWorkWithUs: {
     eyebrow: string;
@@ -180,6 +210,7 @@ export interface CareersContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    stickerVariant?: string;
     values: Array<{
       title: string;
       description: string;
@@ -198,26 +229,44 @@ export interface CareersContent {
   whatWeLookFor?: {
     eyebrow: string;
     title: string;
+    stickerVariant?: string;
     points: string[];
   };
   howWeHire?: {
     eyebrow: string;
     title: string;
+    subtitle?: string;
     steps: Array<{
       stepNumber: string;
       title: string;
       description: string;
+      stickerVariant?: string;
     }>;
   };
   talentPool: {
+    eyebrow?: string;
     title: string;
     subtitle: string;
     description: string;
     disciplines: string[];
+    tracks?: Array<{
+      id: string;
+      title: string;
+      summary: string;
+      stickerVariant: string;
+    }>;
     ctaNote: string;
   };
   openRoles: JobRole[];
   careersEmail?: string;
+  secondaryEmail?: string;
+  applicationTips?: {
+    title: string;
+    eyebrow: string;
+    stickerVariant: string;
+    tips: string[];
+    directNote: string;
+  };
   form: {
     title: string;
     subtitle: string;
@@ -279,6 +328,7 @@ export interface CareersFormData {
   areaOfExpertise: string;
   experienceYears: string;
   portfolioUrl: string;
+  resumeNote?: string;
   briefNote: string;
   consent: boolean;
   botField?: string;
@@ -306,11 +356,40 @@ export interface ApproachPhase {
   name: string;
   summary: string;
   stages: ApproachStage[];
+  deliverables?: string[];
+}
+
+export interface ApproachQualityGate {
+  gate: string;
+  title: string;
+  description: string;
+}
+
+export interface ApproachDeliveryTrack {
+  id: 'industrial' | 'pharma-csv';
+  tabLabel: string;
+  badge: string;
+  title: string;
+  summary: string;
+  focusAreas: string[];
+  phaseExecution: Array<{
+    phaseId: string;
+    phaseName: string;
+    detail: string;
+  }>;
+}
+
+export interface ApproachPrincipleCard {
+  id: string;
+  title: string;
+  description: string;
 }
 
 export interface EngagementModel {
+  bestFor?: string;
   title: string;
   description: string;
+  typicalOutput?: string;
 }
 
 export interface GlossaryItem {
@@ -318,9 +397,32 @@ export interface GlossaryItem {
   expansion: string;
 }
 
+export interface FounderProfile {
+  name: string;
+  title: string;
+  role: string;
+  qualification?: string;
+  experience?: string;
+  bio?: string;
+  imageUrl?: string;
+  tags?: string[];
+  linkedin?: string;
+}
+
 export interface SeoMeta {
   title: string;
   description: string;
+}
+
+export interface ContactDirectChannel {
+  id: string;
+  title: string;
+  sticker: string;
+  description: string;
+  actionLabel: string;
+  href: string;
+  isInternal?: boolean;
+  meta: string;
 }
 
 export interface ContactFormData {
@@ -330,7 +432,7 @@ export interface ContactFormData {
   phone: string;
   industry: string;
   service: string;
-  preferredContactMethod: 'email' | 'phone';
+  preferredContactMethod: 'email' | 'phone' | 'video';
   message: string;
   consent: boolean;
   botField?: string;

@@ -32,8 +32,8 @@ export const ServicesSection: React.FC = () => {
         {SERVICES_CONTENT.supportingItems && SERVICES_CONTENT.supportingItems.length > 0 && (
           <div className={styles.supportingWrapper}>
             <div className={styles.supportingHeader}>
-              <div className={styles.supportingOverline}>TARGETED ENGINEERING DISCIPLINES</div>
-              <h3 className={styles.supportingTitle}>Supporting Services</h3>
+              <div className={styles.supportingOverline}>{SERVICES_CONTENT.supportingOverline}</div>
+              <h3 className={styles.supportingTitle}>{SERVICES_CONTENT.supportingTitle}</h3>
             </div>
             <div className={styles.supportingGrid}>
               {SERVICES_CONTENT.supportingItems.map((service, idx) => (

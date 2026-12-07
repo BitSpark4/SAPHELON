@@ -103,9 +103,16 @@
   transition: color var(--transition-normal);
 }
 
-.link {
+.linksRow {
   margin-top: auto;
   padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.link {
   font-size: 14px;
   font-weight: var(--font-weight-bold);
   color: var(--color-card-link);
@@ -118,5 +125,21 @@
 
 .link:hover {
   opacity: 0.88;
+  transform: translateX(3px);
+}
+
+.secondaryLink {
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.secondaryLink:hover {
+  color: var(--color-card-link);
   transform: translateX(3px);
 }

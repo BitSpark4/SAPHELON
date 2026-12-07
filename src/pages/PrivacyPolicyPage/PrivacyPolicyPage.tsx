@@ -10,20 +10,10 @@ import {
   Header,
   PageHero,
   Footer,
-  ThemeSwitcher,
 } from '../../components';
 import { PRIVACY_POLICY_CONTENT, ROUTES } from '../../constants';
-import type { ThemeMode } from '../../types';
 
-export interface PrivacyPolicyPageProps {
-  theme?: ThemeMode;
-  setTheme?: (theme: ThemeMode) => void;
-}
-
-export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
-  theme = 'contour',
-  setTheme = () => {},
-}) => {
+export const PrivacyPolicyPage: React.FC = () => {
   const { eyebrow, title, titleAccent, lastUpdated, intro, sections } =
     PRIVACY_POLICY_CONTENT;
 
@@ -34,7 +24,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
 
   return (
     <div className={styles.page}>
-      <Header theme={theme} />
+      <Header />
 
       <main>
         <PageHero
@@ -62,7 +52,6 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
       </main>
 
       <Footer />
-      <ThemeSwitcher currentTheme={theme} onThemeChange={setTheme} />
     </div>
   );
 };

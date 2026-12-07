@@ -1,0 +1,199 @@
+.stickerCircle {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(29, 99, 237, 0.2), #131c31 72%);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35), inset 0 0 18px rgba(6, 182, 212, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.stickerHero {
+  background: radial-gradient(circle at 35% 30%, rgba(29, 99, 237, 0.26), #131c31 70%);
+  border: 1px solid rgba(6, 182, 212, 0.42);
+  box-shadow: 0 20px 52px rgba(2, 6, 23, 0.55), 0 0 46px rgba(29, 99, 237, 0.24),
+    inset 0 0 30px rgba(6, 182, 212, 0.14);
+}
+
+.stickerSvg {
+  width: 78%;
+  height: 78%;
+  display: block;
+}
+
+.stickerHero .stickerSvg {
+  width: 84%;
+  height: 84%;
+}
+
+/* Smooth CSS Vector Animations */
+.spinSlow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stickerSpin 18s linear infinite;
+}
+
+.spinReverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stickerSpinReverse 14s linear infinite;
+}
+
+.floatSoft {
+  animation: stickerFloat 3.6s ease-in-out infinite;
+}
+
+.pulseNode {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stickerPulse 2.4s ease-in-out infinite;
+}
+
+.pulseDelay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stickerPulse 2.4s ease-in-out 1.2s infinite;
+}
+
+.pulseWave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stickerWave 2.8s ease-out infinite;
+}
+
+.pulseWaveDelay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stickerWave 2.8s ease-out 0.9s infinite;
+}
+
+.scanBeam {
+  animation: stickerScan 3s ease-in-out infinite;
+}
+
+.drawPulse {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stickerDraw 3.2s ease-in-out infinite;
+}
+
+.signalTrace {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: stickerSignal 2.6s ease-in-out infinite;
+}
+
+@keyframes stickerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stickerSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes stickerFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes stickerPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes stickerWave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+  70%,
+  100% {
+    opacity: 0.12;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes stickerScan {
+  0%,
+  100% {
+    transform: translateY(-9px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(9px);
+    opacity: 1;
+  }
+}
+
+@keyframes stickerDraw {
+  0% {
+    stroke-dashoffset: 48;
+    opacity: 0.5;
+  }
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -48;
+    opacity: 0.5;
+  }
+}
+
+@keyframes stickerSignal {
+  0% {
+    stroke-dashoffset: 64;
+    opacity: 0.4;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -64;
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinSlow,
+  .spinReverse,
+  .floatSoft,
+  .pulseNode,
+  .pulseDelay,
+  .pulseWave,
+  .pulseWaveDelay,
+  .scanBeam,
+  .drawPulse,
+  .signalTrace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

@@ -5,24 +5,15 @@
 
 import React from 'react';
 import styles from './NotFoundPage.module.css';
-import { Header, Button, Footer, ThemeSwitcher } from '../../components';
+import { Header, Button, Footer } from '../../components';
 import { NOT_FOUND_CONTENT } from '../../constants';
-import type { ThemeMode } from '../../types';
 
-export interface NotFoundPageProps {
-  theme?: ThemeMode;
-  setTheme?: (theme: ThemeMode) => void;
-}
-
-export const NotFoundPage: React.FC<NotFoundPageProps> = ({
-  theme = 'contour',
-  setTheme = () => {},
-}) => {
+export const NotFoundPage: React.FC = () => {
   const { eyebrow, title, titleAccent, description, links } = NOT_FOUND_CONTENT;
 
   return (
     <div className={styles.page}>
-      <Header theme={theme} />
+      <Header />
 
       <main className={styles.section}>
         <div className={styles.container}>
@@ -49,7 +40,6 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
       </main>
 
       <Footer />
-      <ThemeSwitcher currentTheme={theme} onThemeChange={setTheme} />
     </div>
   );
 };

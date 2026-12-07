@@ -1,24 +1,36 @@
 .formCard {
-  background: var(--color-card-bg);
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-2xl);
-  padding: 44px 40px;
+  background: #0F172A;
+  border: 1px solid #1E293B;
+  border-radius: 14px;
+  padding: 34px 32px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.formCard form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
 }
 
 .formHeader {
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .formTitle {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
 }
 
 .formSubtitle {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -26,7 +38,7 @@
 .formGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 18px;
 }
 
 .fullWidth {
@@ -36,11 +48,11 @@
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .label {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
@@ -55,13 +67,13 @@
 .select,
 .textarea {
   width: 100%;
-  background: var(--color-input-bg);
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-md);
-  padding: 13px 16px;
+  background: #0A101E;
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  border-radius: 8px;
+  padding: 12px 16px;
   font-family: inherit;
-  font-size: 15px;
-  color: var(--color-text-primary);
+  font-size: 14px;
+  color: #FFFFFF;
   outline: none;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color 0.25s ease, color 0.25s ease;
   box-sizing: border-box;
@@ -70,33 +82,86 @@
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: var(--brand-saphelon-blue);
-  box-shadow: 0 0 0 3px rgba(0, 78, 252, 0.15);
+  border-color: #06B6D4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
 }
 
 .select option {
-  background-color: var(--color-card-bg);
-  color: var(--color-text-primary);
+  background-color: #0F172A;
+  color: #FFFFFF;
 }
 
 .textarea {
-  min-height: 120px;
+  min-height: 130px;
   resize: vertical;
 }
 
 .radioGroup {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 4px;
 }
 
-.radioLabel {
-  display: flex;
+.radioPill {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  background: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  font-size: 13.5px;
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.radioPill:hover {
+  border-color: rgba(6, 182, 212, 0.5);
+  color: var(--color-text-primary);
+}
+
+.radioPillActive {
+  background: rgba(29, 99, 237, 0.16);
+  border-color: var(--brand-clarity-cyan);
+  color: var(--color-text-primary);
+  box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.25);
+}
+
+.radioInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.radioIndicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+}
+
+.radioPillActive .radioIndicator {
+  border-color: var(--brand-clarity-cyan);
+}
+
+.radioPillActive .radioIndicator::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-clarity-cyan);
 }
 
 .checkboxGroup {
@@ -128,6 +193,24 @@
 .submitBtn {
   margin-top: 12px;
   width: 100%;
+}
+
+.confidentialityFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.lockIcon {
+  color: var(--brand-clarity-cyan);
+  flex-shrink: 0;
 }
 
 .feedbackBox {

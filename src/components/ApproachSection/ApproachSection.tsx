@@ -11,28 +11,7 @@ import { Button } from '../Button';
 import { APPROACH_CONTENT } from '../../constants';
 import { cn } from '../../utils';
 
-const STEP_METADATA = [
-  {
-    badge: 'Discovery Phase',
-    deliverable: 'Requirement Traceability Matrix',
-    summary: 'Discuss constraints, audit legacy systems, map data flows & define success criteria.',
-  },
-  {
-    badge: 'Architecture Phase',
-    deliverable: 'Approved Functional Design (FDS)',
-    summary: 'Plan hardware/software topology, specify components, and draft validation matrices.',
-  },
-  {
-    badge: 'Execution Phase',
-    deliverable: 'FAT & SAT Verified System',
-    summary: 'Program automation logic, build software pipelines, and conduct rigorous on-site tests.',
-  },
-  {
-    badge: 'Lifecycle Phase',
-    deliverable: 'Commissioning Handover & SLA',
-    summary: 'Deliver validation dossier, train plant operators, and maintain long-term reliability.',
-  },
-];
+const STEP_METADATA = APPROACH_CONTENT.stepMetadata;
 
 export const ApproachSection: React.FC = () => {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
@@ -92,7 +71,7 @@ export const ApproachSection: React.FC = () => {
         {/* Header Row */}
         <div className={styles.headerRow}>
           <div className={styles.headerText}>
-            <div className={styles.overline}>OUR DELIVERY PROCESS</div>
+            <div className={styles.overline}>{APPROACH_CONTENT.sectionOverline}</div>
             <h2 className={styles.title}>{APPROACH_CONTENT.title}</h2>
             <p className={styles.description}>{APPROACH_CONTENT.description}</p>
           </div>

@@ -5,5 +5,4 @@
 export * from './colors';
 export * from './typography';
 export * from './routes';
-export * from './content/index';
-export * from './guidelines';
+export * from './websiteContent';

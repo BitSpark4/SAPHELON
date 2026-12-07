@@ -23,14 +23,14 @@ export const PipelineSection: React.FC = () => {
 
           <div className={styles.infraPreviewCard}>
             <img
-              src="/images/iiot-smart-factory.jpg"
-              alt="Connected IIoT smart factory infrastructure and robotic automation cell"
+              src={pipeline.imageUrl}
+              alt={pipeline.imageAlt}
               className={styles.infraImg}
               loading="lazy"
             />
             <div className={styles.infraBadge}>
               <span className={styles.badgePulse} />
-              <span>Plant Floor Telemetry Active</span>
+              <span>{pipeline.imageBadge}</span>
             </div>
           </div>
         </div>

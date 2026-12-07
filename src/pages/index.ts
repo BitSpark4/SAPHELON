@@ -4,7 +4,6 @@
 
 export * from './HomePage';
 export * from './AboutPage';
-export * from './OverviewPage';
 export * from './ServicesHubPage';
 export * from './ServiceDetailPage';
 export * from './IndustriesPage';

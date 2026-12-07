@@ -10,20 +10,10 @@ import {
   Header,
   PageHero,
   Footer,
-  ThemeSwitcher,
 } from '../../components';
 import { TERMS_OF_USE_CONTENT, ROUTES } from '../../constants';
-import type { ThemeMode } from '../../types';
 
-export interface TermsOfUsePageProps {
-  theme?: ThemeMode;
-  setTheme?: (theme: ThemeMode) => void;
-}
-
-export const TermsOfUsePage: React.FC<TermsOfUsePageProps> = ({
-  theme = 'contour',
-  setTheme = () => {},
-}) => {
+export const TermsOfUsePage: React.FC = () => {
   const { eyebrow, title, titleAccent, lastUpdated, intro, sections } =
     TERMS_OF_USE_CONTENT;
 
@@ -34,7 +24,7 @@ export const TermsOfUsePage: React.FC<TermsOfUsePageProps> = ({
 
   return (
     <div className={styles.page}>
-      <Header theme={theme} />
+      <Header />
 
       <main>
         <PageHero
@@ -62,7 +52,6 @@ export const TermsOfUsePage: React.FC<TermsOfUsePageProps> = ({
       </main>
 
       <Footer />
-      <ThemeSwitcher currentTheme={theme} onThemeChange={setTheme} />
     </div>
   );
 };

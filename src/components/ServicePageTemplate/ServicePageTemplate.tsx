@@ -19,7 +19,7 @@ import { ApproachSection } from '../ApproachSection';
 import { AnimatedServiceIcon } from '../AnimatedServiceIcon';
 import { ServiceDiagram } from './ServiceDiagrams';
 import { ServiceSolutionIcon } from './ServiceSolutionIcon';
-import { ROUTES, SERVICES_REGISTRY } from '../../constants';
+import { ROUTES, SERVICES_REGISTRY, SERVICE_DETAIL_SHARED } from '../../constants';
 import { cn } from '../../utils';
 import type { ServiceDetailContent } from '../../types';
 
@@ -67,7 +67,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
                 <div className={styles.overviewPromiseHeading}>{service.promise}</div>
               </div>
 
-              <div className={styles.sectionOverline}>SERVICE OVERVIEW</div>
+              <div className={styles.sectionOverline}>{SERVICE_DETAIL_SHARED.overviewOverline}</div>
 
               <h2 className={styles.overviewTitle}>
                 {service.overview?.title || service.promise}
@@ -110,7 +110,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
                     )}
                     onClick={() => setVisualMode('diagram')}
                   >
-                    System Architecture
+                    {SERVICE_DETAIL_SHARED.diagramTabLabel}
                   </button>
                   <button
                     type="button"
@@ -122,7 +122,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
                     )}
                     onClick={() => setVisualMode('photo')}
                   >
-                    Engineering Environment
+                    {SERVICE_DETAIL_SHARED.photoTabLabel}
                   </button>
                 </div>
               )}
@@ -157,10 +157,10 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
       <section className={styles.altSection}>
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
-            <div className={styles.sectionOverline}>DELIVERABLE TECHNICAL CAPABILITIES</div>
-            <h2 className={styles.sectionTitle}>Our Key Solutions</h2>
+            <div className={styles.sectionOverline}>{SERVICE_DETAIL_SHARED.keySolutionsOverline}</div>
+            <h2 className={styles.sectionTitle}>{SERVICE_DETAIL_SHARED.keySolutionsTitle}</h2>
             <p className={styles.sectionSubtitle}>
-              Structured engineering capabilities delivered with transparent scope, concrete deliverables, and documented acceptance criteria:
+              {SERVICE_DETAIL_SHARED.keySolutionsSubtitle}
             </p>
           </div>
 
@@ -237,7 +237,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
             {/* Outcomes We Aim For */}
             <div className={styles.outcomesBox}>
               <h3 className={styles.boxTitle}>{service.outcomesHeading}</h3>
-              <p className={styles.boxNote}>Strategic outcomes driven by disciplined execution:</p>
+              <p className={styles.boxNote}>{SERVICE_DETAIL_SHARED.outcomesNote}</p>
               <ul className={styles.checkList}>
                 {service.outcomes.map((o, oIdx) => (
                   <li key={oIdx} className={styles.checkItem}>
@@ -254,7 +254,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
             <div className={styles.standardsNotice}>
               {service.standardsNote && (
                 <p style={{ margin: '0 0 12px 0' }}>
-                  <strong>Framework Alignment: </strong>
+                  <strong>{SERVICE_DETAIL_SHARED.frameworkPrefix}</strong>
                   {service.standardsNote}
                 </p>
               )}
@@ -276,7 +276,7 @@ export const ServicePageTemplate: React.FC<ServicePageTemplateProps> = ({ servic
       <section className={styles.altSection}>
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
-            <div className={styles.sectionOverline}>COMMON QUESTIONS</div>
+            <div className={styles.sectionOverline}>{SERVICE_DETAIL_SHARED.faqOverline}</div>
             <h2 className={styles.sectionTitle}>{service.faqHeading}</h2>
           </div>
 

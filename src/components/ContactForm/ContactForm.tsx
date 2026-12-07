@@ -130,9 +130,7 @@ export const ContactForm: React.FC = () => {
       <div className={styles.formCard}>
         <div className={`${styles.feedbackBox} ${styles.successBox}`}>
           <h3 className={styles.successTitle}>{form.successTitle}</h3>
-          <p className={styles.successText}>
-            Thank you for contacting SAPHELON. Our team will get back to you.
-          </p>
+          <p className={styles.successText}>{form.successMessage}</p>
           <button
             type="button"
             className={styles.resetBtn}
@@ -288,27 +286,27 @@ export const ContactForm: React.FC = () => {
           {/* Preferred Method of Contact */}
           <div className={`${styles.formGroup} ${styles.fullWidth}`}>
             <span className={styles.label}>Preferred Method of Contact</span>
-            <div className={styles.radioGroup}>
-              <label className={styles.radioLabel}>
-                <input
-                  type="radio"
-                  name="preferredContactMethod"
-                  value="email"
-                  checked={formData.preferredContactMethod === 'email'}
-                  onChange={handleChange}
-                />
-                Email
-              </label>
-              <label className={styles.radioLabel}>
-                <input
-                  type="radio"
-                  name="preferredContactMethod"
-                  value="phone"
-                  checked={formData.preferredContactMethod === 'phone'}
-                  onChange={handleChange}
-                />
-                Phone
-              </label>
+            <div className={styles.radioGroup} role="radiogroup" aria-label="Preferred Method of Contact">
+              {form.preferredContactMethods.map((method) => {
+                const isActive = formData.preferredContactMethod === method.value;
+                return (
+                  <label
+                    key={method.value}
+                    className={`${styles.radioPill} ${isActive ? styles.radioPillActive : ''}`}
+                  >
+                    <input
+                      type="radio"
+                      name="preferredContactMethod"
+                      value={method.value}
+                      checked={isActive}
+                      onChange={handleChange}
+                      className={styles.radioInput}
+                    />
+                    <span className={styles.radioIndicator} aria-hidden="true" />
+                    <span>{method.label}</span>
+                  </label>
+                );
+              })}
             </div>
           </div>
 
@@ -320,6 +318,7 @@ export const ContactForm: React.FC = () => {
             <textarea
               id="message"
               name="message"
+              rows={5}
               required
               className={styles.textarea}
               value={formData.message}
@@ -350,7 +349,7 @@ export const ContactForm: React.FC = () => {
             </label>
           </div>
 
-          {/* Submit Button */}
+          {/* Submit Button + Confidentiality Reassurance */}
           <div className={`${styles.formGroup} ${styles.fullWidth}`}>
             <Button
               type="submit"
@@ -362,6 +361,24 @@ export const ContactForm: React.FC = () => {
             >
               {status === 'submitting' ? 'Submitting Enquiry...' : form.submitButtonText}
             </Button>
+            <div className={styles.confidentialityFooter}>
+              <svg
+                className={styles.lockIcon}
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>{form.confidentialityNote}</span>
+            </div>
           </div>
         </div>
 

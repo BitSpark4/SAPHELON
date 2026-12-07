@@ -51,8 +51,10 @@ export const APP_ROUTES = {
 
 export const EXTERNAL_LINKS = {
   email: 'mailto:info@saphelon.com',
-  phone: 'tel:+917028242253',
-  displayPhone: '+91 7028242253',
+  phone: 'tel:+919988997808',
+  displayPhone: '+91 99889 97808',
+  secondaryPhone: 'tel:+917028242253',
+  secondaryDisplayPhone: '+91 7028242253',
   displayEmail: 'info@saphelon.com',
   location: 'Pune, Maharashtra, India',
   companyName: 'Saphelon Labs Private Limited',

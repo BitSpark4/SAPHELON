@@ -5,14 +5,13 @@
  * Aligned with SAPHELON-Content-Plan.md Section 2.
  */
 
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import styles from './App.module.css';
 import { BrandDefs, ScrollToTop, PageSeo } from './components';
 import {
   HomePage,
   AboutPage,
-  OverviewPage,
   ServicesHubPage,
   ServiceDetailPage,
   IndustriesPage,
@@ -24,11 +23,17 @@ import {
   NotFoundPage,
   LogoGuidelinesPage,
 } from './pages';
-import { useTheme } from './hooks';
 import { ROUTES } from './constants';
 
 export const App: React.FC = () => {
-  const { theme, setTheme } = useTheme('contour');
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', 'contour');
+    try {
+      localStorage.removeItem('saphelon-theme');
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, []);
 
   return (
     <BrowserRouter>
@@ -41,173 +46,92 @@ export const App: React.FC = () => {
         {/* Declarative Multi-Page Route Definitions */}
         <Routes>
           {/* 01 Home */}
-          <Route
-            path={ROUTES.home}
-            element={<HomePage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path={ROUTES.home} element={<HomePage />} />
 
-          {/* 02 About Us */}
-          <Route
-            path={ROUTES.about}
-            element={<AboutPage theme={theme} setTheme={setTheme} />}
-          />
+          {/* 02 About Us (includes Company Overview) */}
+          <Route path={ROUTES.about} element={<AboutPage />} />
 
-          {/* Company Overview */}
+          {/* Legacy Company Overview redirect to unified About Us page */}
           <Route
             path={ROUTES.overview}
-            element={<OverviewPage theme={theme} setTheme={setTheme} />}
+            element={<Navigate to={ROUTES.about} replace />}
           />
 
           {/* 03 Services Hub */}
-          <Route
-            path={ROUTES.services}
-            element={<ServicesHubPage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path={ROUTES.services} element={<ServicesHubPage />} />
 
           {/* 04 Industrial Automation */}
           <Route
             path={ROUTES.industrialAutomation}
-            element={
-              <ServiceDetailPage
-                slug="industrial-automation"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="industrial-automation" />}
           />
 
           {/* 05 IIoT & Industry 4.0 */}
           <Route
             path={ROUTES.iiotIndustry40}
-            element={
-              <ServiceDetailPage
-                slug="iiot-industry-4-0"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="iiot-industry-4-0" />}
           />
 
           {/* 06 Artificial Intelligence */}
           <Route
             path={ROUTES.artificialIntelligence}
-            element={
-              <ServiceDetailPage
-                slug="artificial-intelligence"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="artificial-intelligence" />}
           />
 
-          {/* 07 Software Solutions */}
+          {/* 07 Software Solutions & Application Modernisation */}
           <Route
             path={ROUTES.softwareSolutions}
-            element={
-              <ServiceDetailPage
-                slug="software-solutions"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="software-solutions" />}
           />
 
           {/* 05 Control Panel Design */}
           <Route
             path={ROUTES.controlPanelDesign}
-            element={
-              <ServiceDetailPage
-                slug="control-panel-design"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="control-panel-design" />}
           />
 
           {/* 06 Application Modernisation */}
           <Route
             path={ROUTES.applicationModernisation}
-            element={
-              <ServiceDetailPage
-                slug="application-modernisation"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="application-modernisation" />}
           />
 
-          {/* 07 Technical Support & Validation */}
+          {/* 07 Technical Support, AMC & Validation */}
           <Route
             path={ROUTES.technicalSupportValidation}
-            element={
-              <ServiceDetailPage
-                slug="technical-support-validation"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="technical-support-validation" />}
           />
 
           {/* 08 Pharmaceutical & CSV Solutions */}
           <Route
             path={ROUTES.pharmaceuticalCsv}
-            element={
-              <ServiceDetailPage
-                slug="pharmaceutical-csv"
-                theme={theme}
-                setTheme={setTheme}
-              />
-            }
+            element={<ServiceDetailPage slug="pharmaceutical-csv" />}
           />
 
           {/* Dynamic Service Sub-route */}
-          <Route
-            path="/services/:slug"
-            element={<ServiceDetailPage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path="/services/:slug" element={<ServiceDetailPage />} />
 
           {/* 09 Industries */}
-          <Route
-            path={ROUTES.industries}
-            element={<IndustriesPage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path={ROUTES.industries} element={<IndustriesPage />} />
 
           {/* 10 Our Approach */}
-          <Route
-            path={ROUTES.approach}
-            element={<ApproachPage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path={ROUTES.approach} element={<ApproachPage />} />
 
           {/* Careers */}
-          <Route
-            path={ROUTES.careers}
-            element={<CareersPage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path={ROUTES.careers} element={<CareersPage />} />
 
           {/* 11 Contact Us */}
-          <Route
-            path={ROUTES.contact}
-            element={<ContactPage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path={ROUTES.contact} element={<ContactPage />} />
 
           {/* Legal Pages */}
-          <Route
-            path={ROUTES.privacyPolicy}
-            element={<PrivacyPolicyPage theme={theme} setTheme={setTheme} />}
-          />
-          <Route
-            path={ROUTES.termsOfUse}
-            element={<TermsOfUsePage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path={ROUTES.privacyPolicy} element={<PrivacyPolicyPage />} />
+          <Route path={ROUTES.termsOfUse} element={<TermsOfUsePage />} />
 
           {/* Brand Logo Guidelines */}
           <Route path={ROUTES.guidelines} element={<LogoGuidelinesPage />} />
 
           {/* 404 Catch-All */}
-          <Route
-            path="*"
-            element={<NotFoundPage theme={theme} setTheme={setTheme} />}
-          />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
     </BrowserRouter>

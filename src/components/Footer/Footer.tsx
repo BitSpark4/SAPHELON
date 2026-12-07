@@ -52,6 +52,14 @@ export const Footer: React.FC = () => {
                 {service.label}
               </Link>
             ))}
+            {FOOTER_CONTENT.servicesMoreLink && (
+              <Link
+                to={FOOTER_CONTENT.servicesMoreLink.href}
+                className={styles.moreServicesBtn}
+              >
+                {FOOTER_CONTENT.servicesMoreLink.label}
+              </Link>
+            )}
           </div>
 
           {/* Column 4: Get in Touch */}
@@ -61,9 +69,11 @@ export const Footer: React.FC = () => {
             <a href={FOOTER_CONTENT.emailLink} className={styles.link}>
               {FOOTER_CONTENT.email}
             </a>
-            <a href={FOOTER_CONTENT.phoneLink} className={styles.link}>
-              {FOOTER_CONTENT.phone}
-            </a>
+            {FOOTER_CONTENT.phones.map((item) => (
+              <a key={item.href} href={item.href} className={styles.link}>
+                {item.display}
+              </a>
+            ))}
 
             {/* Render social icons only if real URLs exist */}
             {(FOOTER_CONTENT.linkedin || FOOTER_CONTENT.youtube) && (

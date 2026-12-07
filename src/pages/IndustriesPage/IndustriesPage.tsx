@@ -1,118 +1,219 @@
 /**
- * IndustriesPage route component rendering alternating 2-column split blocks
- * across 6 target industrial sectors.
- * Source: SAPHELON-Content-Master.md Section 9 and Phase 1 Scope-Locked Upgrades.
+ * IndustriesPage route component (/industries) presenting:
+ * 1. Split-screen Hero with clickable Sector Coverage Matrix card
+ * 2. Sticky quick-jump / interactive sector filter bar
+ * 3. 2-column enterprise card grid with real-world photography, challenge overview,
+ *    3 tight deliverables, service tags, and sector CTA
+ * 4. 4-column Cross-Industry Compliance & Engineering Standards strip
+ * 5. Closing CTA
  */
 
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './IndustriesPage.module.css';
 import {
   Header,
-  PageHero,
+  Breadcrumb,
   Button,
   Footer,
-  ThemeSwitcher,
 } from '../../components';
 import { INDUSTRIES_CONTENT, ROUTES } from '../../constants';
 import { cn } from '../../utils';
-import type { ThemeMode } from '../../types';
 
-export interface IndustriesPageProps {
-  theme?: ThemeMode;
-  setTheme?: (theme: ThemeMode) => void;
-}
+export const IndustriesPage: React.FC = () => {
+  const {
+    hero,
+    allFilterLabel,
+    cardCtaText,
+    standardsOverline,
+    standardsTitle,
+    standards,
+    sectors,
+    cta,
+  } = INDUSTRIES_CONTENT;
 
-export const IndustriesPage: React.FC<IndustriesPageProps> = ({
-  theme = 'contour',
-  setTheme = () => {},
-}) => {
-  const { hero, sectors, cta } = INDUSTRIES_CONTENT;
+  const [selectedSectorId, setSelectedSectorId] = useState<string>('all');
 
   const breadcrumbs = [
     { label: 'Home', href: ROUTES.home },
     { label: 'Industries' },
   ];
 
+  const visibleSectors =
+    selectedSectorId === 'all'
+      ? sectors
+      : sectors.filter((sector) => sector.id === selectedSectorId);
+
+  const handleMatrixJump = (sectorId: string) => {
+    setSelectedSectorId('all');
+    requestAnimationFrame(() => {
+      const target = document.getElementById(`sector-${sectorId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  };
+
   return (
     <div className={styles.page}>
-      <Header theme={theme} />
+      <Header />
 
       <main>
-        {/* 1. Page Hero */}
-        <PageHero
-          breadcrumbs={breadcrumbs}
-          eyebrow={hero.eyebrow}
-          title={hero.title}
-          titleAccent={hero.titleAccent}
-          subtitle={hero.subtitle}
-        />
+        {/* 1. Split-Screen Hero + Sector Coverage Matrix */}
+        <section className={styles.heroSection} data-part="page-hero">
+          <div className={styles.container}>
+            <div className={styles.heroGrid}>
+              {/* Left (7 cols) */}
+              <div className={styles.heroLeft}>
+                <Breadcrumb items={breadcrumbs} />
+                <div className={styles.heroEyebrow}>{hero.eyebrow}</div>
+                <h1 className={styles.heroTitle}>
+                  {hero.title}
+                  <span className={styles.heroAccent}>{hero.titleAccent}</span>
+                </h1>
+                <p className={styles.heroSubtitle}>{hero.subtitle}</p>
+              </div>
 
-        {/* 2. Alternating Sector Deep Dives (6 Sectors) */}
+              {/* Right (5 cols): Sector Coverage Matrix */}
+              <aside className={styles.matrixCard} aria-label={hero.matrixTitle}>
+                <div className={styles.matrixHeader}>
+                  <span className={styles.matrixTitle}>{hero.matrixTitle}</span>
+                  <span className={styles.matrixBadge}>{hero.matrixBadge}</span>
+                </div>
+
+                <div className={styles.matrixList}>
+                  {sectors.map((sector, idx) => {
+                    const num = sector.number || String(idx + 1).padStart(2, '0');
+                    return (
+                      <a
+                        key={sector.id}
+                        href={`#sector-${sector.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleMatrixJump(sector.id);
+                        }}
+                        className={styles.matrixLink}
+                      >
+                        <span className={styles.matrixNum}>{num}</span>
+                        <span className={styles.matrixName}>{sector.title}</span>
+                        <span className={styles.matrixArrow} aria-hidden="true">→</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Sticky Quick-Jump / Filter Bar */}
+        <div className={styles.stickyFilterBar} role="region" aria-label="Sector filter">
+          <div className={styles.container}>
+            <div className={styles.filterScrollRow}>
+              <button
+                type="button"
+                onClick={() => setSelectedSectorId('all')}
+                aria-pressed={selectedSectorId === 'all'}
+                className={cn(
+                  styles.filterPill,
+                  selectedSectorId === 'all' && styles.filterPillActive
+                )}
+              >
+                {allFilterLabel}
+              </button>
+
+              {sectors.map((sector) => {
+                const isActive = selectedSectorId === sector.id;
+                return (
+                  <button
+                    key={sector.id}
+                    type="button"
+                    onClick={() => setSelectedSectorId(sector.id)}
+                    aria-pressed={isActive}
+                    className={cn(styles.filterPill, isActive && styles.filterPillActive)}
+                  >
+                    {sector.filterLabel || sector.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* 3. 2-Column Enterprise Industry Card Grid */}
         <section className={styles.section}>
           <div className={styles.container}>
-            <div className={styles.sectorList}>
-              {sectors.map((sector, index) => {
-                // Alternating layout: even index = Image Left / Content Right; odd index = Content Left / Image Right
-                const isReversed = index % 2 !== 0;
+            <div
+              className={cn(
+                styles.cardsGrid,
+                visibleSectors.length === 1 && styles.cardsGridSingle
+              )}
+            >
+              {visibleSectors.map((sector, index) => {
+                const num = sector.number || String(index + 1).padStart(2, '0');
+                const highlights =
+                  sector.deliverableHighlights ||
+                  sector.capabilities.slice(0, 3).map((c) => c.boldTitle);
+                const tags = sector.serviceTags || sector.services || [];
 
                 return (
                   <article
                     key={sector.id}
-                    className={cn(
-                      styles.sectorBlock,
-                      isReversed && styles.sectorBlockReversed
-                    )}
+                    id={`sector-${sector.id}`}
+                    className={styles.industryCard}
                   >
-                    {/* Visual Column */}
-                    <div className={styles.visualCol}>
-                      <img
-                        src={sector.imageUrl}
-                        alt={sector.imageAlt}
-                        className={styles.sectorImg}
-                        loading="lazy"
-                      />
-                      <div className={styles.imageScrim} />
-                      <div className={styles.sectorBadge}>
-                        <span className={styles.badgeDot} />
-                        <span>{sector.badge}</span>
+                    <div>
+                      {/* Top Real-World Photo Header (h-52 = 208px) */}
+                      <div className={styles.cardMediaHeader}>
+                        <img
+                          src={sector.imageUrl}
+                          alt={sector.imageAlt}
+                          className={styles.cardImg}
+                          loading="lazy"
+                        />
+                        <div className={styles.cardMediaScrim} />
+                        <div className={styles.statusPill}>
+                          <span className={styles.statusDot} />
+                          <span>{sector.statusBadge || sector.badge}</span>
+                        </div>
+                      </div>
+
+                      {/* Body Content */}
+                      <div className={styles.cardBody}>
+                        <div className={styles.cardEyebrow}>
+                          SECTOR {num} · {(sector.filterLabel || sector.title).toUpperCase()}
+                        </div>
+                        <h2 className={styles.cardTitle}>{sector.title}</h2>
+                        <p className={styles.cardSummary}>
+                          {sector.challengeSummary || sector.intro}
+                        </p>
+
+                        <ul className={styles.deliverablesList}>
+                          {highlights.slice(0, 3).map((item, hIdx) => (
+                            <li key={hIdx} className={styles.deliverableItem}>
+                              <span className={styles.deliverableCheck} aria-hidden="true">
+                                ✓
+                              </span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
 
-                    {/* Content Column */}
-                    <div className={styles.textCol}>
-                      <div className={styles.sectorHeader}>
-                        <div className={styles.sectorIndex}>
-                          SECTOR {String(index + 1).padStart(2, '0')}
-                        </div>
-                        <h2 className={styles.sectorTitle}>{sector.title}</h2>
-                        <p className={styles.sectorIntro}>{sector.intro}</p>
-                      </div>
-
-                      {/* 4 Capabilities with Bold Lead-ins */}
-                      <ul className={styles.capabilitiesList}>
-                        {sector.capabilities.map((cap, cIdx) => (
-                          <li key={cIdx} className={styles.capabilityItem}>
-                            <span className={styles.capabilityIcon} aria-hidden="true">
-                              ✓
-                            </span>
-                            <span>
-                              <strong className={styles.capabilityBold}>
-                                {cap.boldTitle}:
-                              </strong>
-                              {cap.description}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* 3-4 Rounded Capability Pill Badges */}
-                      <div className={styles.pillsRow}>
-                        {sector.pills.map((pill, pIdx) => (
-                          <span key={pIdx} className={styles.pillBadge}>
-                            {pill}
+                    {/* Card Footer */}
+                    <div className={styles.cardFooter}>
+                      <div className={styles.serviceTagsRow}>
+                        {tags.map((tag) => (
+                          <span key={tag} className={styles.serviceTag}>
+                            {tag}
                           </span>
                         ))}
                       </div>
+
+                      <Link to={ROUTES.contact} className={styles.cardCtaLink}>
+                        {cardCtaText}
+                      </Link>
                     </div>
                   </article>
                 );
@@ -121,7 +222,29 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
           </div>
         </section>
 
-        {/* 3. Closing CTA */}
+        {/* 4. Cross-Industry Compliance & Engineering Standards Strip */}
+        <section className={styles.standardsSection}>
+          <div className={styles.container}>
+            <div className={styles.standardsHeader}>
+              <div className={styles.standardsOverline}>{standardsOverline}</div>
+              <h2 className={styles.standardsTitle}>{standardsTitle}</h2>
+            </div>
+
+            <div className={styles.standardsGrid}>
+              {standards.map((std, sIdx) => (
+                <div key={std.title} className={styles.standardCard}>
+                  <span className={styles.standardIndex}>
+                    {String(sIdx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className={styles.standardTitle}>{std.title}</h3>
+                  <p className={styles.standardDesc}>{std.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Closing CTA */}
         <section className={styles.ctaSection}>
           <div className={styles.ctaContainer}>
             <h2 className={styles.ctaTitle}>{cta.heading}</h2>
@@ -134,7 +257,6 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
       </main>
 
       <Footer />
-      <ThemeSwitcher currentTheme={theme} onThemeChange={setTheme} />
     </div>
   );
 };

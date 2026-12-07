@@ -14,7 +14,6 @@
   background-color: var(--color-section-alt-bg);
   padding: var(--spacing-section-y) 0;
   border-bottom: 1px solid var(--color-card-border);
-  transition: background-color 0.25s ease;
 }
 
 .container {
@@ -24,9 +23,168 @@
   box-sizing: border-box;
 }
 
+/* ==========================================================================
+   1. Split-Screen Hero + Project Governance & Quality Gates Card
+   ========================================================================== */
+.heroSection {
+  position: relative;
+  padding: 144px 0 72px;
+  background: var(--color-hero-bg);
+  border-bottom: 1px solid var(--color-card-border);
+  overflow: hidden;
+}
+
+.heroSection nav a {
+  color: var(--color-hero-subtitle);
+}
+
+.heroSection nav span {
+  color: var(--color-hero-title);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+.heroEyebrow {
+  font-size: var(--font-size-overline);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-overline);
+  text-transform: uppercase;
+  color: var(--color-hero-overline);
+  margin-bottom: 16px;
+}
+
+.heroTitle {
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.06;
+  letter-spacing: var(--letter-spacing-tighter);
+  color: var(--color-hero-title);
+  margin: 0 0 20px 0;
+}
+
+.heroAccent {
+  color: var(--color-hero-accent);
+}
+
+.heroSubtitle {
+  font-size: var(--font-size-body-lg);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  color: var(--color-hero-subtitle);
+  margin: 0;
+  max-width: 620px;
+}
+
+.governanceCard {
+  background: rgba(14, 20, 40, 0.92);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-2xl);
+  padding: 24px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.governanceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.governanceTitle {
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: 0.01em;
+}
+
+.governanceBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  color: var(--brand-clarity-cyan);
+  background: rgba(27, 224, 253, 0.1);
+  border: 1px solid rgba(27, 224, 253, 0.28);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.gatesList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gateRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 16, 34, 0.72);
+  border: 1px solid var(--color-card-border);
+  transition: border-color var(--transition-fast);
+}
+
+.gateRow:hover {
+  border-color: var(--brand-saphelon-blue);
+}
+
+.gateBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  color: var(--brand-clarity-cyan);
+  background: rgba(0, 78, 252, 0.16);
+  border: 1px solid rgba(0, 78, 252, 0.35);
+  border-radius: var(--radius-xs);
+  padding: 4px 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.gateText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gateTitle {
+  font-size: 14.5px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.gateDesc {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Shared Section Headers
+   ========================================================================== */
 .sectionHeader {
-  margin-bottom: 56px;
-  max-width: 680px;
+  margin-bottom: 44px;
+  max-width: 720px;
 }
 
 .sectionOverline {
@@ -36,7 +194,6 @@
   color: var(--color-text-highlight);
   text-transform: uppercase;
   margin-bottom: 12px;
-  transition: color 0.25s ease;
 }
 
 .sectionTitle {
@@ -45,41 +202,101 @@
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-tight);
   color: var(--color-text-primary);
-  margin: 0 0 16px 0;
-  transition: color 0.25s ease;
+  margin: 0 0 14px 0;
 }
 
-/* 4 Phases & 6 Stages Flow */
-.phasesFlow {
+.sectionSubtitle {
+  font-size: var(--font-size-body-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. Connected Vertical Timeline + Deliverable Artifact Chips
+   ========================================================================== */
+.timelineWrap {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 28px;
+}
+
+.timelineRow {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.timelineRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timelineNode {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-card-bg);
+  border: 2px solid var(--brand-saphelon-blue);
+  box-shadow: 0 0 0 4px rgba(0, 78, 252, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-weight: var(--font-weight-extrabold);
+  color: var(--brand-clarity-cyan);
+  flex-shrink: 0;
+  margin-top: 28px;
+}
+
+.timelineLine {
+  width: 2px;
+  flex: 1;
+  min-height: 36px;
+  margin-top: 10px;
+  margin-bottom: -38px;
+  background: linear-gradient(180deg, var(--brand-saphelon-blue) 0%, var(--color-card-border) 100%);
 }
 
 .phaseCard {
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-2xl);
-  padding: 40px 36px;
+  padding: 34px 32px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: border-color var(--transition-normal);
+}
+
+.phaseCard:hover {
+  border-color: var(--brand-saphelon-blue);
 }
 
 .phaseHeader {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 18px;
   border-bottom: 1px solid var(--color-card-border);
   padding-bottom: 18px;
 }
 
-.phaseNumber {
-  font-size: 24px;
+.phaseTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phaseNumberMobile {
+  display: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 16px;
   font-weight: var(--font-weight-extrabold);
-  color: var(--color-text-highlight);
-  transition: color 0.25s ease;
+  color: var(--brand-clarity-cyan);
 }
 
 .phaseName {
@@ -87,39 +304,38 @@
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
   margin: 0;
-  transition: color 0.25s ease;
 }
 
 .phaseSummary {
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--color-text-muted);
-  margin: 0 0 0 auto;
+  margin: 0;
+  text-align: right;
 }
 
 .stagesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
 }
 
 .stageCard {
-  background: var(--color-card-bg);
+  background: rgba(10, 16, 34, 0.65);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  gap: 8px;
 }
 
 .stageLabel {
-  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-highlight);
-  transition: color 0.25s ease;
 }
 
 .stageTitle {
@@ -127,7 +343,6 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin: 0;
-  transition: color 0.25s ease;
 }
 
 .stageDesc {
@@ -135,66 +350,314 @@
   line-height: var(--line-height-body);
   color: var(--color-text-secondary);
   margin: 0;
-  transition: color 0.25s ease;
 }
 
-/* Success & Principles Split Grid */
-.splitGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+.deliverablesStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-card-border);
 }
 
-.listBox {
+.deliverablesLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.deliverablesChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.artifactChip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  background: rgba(0, 78, 252, 0.1);
+  border: 1px solid rgba(0, 78, 252, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 5px 11px;
+}
+
+/* ==========================================================================
+   3. Delivery Tracks Comparison Strip
+   ========================================================================== */
+.tracksHeaderRow {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.tracksHeaderText {
+  max-width: 720px;
+}
+
+.trackTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--color-page-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-xl);
+  padding: 6px;
+  width: fit-content;
+}
+
+.trackTab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  padding: 10px 18px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.trackTab:hover {
+  color: var(--color-text-primary);
+}
+
+.trackTabActive {
+  background: var(--brand-saphelon-blue);
+  color: var(--brand-white);
+  border-color: var(--brand-saphelon-blue);
+}
+
+.trackPanel {
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-2xl);
-  padding: 40px 36px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  gap: 28px;
 }
 
-.listHeading {
+.trackSummaryBand {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.trackMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trackBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  color: var(--brand-clarity-cyan);
+}
+
+.trackTitle {
   font-size: 22px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
   margin: 0;
-  transition: color 0.25s ease;
 }
 
-.checkList {
-  list-style: none;
+.trackSummary {
+  font-size: 15px;
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
   margin: 0;
-  padding: 0;
+}
+
+.trackFocusList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.trackFocusPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  background: rgba(10, 16, 34, 0.72);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.trackFocusCheck {
+  color: var(--brand-clarity-cyan);
+  font-weight: var(--font-weight-bold);
+}
+
+.trackPhasesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.trackPhaseCard {
+  background: rgba(10, 16, 34, 0.65);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
-.checkItem {
+.trackPhaseTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trackPhaseId {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  color: var(--brand-clarity-cyan);
+  background: rgba(27, 224, 253, 0.1);
+  border: 1px solid rgba(27, 224, 253, 0.25);
+  border-radius: var(--radius-xs);
+  padding: 3px 7px;
+}
+
+.trackPhaseName {
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.trackPhaseDetail {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. Success Criteria & Delivery Principles Structured Sub-Cards
+   ========================================================================== */
+.splitGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.governanceColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.columnHeader {
+  display: flex;
+  flex-direction: column;
+}
+
+.columnHeading {
+  font-size: 26px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.subCardsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subCard {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(30, 41, 59, 0.9);
+  border-radius: var(--radius-xl);
+  padding: 18px 20px;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-  transition: color 0.25s ease;
+  gap: 14px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.checkIcon {
-  color: var(--color-text-highlight);
-  font-weight: bold;
+.subCard:hover {
+  border-color: var(--brand-saphelon-blue);
+  transform: translateX(3px);
+}
+
+.subCardBadgeCheck,
+.subCardBadgeNum {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  margin-top: 1px;
-  transition: color 0.25s ease;
+  margin-top: 2px;
+  font-weight: var(--font-weight-bold);
 }
 
-/* Engagement Models */
+.subCardBadgeCheck {
+  background: rgba(27, 224, 253, 0.12);
+  border: 1px solid rgba(27, 224, 253, 0.3);
+  color: var(--brand-clarity-cyan);
+  font-size: 14px;
+}
+
+.subCardBadgeNum {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: rgba(0, 78, 252, 0.16);
+  border: 1px solid rgba(0, 78, 252, 0.36);
+  color: var(--brand-clarity-cyan);
+  font-size: 12px;
+}
+
+.subCardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subCardTitle {
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.subCardDesc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. Engagement Models (with BEST FOR Tags & Typical Outputs)
+   ========================================================================== */
 .modelsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 
@@ -202,19 +665,36 @@
   background: var(--color-card-bg);
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-xl);
-  padding: 32px 28px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  gap: 14px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.modelCard:hover {
+  border-color: var(--brand-saphelon-blue);
+  transform: translateY(-2px);
+}
+
+.bestForBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  color: var(--brand-clarity-cyan);
+  background: rgba(27, 224, 253, 0.1);
+  border: 1px solid rgba(27, 224, 253, 0.24);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  width: fit-content;
 }
 
 .modelTitle {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
   margin: 0;
-  transition: color 0.25s ease;
 }
 
 .modelDesc {
@@ -222,16 +702,41 @@
   line-height: var(--line-height-body);
   color: var(--color-text-secondary);
   margin: 0;
-  transition: color 0.25s ease;
 }
 
-/* CTA */
+.typicalOutputRow {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-card-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.typicalOutputLabel {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-highlight);
+}
+
+.typicalOutputValue {
+  font-size: 13.5px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   6. CTA
+   ========================================================================== */
 .ctaSection {
   padding: var(--spacing-cta-y) 0;
   background: var(--color-cta-bg);
   text-align: center;
   border-top: 1px solid var(--color-card-border);
-  transition: background-color 0.25s ease;
 }
 
 .ctaContainer {
@@ -251,7 +756,6 @@
   letter-spacing: var(--letter-spacing-tighter);
   color: var(--color-cta-title);
   margin: 0;
-  transition: color 0.25s ease;
 }
 
 .ctaSubtitle {
@@ -261,18 +765,51 @@
   margin: 0;
 }
 
-@media (max-width: 860px) {
-  .splitGrid {
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .heroGrid,
+  .trackSummaryBand {
     grid-template-columns: 1fr;
   }
 
+  .trackPhasesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .heroSection {
+    padding: 120px 0 54px;
+  }
+
+  .splitGrid,
+  .modelsGrid,
+  .trackPhasesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .timelineRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .timelineRail {
+    display: none;
+  }
+
+  .phaseNumberMobile {
+    display: inline-block;
+  }
+
   .phaseHeader {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .phaseSummary {
-    margin: 0;
-    width: 100%;
+    text-align: left;
   }
 
   .container {

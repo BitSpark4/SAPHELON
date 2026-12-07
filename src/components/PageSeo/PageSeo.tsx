@@ -20,11 +20,8 @@ function getSeoForPath(pathname: string): RouteSeoResult {
   if (normalized === ROUTES.home) {
     return { seo: SEO_DATA.home, canonical: 'https://saphelon.com/', isNotFound: false };
   }
-  if (normalized === ROUTES.about) {
+  if (normalized === ROUTES.about || normalized === ROUTES.overview) {
     return { seo: SEO_DATA.about, canonical: 'https://saphelon.com/about', isNotFound: false };
-  }
-  if (normalized === ROUTES.overview) {
-    return { seo: SEO_DATA.overview, canonical: 'https://saphelon.com/overview', isNotFound: false };
   }
   if (normalized === ROUTES.services) {
     return { seo: SEO_DATA.services, canonical: 'https://saphelon.com/services', isNotFound: false };
@@ -73,10 +70,7 @@ function getSeoForPath(pathname: string): RouteSeoResult {
   }
   if (normalized === ROUTES.guidelines) {
     return {
-      seo: {
-        title: 'Brand Guidelines | SAPHELON',
-        description: 'Brand identity, typography, color palette, and official logo guidelines for SAPHELON LABS PRIVATE LIMITED.',
-      },
+      seo: SEO_DATA.guidelines,
       canonical: 'https://saphelon.com/guidelines',
       isNotFound: false,
     };

@@ -7,7 +7,7 @@
 import React from 'react';
 import styles from './ContactSection.module.css';
 import { Button } from '../Button';
-import { HOME_CONTENT, EXTERNAL_LINKS } from '../../constants';
+import { HOME_CONTENT } from '../../constants';
 
 export const ContactSection: React.FC = () => {
   const { cta } = HOME_CONTENT;
@@ -32,11 +32,11 @@ export const ContactSection: React.FC = () => {
             {cta.primaryCtaText}
           </Button>
           <Button
-            href={EXTERNAL_LINKS.email}
+            href={cta.secondaryCtaHref}
             variant="secondary"
             size="lg"
           >
-            Email Us Directly
+            {cta.secondaryCtaText}
           </Button>
         </div>
       </div>

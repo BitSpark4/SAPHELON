@@ -18,21 +18,13 @@ import {
   ApproachSection,
   ContactSection,
   Footer,
-  ThemeSwitcher,
   IntroOverlay,
 } from '../../components';
 import { useIntroAnimation } from '../../hooks';
-import type { ThemeMode } from '../../types';
 
-export interface HomePageProps {
-  theme: ThemeMode;
-  setTheme: (theme: ThemeMode) => void;
-}
-
-export const HomePage: React.FC<HomePageProps> = ({ theme, setTheme }) => {
+export const HomePage: React.FC = () => {
   const {
     isPlaying,
-    finishIntro,
     navMarkRef,
     navWordRef,
     navLinksRef,
@@ -42,17 +34,10 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, setTheme }) => {
     ovRingsRef,
   } = useIntroAnimation(true);
 
-  // If theme is switched, stop the intro animation early
-  const handleThemeChange = (newTheme: ThemeMode) => {
-    finishIntro();
-    setTheme(newTheme);
-  };
-
   return (
     <div className={styles.page}>
       {/* Header and Navigation */}
       <Header
-        theme={theme}
         navMarkRef={navMarkRef}
         navWordRef={navWordRef}
         navLinksRef={navLinksRef}
@@ -61,7 +46,7 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, setTheme }) => {
       {/* Main Page Flow per Blueprint */}
       <main>
         {/* 1. Hero with Contour rings and dock target */}
-        <Hero theme={theme} heroContentRef={heroContentRef} />
+        <Hero heroContentRef={heroContentRef} />
 
         {/* 2. Who We Are snapshot */}
         <AboutSection />
@@ -90,12 +75,6 @@ export const HomePage: React.FC<HomePageProps> = ({ theme, setTheme }) => {
 
       {/* Footer */}
       <Footer />
-
-      {/* Floating Theme Switcher */}
-      <ThemeSwitcher
-        currentTheme={theme}
-        onThemeChange={handleThemeChange}
-      />
 
       {/* Opening Intro Animation Overlay (plays once on home page only) */}
       {isPlaying && (

@@ -7,20 +7,16 @@
 import React from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import styles from './ServiceDetailPage.module.css';
-import { Header, ServicePageTemplate, Footer, ThemeSwitcher } from '../../components';
+import { Header, ServicePageTemplate, Footer } from '../../components';
 import { SERVICE_PAGES_MAP, ROUTES } from '../../constants';
-import type { ThemeMode, ServiceDetailContent } from '../../types';
+import type { ServiceDetailContent } from '../../types';
 
 export interface ServiceDetailPageProps {
-  theme?: ThemeMode;
-  setTheme?: (theme: ThemeMode) => void;
   service?: ServiceDetailContent;
   slug?: string;
 }
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
-  theme = 'contour',
-  setTheme = () => {},
   service: explicitService,
   slug: explicitSlug,
 }) => {
@@ -35,12 +31,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
 
   return (
     <div className={styles.page}>
-      <Header theme={theme} />
+      <Header />
       <main>
         <ServicePageTemplate service={serviceData} />
       </main>
       <Footer />
-      <ThemeSwitcher currentTheme={theme} onThemeChange={setTheme} />
     </div>
   );
 };

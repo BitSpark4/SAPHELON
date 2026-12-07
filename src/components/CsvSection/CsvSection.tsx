@@ -26,14 +26,14 @@ export const CsvSection: React.FC = () => {
         <div className={styles.rightWrap}>
           <div className={styles.imageCard}>
             <img
-              src="/images/pharma-csv-facility.jpg"
-              alt="Automated pharmaceutical validation cleanroom and bioreactor packaging line"
+              src={CSV_CONTENT.imageUrl}
+              alt={CSV_CONTENT.imageAlt}
               className={styles.csvImage}
               loading="lazy"
             />
             <div className={styles.imageBadge}>
               <span className={styles.badgeDot} />
-              <span>GAMP 5 & 21 CFR Part 11 Aligned</span>
+              <span>{CSV_CONTENT.imageBadge}</span>
             </div>
           </div>
 

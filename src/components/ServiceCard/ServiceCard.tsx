@@ -49,9 +49,16 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service, index = 0 }) 
       )}
       <h3 className={styles.title}>{service.title}</h3>
       <p className={styles.description}>{service.description}</p>
-      <Link to={service.href} className={styles.link}>
-        {service.linkText}
-      </Link>
+      <div className={styles.linksRow}>
+        <Link to={service.href} className={styles.link}>
+          {service.linkText}
+        </Link>
+        {service.secondaryHref && service.secondaryLinkText && (
+          <Link to={service.secondaryHref} className={styles.secondaryLink}>
+            {service.secondaryLinkText}
+          </Link>
+        )}
+      </div>
     </div>
   );
 };
