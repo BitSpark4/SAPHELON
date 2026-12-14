@@ -50,7 +50,8 @@ const FounderAvatar: React.FC<{ founder: FounderProfile }> = ({ founder }) => {
 
   return (
     <div className={styles.founderAvatarFallback} aria-hidden="true">
-      <span>{getInitials(founder.name)}</span>
+      <BrandMark variant="color" width={36} height={44} />
+      <span className={styles.founderInitialsTag}>{getInitials(founder.name)}</span>
     </div>
   );
 };
@@ -357,26 +358,33 @@ export const AboutPage: React.FC = () => {
 
             {leadership.showFounderCards && leadership.founders && (
               <div className={styles.foundersGrid}>
-                {leadership.founders.map((founder) => (
+                {leadership.founders.map((founder, idx) => (
                   <article key={founder.name} className={styles.founderCard}>
-                    <div>
-                      <div className={styles.founderHeader}>
-                        <FounderAvatar founder={founder} />
-                        <div className={styles.founderIdentity}>
-                          <h3 className={styles.founderName}>{founder.name}</h3>
-                          <p className={styles.founderTitle}>{founder.title}</p>
-                          {founder.qualification && (
-                            <p className={styles.founderQualification}>
-                              {founder.qualification}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      {founder.bio && (
-                        <p className={styles.founderBio}>{founder.bio}</p>
-                      )}
+                    <div className={styles.founderTopBar}>
+                      <span className={styles.founderRolePill}>
+                        {founder.role || (idx === 0 ? 'Founder & CEO' : 'Co-Founder & COO')}
+                      </span>
+                      <span className={styles.founderEntityLabel}>Saphelon Labs</span>
                     </div>
+
+                    <div className={styles.founderHeader}>
+                      <FounderAvatar founder={founder} />
+                      <div className={styles.founderIdentity}>
+                        <h3 className={styles.founderName}>{founder.name}</h3>
+                        <p className={styles.founderTitle}>{founder.title}</p>
+                        {founder.qualification && (
+                          <p className={styles.founderQualification}>
+                            {founder.qualification}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {founder.bio && (
+                      <div className={styles.founderBioWrap}>
+                        <p className={styles.founderBio}>{founder.bio}</p>
+                      </div>
+                    )}
 
                     {founder.tags && founder.tags.length > 0 && (
                       <div className={styles.founderTags}>

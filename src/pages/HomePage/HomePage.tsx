@@ -12,7 +12,6 @@ import {
   AboutSection,
   ServicesSection,
   PipelineSection,
-  CsvSection,
   IndustriesSection,
   WhySection,
   ApproachSection,
@@ -57,10 +56,7 @@ export const HomePage: React.FC = () => {
         {/* 4. Plant Floor to Decision connected pipeline */}
         <PipelineSection />
 
-        {/* 5. Pharmaceutical CSV Solutions */}
-        <CsvSection />
-
-        {/* 6. Industries We Support */}
+        {/* 5. Industries We Support */}
         <IndustriesSection />
 
         {/* 7. Why SAPHELON (5 points) */}

@@ -391,6 +391,23 @@ export const AnimatedServiceIcon: React.FC<AnimatedServiceIconProps> = ({
           </svg>
         );
 
+      case 'plant-engineering':
+        return (
+          <svg
+            className={styles.svgIcon}
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect x="10" y="34" width="44" height="18" rx="3" stroke="var(--color-card-border)" strokeWidth="2" fill="var(--color-section-alt-bg)" />
+            <path d="M16 34V22L28 28V20L40 26V14H48V34" stroke="var(--color-text-highlight)" strokeWidth="2.2" strokeLinejoin="round" />
+            <circle cx="22" cy="43" r="3" fill="var(--brand-saphelon-blue)" />
+            <circle cx="32" cy="43" r="3" fill="var(--color-text-highlight)" />
+            <circle cx="42" cy="43" r="3" fill="var(--brand-innovation-violet)" />
+          </svg>
+        );
+
       default:
         // Generic fallback symbol
         return (

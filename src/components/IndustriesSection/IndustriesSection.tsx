@@ -12,6 +12,7 @@ import { HOME_CONTENT, INDUSTRIES_LIST, ROUTES } from '../../constants';
 
 export const IndustriesSection: React.FC = () => {
   const { industries } = HOME_CONTENT;
+  const featuredSectors = INDUSTRIES_LIST.filter((s) => s.featuredOnHome !== false).slice(0, 8);
 
   return (
     <section id="industries" className={styles.section} data-part="industries">
@@ -25,7 +26,7 @@ export const IndustriesSection: React.FC = () => {
         </div>
 
         <div className={styles.grid}>
-          {INDUSTRIES_LIST.map((sector) => (
+          {featuredSectors.map((sector) => (
             <IndustryCard
               key={sector.id}
               industry={{

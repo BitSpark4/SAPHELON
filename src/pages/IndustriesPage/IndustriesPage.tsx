@@ -33,18 +33,28 @@ export const IndustriesPage: React.FC = () => {
   } = INDUSTRIES_CONTENT;
 
   const [selectedSectorId, setSelectedSectorId] = useState<string>('all');
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
 
   const breadcrumbs = [
     { label: 'Home', href: ROUTES.home },
     { label: 'Industries' },
   ];
 
+  const categoryGroups = [
+    { id: 'process', label: 'Process & Regulated' },
+    { id: 'manufacturing', label: 'Manufacturing, Textile & OEM' },
+    { id: 'utilities', label: 'Utilities & Infrastructure' },
+  ];
+
   const visibleSectors =
-    selectedSectorId === 'all'
-      ? sectors
-      : sectors.filter((sector) => sector.id === selectedSectorId);
+    selectedSectorId !== 'all'
+      ? sectors.filter((sector) => sector.id === selectedSectorId)
+      : selectedCategoryId !== 'all'
+      ? sectors.filter((sector) => sector.categoryId === selectedCategoryId)
+      : sectors;
 
   const handleMatrixJump = (sectorId: string) => {
+    setSelectedCategoryId('all');
     setSelectedSectorId('all');
     requestAnimationFrame(() => {
       const target = document.getElementById(`sector-${sectorId}`);
@@ -112,15 +122,36 @@ export const IndustriesPage: React.FC = () => {
             <div className={styles.filterScrollRow}>
               <button
                 type="button"
-                onClick={() => setSelectedSectorId('all')}
-                aria-pressed={selectedSectorId === 'all'}
+                onClick={() => {
+                  setSelectedCategoryId('all');
+                  setSelectedSectorId('all');
+                }}
+                aria-pressed={selectedCategoryId === 'all' && selectedSectorId === 'all'}
                 className={cn(
                   styles.filterPill,
-                  selectedSectorId === 'all' && styles.filterPillActive
+                  selectedCategoryId === 'all' && selectedSectorId === 'all' && styles.filterPillActive
                 )}
               >
-                {allFilterLabel}
+                {allFilterLabel} ({sectors.length})
               </button>
+
+              {categoryGroups.map((group) => {
+                const isCatActive = selectedSectorId === 'all' && selectedCategoryId === group.id;
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategoryId(group.id);
+                      setSelectedSectorId('all');
+                    }}
+                    aria-pressed={isCatActive}
+                    className={cn(styles.filterPill, isCatActive && styles.filterPillActive)}
+                  >
+                    {group.label}
+                  </button>
+                );
+              })}
 
               {sectors.map((sector) => {
                 const isActive = selectedSectorId === sector.id;
@@ -128,7 +159,10 @@ export const IndustriesPage: React.FC = () => {
                   <button
                     key={sector.id}
                     type="button"
-                    onClick={() => setSelectedSectorId(sector.id)}
+                    onClick={() => {
+                      setSelectedCategoryId('all');
+                      setSelectedSectorId(sector.id);
+                    }}
                     aria-pressed={isActive}
                     className={cn(styles.filterPill, isActive && styles.filterPillActive)}
                   >

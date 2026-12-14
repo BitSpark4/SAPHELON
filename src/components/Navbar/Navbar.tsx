@@ -102,16 +102,8 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(
                           ))}
 
                           <div className={styles.dropdownDivider} />
-                          <div className={styles.dropdownCategoryHeader}>Supporting Services</div>
+                          <div className={styles.dropdownCategoryHeader}>Engineering &amp; Lifecycle Services</div>
                           {SERVICES_DROPDOWN_ITEMS.filter((i) => i.category === 'supporting').map((item) => (
-                            <Link key={item.slug} to={item.href} className={styles.dropdownItem} role="menuitem">
-                              <span className={styles.dropdownItemTitle}>{item.name}</span>
-                            </Link>
-                          ))}
-
-                          <div className={styles.dropdownDivider} />
-                          <div className={styles.dropdownCategoryHeader}>Specialised</div>
-                          {SERVICES_DROPDOWN_ITEMS.filter((i) => i.category === 'specialised').map((item) => (
                             <Link key={item.slug} to={item.href} className={styles.dropdownItem} role="menuitem">
                               <span className={styles.dropdownItemTitle}>{item.name}</span>
                             </Link>

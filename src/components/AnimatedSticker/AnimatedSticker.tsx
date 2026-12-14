@@ -39,6 +39,7 @@ export type StickerVariant =
   | 'ai'
   | 'software'
   | 'panel'
+  | 'plant'
   | 'modernisation'
   | 'pharma-csv';
 
@@ -619,6 +620,17 @@ const renderIllustration = (variant: StickerVariant): React.ReactNode => {
           <line x1="27" y1="42" x2="53" y2="42" stroke="#06B6D4" strokeWidth="2.2" strokeLinecap="round" />
           <line x1="27" y1="49" x2="45" y2="49" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
           <circle cx="51" cy="54" r="3" fill="#10B981" className={styles.pulseNode} />
+        </svg>
+      );
+
+    case 'plant':
+      return (
+        <svg viewBox="0 0 80 80" className={styles.stickerSvg} fill="none" aria-hidden="true">
+          <rect x="16" y="42" width="48" height="20" rx="4" fill="#1D63ED" fillOpacity="0.24" stroke="#06B6D4" strokeWidth="2.2" />
+          <path d="M22 42V26L34 33V23L46 30V18H56V42" stroke="#F8FAFC" strokeWidth="2.2" strokeLinejoin="round" />
+          <circle cx="28" cy="52" r="3" fill="#10B981" className={styles.pulseNode} />
+          <circle cx="40" cy="52" r="3" fill="#06B6D4" />
+          <circle cx="52" cy="52" r="3" fill="#10B981" className={styles.pulseDelay} />
         </svg>
       );
 

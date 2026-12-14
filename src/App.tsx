@@ -90,7 +90,13 @@ export const App: React.FC = () => {
             element={<ServiceDetailPage slug="control-panel-design" />}
           />
 
-          {/* 06 Application Modernisation */}
+          {/* 06 Plant, Electrical & Mechanical Engineering */}
+          <Route
+            path={ROUTES.plantEngineering}
+            element={<ServiceDetailPage slug="plant-engineering" />}
+          />
+
+          {/* Legacy / Dedicated Application Modernisation */}
           <Route
             path={ROUTES.applicationModernisation}
             element={<ServiceDetailPage slug="application-modernisation" />}

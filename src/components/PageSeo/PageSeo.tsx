@@ -41,6 +41,9 @@ function getSeoForPath(pathname: string): RouteSeoResult {
   if (normalized === ROUTES.controlPanelDesign) {
     return { seo: SEO_DATA.controlPanelDesign, canonical: 'https://saphelon.com/services/control-panel-design', isNotFound: false };
   }
+  if (normalized === ROUTES.plantEngineering) {
+    return { seo: SEO_DATA.plantEngineering, canonical: 'https://saphelon.com/services/plant-engineering', isNotFound: false };
+  }
   if (normalized === ROUTES.applicationModernisation) {
     return { seo: SEO_DATA.applicationModernisation, canonical: 'https://saphelon.com/services/application-modernisation', isNotFound: false };
   }

@@ -31,7 +31,6 @@ export const ServicesHubPage: React.FC = () => {
     jumpLinks,
     coreSection,
     supportingSection,
-    specialisedBand,
     whereToStart,
     engagement,
     cta,
@@ -41,9 +40,6 @@ export const ServicesHubPage: React.FC = () => {
 
   const coreServices = SERVICES_REGISTRY.filter((s) => s.category === 'core');
   const supportingServices = SERVICES_REGISTRY.filter((s) => s.category === 'supporting');
-  const specialisedService = SERVICES_REGISTRY.find(
-    (s) => s.category === 'specialised' || s.isSpecialised
-  );
 
   const handleJump = (targetId: string) => {
     setActiveJumpId(targetId);
@@ -254,36 +250,53 @@ export const ServicesHubPage: React.FC = () => {
 
             <div className={styles.supportingGrid}>
               {supportingServices.map((service) => {
+                const badgeText =
+                  (supportingSection as { badges?: Record<string, string> }).badges?.[service.slug] ||
+                  `Service ${service.id}`;
                 const sticker = (supportingSection.stickers[service.slug] || 'panel') as StickerVariant;
                 return (
-                  <article key={service.slug} className={styles.supportingCard}>
+                  <article key={service.slug} className={styles.coreCard}>
                     <div>
-                      <div className={styles.supportingHeaderRow}>
-                        <span className={styles.supportingNumBadge}>{service.id}</span>
-                        <AnimatedSticker variant={sticker} size={44} />
+                      <div className={styles.coreImageWrap}>
+                        {service.imageUrl && (
+                          <img
+                            src={service.imageUrl}
+                            alt={service.name}
+                            className={styles.coreImg}
+                            loading="lazy"
+                          />
+                        )}
+                        <div className={styles.coreImageScrim} aria-hidden="true" />
+                        <span className={styles.corePhotoBadge}>{badgeText}</span>
+                        <div className={styles.coreFloatingSticker}>
+                          <AnimatedSticker variant={sticker} size={48} />
+                        </div>
                       </div>
 
-                      <h3 className={styles.supportingTitle}>{service.name}</h3>
-                      <p className={styles.supportingText}>{service.cardText}</p>
+                      <div className={styles.coreBody}>
+                        <span className={styles.coreEyebrow}>SERVICE {service.id}</span>
+                        <h3 className={styles.coreTitle}>{service.name}</h3>
+                        <p className={styles.coreText}>{service.cardText}</p>
 
-                      {service.keyAreas && (
-                        <ul className={styles.checkList}>
-                          {service.keyAreas.map((area) => (
-                            <li key={area} className={styles.checkItem}>
-                              <span className={styles.cyanCheck} aria-hidden="true">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                  <polyline points="20 6 9 17 4 12" />
-                                </svg>
-                              </span>
-                              <span>{area}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                        {service.keyAreas && (
+                          <ul className={styles.checkList}>
+                            {service.keyAreas.map((area) => (
+                              <li key={area} className={styles.checkItem}>
+                                <span className={styles.cyanCheck} aria-hidden="true">
+                                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                  </svg>
+                                </span>
+                                <span>{area}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
                     </div>
 
-                    <div className={styles.supportingFooter}>
-                      <Link to={service.href} className={styles.supportingExploreLink}>
+                    <div className={styles.coreFooter}>
+                      <Link to={service.href} className={styles.coreLearnLink}>
                         <span>Explore Service</span>
                         <span aria-hidden="true">→</span>
                       </Link>
@@ -295,83 +308,8 @@ export const ServicesHubPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 5. Specialised Practice Band (#pharma-csv — Service 08) */}
-        {specialisedService && (
-          <section id="pharma-csv" className={styles.section}>
-            <div className={styles.container}>
-              <div className={styles.specialisedBand}>
-                {/* Left 7 Columns */}
-                <div className={styles.specialisedLeftCol}>
-                  <div>
-                    <span className={styles.specialisedBadge}>
-                      {specialisedBand.badgeLabel}
-                    </span>
-
-                    <h2 className={styles.specialisedTitle}>
-                      {specialisedService.name}
-                    </h2>
-
-                    <p className={styles.specialisedText}>
-                      {specialisedService.cardText}
-                    </p>
-
-                    {specialisedService.keyAreas && (
-                      <ul className={styles.checkList} style={{ marginBottom: '28px' }}>
-                        {specialisedService.keyAreas.map((area) => (
-                          <li key={area} className={styles.checkItem}>
-                            <span className={styles.cyanCheck} aria-hidden="true">
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                <polyline points="20 6 9 17 4 12" />
-                              </svg>
-                            </span>
-                            <span style={{ color: '#F8FAFC', fontWeight: 500 }}>{area}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                  <div>
-                    <Button href={specialisedService.href} variant="primary" size="md" hasArrow>
-                      {specialisedBand.ctaText}
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Right 5 Columns: Facility Photo + Floating Sticker + QA Sign-Off Boundary */}
-                <div className={styles.specialisedRightCol}>
-                  <img
-                    src={specialisedBand.imageUrl}
-                    alt={specialisedBand.imageAlt}
-                    className={styles.specialisedImg}
-                    loading="lazy"
-                  />
-                  <div className={styles.specialisedScrim} aria-hidden="true" />
-
-                  <span className={styles.specialisedPhotoTag}>
-                    {specialisedBand.imageBadge}
-                  </span>
-
-                  <div className={styles.specialisedSticker}>
-                    <AnimatedSticker
-                      variant={specialisedBand.stickerVariant as StickerVariant}
-                      size={48}
-                    />
-                  </div>
-
-                  <div className={styles.qaBoundaryCallout}>
-                    <p className={styles.qaBoundaryText}>
-                      {specialisedBand.scopeNotice}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* 6. Not Sure Where to Start? (#solution-finder — 4x2 Scenario Grid) */}
-        <section id="solution-finder" className={styles.altSection}>
+        {/* 5. Not Sure Where to Start? (#solution-finder — 4x2 Scenario Grid) */}
+        <section id="solution-finder" className={styles.section}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
               <span className={styles.sectionOverline}>{whereToStart.overline}</span>
@@ -404,8 +342,8 @@ export const ServicesHubPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 7. How We Can Work Together (#engagement-models — 4-Column Matrix) */}
-        <section id="engagement-models" className={styles.section}>
+        {/* 6. How We Can Work Together (#engagement-models — 4-Column Matrix) */}
+        <section id="engagement-models" className={styles.altSection}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
               <span className={styles.sectionOverline}>{engagement.overline}</span>

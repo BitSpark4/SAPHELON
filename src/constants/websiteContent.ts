@@ -66,57 +66,54 @@ export const BRAND: BrandConstants = {
 export const SERVICES_DROPDOWN_ITEMS: NavServiceDropdownItem[] = [
   // Core Services
   {
-    name: 'Industrial Automation',
+    name: 'Industrial & Process Automation',
     slug: 'industrial-automation',
     href: ROUTES.industrialAutomation,
     category: 'core',
   },
   {
-    name: 'IIoT & Industry 4.0',
+    name: 'IIoT & Industrial Intelligence',
     slug: 'iiot-industry-4-0',
     href: ROUTES.iiotIndustry40,
     category: 'core',
   },
   {
-    name: 'Artificial Intelligence',
+    name: 'AI, Vision & Immersive Analytics',
     slug: 'artificial-intelligence',
     href: ROUTES.artificialIntelligence,
     category: 'core',
   },
   {
-    name: 'Software Solutions & Application Modernisation',
+    name: 'Software Solutions, WMS & Modernisation',
     slug: 'software-solutions',
     href: ROUTES.softwareSolutions,
     category: 'core',
   },
 
-  // Supporting Services
+  // Engineering & Lifecycle Services
   {
-    name: 'Control Panel Design',
+    name: 'PLC Control Panel Engineering',
     slug: 'control-panel-design',
     href: ROUTES.controlPanelDesign,
     category: 'supporting',
   },
   {
-    name: 'Application Modernisation',
-    slug: 'application-modernisation',
-    href: ROUTES.applicationModernisation,
+    name: 'Plant, Electrical & Mechanical Engineering',
+    slug: 'plant-engineering',
+    href: ROUTES.plantEngineering,
     category: 'supporting',
   },
   {
-    name: 'Technical Support, AMC & Validation',
+    name: 'Field Service, AMC & Verification',
     slug: 'technical-support-validation',
     href: ROUTES.technicalSupportValidation,
     category: 'supporting',
   },
-
-  // Specialised Services
   {
     name: 'Pharmaceutical & CSV Solutions',
     slug: 'pharmaceutical-csv',
     href: ROUTES.pharmaceuticalCsv,
-    category: 'specialised',
-    isSpecialised: true,
+    category: 'supporting',
   },
 ];
 
@@ -178,10 +175,10 @@ export const FOOTER_CONTENT = {
 
   servicesTitle: 'Our Services',
   servicesLinks: [
-    { label: 'Industrial Automation', href: ROUTES.industrialAutomation },
-    { label: 'IIoT & Industry 4.0', href: ROUTES.iiotIndustry40 },
-    { label: 'Artificial Intelligence', href: ROUTES.artificialIntelligence },
-    { label: 'Software Solutions & Application Modernisation', href: ROUTES.softwareSolutions },
+    { label: 'Industrial & Process Automation', href: ROUTES.industrialAutomation },
+    { label: 'IIoT & Industrial Intelligence', href: ROUTES.iiotIndustry40 },
+    { label: 'AI, Vision & Immersive Analytics', href: ROUTES.artificialIntelligence },
+    { label: 'Software Solutions, WMS & Modernisation', href: ROUTES.softwareSolutions },
   ],
   servicesMoreLink: {
     label: 'More Services →',
@@ -217,6 +214,12 @@ export const GLOSSARY: Record<string, string> = {
   BOM: 'Bill of materials',
   'I/O': 'Input/output',
   API: 'Application programming interface',
+  'P&ID': 'Piping and instrumentation diagram',
+  PFD: 'Process flow diagram',
+  MCC: 'Motor control centre',
+  WMS: 'Warehouse management system',
+  RUL: 'Remaining useful life',
+  CAPA: 'Corrective and preventive action',
 };
 
 export const getAcronymExpansion = (term: string): string | undefined => {
@@ -233,7 +236,7 @@ export const HOME_CONTENT = {
     titlePrefix: 'Engineering ',
     titleAccent: 'Confidence.',
     subtitle:
-      'Industrial automation, connected operations, AI and software, engineered for manufacturing and regulated pharmaceutical environments.',
+      'Industrial automation, plant & electrical engineering, real-time IIoT intelligence, AI and custom software—turning shop-floor signals into shift-level decisions.',
     primaryCtaText: 'Discuss Your Project',
     primaryCtaHref: ROUTES.contact,
     secondaryCtaText: 'Explore Our Services',
@@ -253,49 +256,49 @@ export const HOME_CONTENT = {
   },
   services: {
     eyebrow: 'OUR CORE SERVICES',
-    title: 'Integrated Engineering and Digital Solutions',
+    title: 'Integrated Engineering and Industrial Intelligence',
     subtitle:
-      'Four service pillars to help you operate efficiently, make better use of data and prepare for what comes next.',
+      'Four core automation and digital pillars backed by PLC panel engineering, multidisciplinary plant engineering, field commissioning, and pharma CSV.',
     exploreText: 'Explore All Services',
     exploreHref: ROUTES.services,
-    supportingOverline: 'TARGETED ENGINEERING DISCIPLINES',
-    supportingTitle: 'Supporting Services',
+    supportingOverline: 'ENGINEERING, FIELD & VALIDATION SERVICES',
+    supportingTitle: 'Engineering, Field & Validation Services',
   },
   pipeline: {
-    eyebrow: 'FROM PLANT FLOOR TO DECISION',
-    title: 'From Machine Signal to Business Decision',
+    eyebrow: 'INDUSTRIAL INTELLIGENCE FOR PLANTS',
+    title: 'From Machine Signal to Shift-Level Decision',
     subtitle:
-      'Automation, connectivity, software and AI work best as one connected path. We can help at any step, or across all of them.',
+      'Your plant already has sensors, PLCs, and energy meters running. Connect existing assets—without rip-and-replace—and turn live telemetry into action while the shift is still running.',
     imageUrl: '/images/iiot-smart-factory.jpg',
     imageAlt: 'Connected IIoT smart factory infrastructure and robotic automation cell',
-    imageBadge: 'Plant Floor Telemetry Active',
+    imageBadge: '5-Layer Edge & OT Telemetry',
     steps: [
       {
         id: '01',
-        name: 'Control',
+        name: 'Control & Field',
         description:
-          'Controllers, supervisory systems and operator screens that run your process reliably.',
+          'PLCs, DCS, instrumentation, meters and safety interlocks running processes reliably on the plant floor.',
       },
       {
         id: '02',
-        name: 'Connect',
+        name: 'Connect & Buffer',
         description:
-          'Sensors, gateways and edge data collection that bring machine data out of the plant.',
+          'Industrial gateways speaking Modbus, OPC-UA, MQTT, PROFINET and EtherNet/IP—with edge data validation.',
       },
       {
         id: '03',
-        name: 'Visualise',
+        name: 'Visualise & Energy',
         description:
-          'Dashboards, alerts and performance views that make operations visible.',
+          'Live OEE/MEE, downtime CAPA, WMS traceability and machine-level energy intelligence across utilities.',
       },
       {
         id: '04',
-        name: 'Analyse',
+        name: 'Predict & Train',
         description:
-          'AI-assisted analysis that helps teams spot patterns and anomalies earlier.',
+          'AI/ML asset health scoring, Vision PPE/safety alerts, RAG knowledge search and AR/VR digital twins.',
       },
     ],
-    note: 'Start with a single step. Grow as your priorities and budget allow.',
+    note: 'Deploy one module or the full stack—on-premise, cloud, or air-gapped inside your OT network.',
   },
   csv: {
     eyebrow: 'PHARMACEUTICAL CSV CAPABILITY',
@@ -319,42 +322,43 @@ export const HOME_CONTENT = {
     eyebrow: 'INDUSTRIES WE SUPPORT',
     title: 'Built Around Your Industry’s Challenges',
     subtitle:
-      'From pharmaceuticals and automotive manufacturing to process industries, our solutions start from the challenges of your sector.',
-    linkText: 'View All Industries',
+      'From pharmaceuticals, oil & gas, and food & beverage to automotive, heavy engineering, and utilities, our engineering starts with the demands of your sector.',
+    linkText: 'View All 12 Industries',
     linkHref: ROUTES.industries,
   },
   why: {
     eyebrow: 'WHY SAPHELON',
-    title: 'A Practical Partner for Technical Work',
+    title: 'Engineered for Operational Results',
     points: [
       {
         id: '01',
-        title: 'Problem first',
-        description: 'We understand the requirement before proposing a solution.',
+        title: 'Works with your existing machines',
+        description:
+          'No rip-and-replace: connects across Modbus, OPC-UA, MQTT, PROFINET and major PLC/DCS platforms.',
       },
       {
         id: '02',
         title: 'Engineering and digital, together',
         description:
-          'Control systems, connectivity, software and AI coordinated around your operating goals.',
+          'Plant engineering, PLC panels, instrumentation, IIoT, software and AI delivered under one accountable team.',
       },
       {
         id: '03',
-        title: 'Scope-driven delivery',
+        title: 'Your data, your deployment choice',
         description:
-          'Deliverables, responsibilities and acceptance criteria agreed up front.',
+          'Deploy on-premise, in the cloud, or air-gapped inside your OT network alongside existing SCADA, CMMS and ERP.',
       },
       {
         id: '04',
-        title: 'Documentation you can trace',
+        title: 'Deploy in weeks, scale with evidence',
         description:
-          'Requirements, tests, decisions and handover records kept clear.',
+          'Start with one critical line, feeder or module, prove operational value, and expand systematically.',
       },
       {
         id: '05',
-        title: 'Start small, scale with evidence',
+        title: 'Client-first execution & traceability',
         description:
-          'Begin with an assessment or pilot, then grow by priority and budget.',
+          'Multi-domain specialists delivering documented schematics, P&IDs, FAT/SAT records and SLA-backed support.',
       },
     ],
   },
@@ -484,22 +488,28 @@ export const ABOUT_CONTENT = {
     capabilityGroups: [
       {
         id: '01',
-        name: 'Control',
+        name: 'Control & Plant Engineering',
         stickerVariant: 'domain-control' as const,
         description:
-          'Control system engineering, electrical schematics, and field device integration that run physical processes safely and consistently.',
+          'PLC/DCS automation, instrumentation & P&IDs, PLC panel engineering, and multidisciplinary plant, electrical & mechanical engineering.',
         services: [
           {
-            name: 'Industrial Automation',
+            name: 'Industrial & Process Automation',
             href: ROUTES.industrialAutomation,
             description:
-              'PLC, SCADA, and HMI engineering, batch automation (ISA-88, CIP/SIP), and FAT/SAT commissioning.',
+              'PLC/DCS programming, HMI/SCADA, batch & safety logic, field instrumentation, Hook-Up diagrams, and P&IDs.',
           },
           {
-            name: 'Control Panel Design',
+            name: 'PLC Control Panel Engineering',
             href: ROUTES.controlPanelDesign,
             description:
-              'Electrical schematics, panel GA layouts, BOM component selection, and wiring documentation.',
+              'PLC panel schematics, GA layouts, BOM selection, terminal documentation, and panel testing & FAT records.',
+          },
+          {
+            name: 'Plant, Electrical & Mechanical Engineering',
+            href: ROUTES.plantEngineering,
+            description:
+              'Plant simulation, HV/LV & MCC design, arc flash studies, 3D CAD (AutoCAD/SolidWorks), HVAC & thermal analysis.',
           },
         ],
       },
@@ -508,61 +518,61 @@ export const ABOUT_CONTENT = {
         name: 'Connect & Analyse',
         stickerVariant: 'domain-connect' as const,
         description:
-          'Getting useful operational data out of plant equipment and using practical analytics and AI to support better decisions.',
+          'Industrial intelligence that turns existing machine, energy, and CCTV signals into shift-level decisions and predictive insights.',
         services: [
           {
-            name: 'IIoT & Industry 4.0',
+            name: 'IIoT & Industrial Intelligence',
             href: ROUTES.iiotIndustry40,
             description:
-              'Edge gateways, real-time OEE dashboards, e-Logbooks, weighing scale integration, and MES connectivity.',
+              '5-layer edge connectivity, real-time OEE/MEE & CAPA, Energy Intelligence, e-Logbooks, and MES/ERP bridges.',
           },
           {
-            name: 'Artificial Intelligence',
+            name: 'AI, Vision & Immersive Analytics',
             href: ROUTES.artificialIntelligence,
             description:
-              'Industrial use-case discovery, equipment anomaly analytics, vision screening concepts, and RAG knowledge search.',
+              'Predictive asset health & RUL, Vision safety/PPE & ANPR analytics, AR/VR digital twins, and RAG search.',
           },
         ],
       },
       {
         id: '03',
-        name: 'Build',
+        name: 'Build & Modernise',
         stickerVariant: 'domain-build' as const,
         description:
-          'Custom web software and phased application modernisation that replace spreadsheet bottlenecks with structured, maintainable tools.',
+          'Custom operational modules, OEE portals, Asset Traceability & WMS, and phased legacy application modernisation.',
         services: [
           {
-            name: 'Software Solutions & Application Modernisation',
+            name: 'Software Solutions, WMS & Modernisation',
             href: ROUTES.softwareSolutions,
             description:
-              'Custom operational web applications, reporting dashboards, digital checklists, and OT/IT API bridges.',
+              'Custom web control modules, Warehouse Management Systems (WMS), OT/IT APIs, and legacy refactoring.',
           },
           {
-            name: 'Application Modernisation',
+            name: 'Dedicated Legacy Modernisation Track',
             href: ROUTES.applicationModernisation,
             description:
-              'Phased refactoring of legacy desktop software, Access databases, and spreadsheets into secure web platforms.',
+              'Structured re-platforming of legacy desktop tools, Access databases, and macro spreadsheets.',
           },
         ],
       },
       {
         id: '04',
-        name: 'Support & Assure',
+        name: 'Field Support & Assure',
         stickerVariant: 'domain-assure' as const,
         description:
-          'Keeping systems running through Annual Maintenance Contracts (AMC), routine health checks, structured verification, and regulatory validation.',
+          'Commissioning, calibration, remote diagnostics, SLA-backed Annual Maintenance Contracts (AMC), and regulated CSV validation.',
         services: [
           {
-            name: 'Technical Support, AMC & Validation',
+            name: 'Field Service, AMC & Verification',
             href: ROUTES.technicalSupportValidation,
             description:
-              'Annual Maintenance Contracts (AMC) for Automation, OT/IT & CSV, preventive health checks, and FAT/SAT verification.',
+              'On-site start-up & handover, remote troubleshooting, calibration, supply chain coordination, and FAT/SAT.',
           },
           {
             name: 'Pharmaceutical & CSV Solutions',
             href: ROUTES.pharmaceuticalCsv,
             description:
-              'Structured GAMP 5 V-Model validation support (URS, FS, IQ/OQ/PQ, RTM), 21 CFR Part 11 reviews, and ongoing CSV AMC.',
+              'Structured GAMP 5 V-Model validation support (URS, FS, IQ/OQ/PQ, RTM), 21 CFR Part 11 reviews, and CSV AMC.',
           },
         ],
       },
@@ -619,39 +629,28 @@ export const ABOUT_CONTENT = {
   leadership: {
     overline: 'LEADERSHIP',
     title: 'Leadership',
-    p: "SAPHELON's leadership combines hands-on industrial automation, OT/IT systems architecture, pharmaceutical validation, and disciplined project delivery to build long-term customer partnerships.",
+    p: "SAPHELON's leadership combines deep engineering expertise, business strategy, and disciplined project delivery to build long-term customer partnerships.",
     showFounderCards: true,
     founders: [
       {
         name: 'Rakesh Jaiswal',
-        title: 'Founder & CEO · Director, Business & Client Relations',
-        role: 'Business Strategy, Client Partnerships & Automation Architecture',
-        qualification:
-          'B.Tech in Electrical Engineering · 10+ Years in Industrial Automation, Industry 4.0 & Pharma IT',
-        bio: 'Rakesh Jaiswal leads business strategy, client partnerships, and automation architecture at Saphelon Labs Private Limited. With over ten years of hands-on experience bridging plant-floor PLC/SCADA systems with enterprise MES, LIMS, and cloud-native Industry 4.0 platforms, he has delivered compliant, audit-ready solutions across regulated pharmaceutical and industrial manufacturing facilities—including Emcure Pharmaceuticals, Mylan Laboratories, Mondelēz International, and Cipla.',
+        title: 'Director, Business & Client Relations',
+        role: 'Founder & CEO',
+        qualification: 'B.Tech in Electrical Engineering',
+        bio: 'Rakesh Jaiswal leads business strategy, client partnerships, and enterprise delivery at Saphelon Labs Private Limited. With over ten years of hands-on leadership across complex industrial and regulated programmes, he has guided compliant, audit-ready engagements across pharmaceutical and manufacturing organisations—including Emcure Pharmaceuticals, Mylan Laboratories, Mondelēz International, and Cipla.',
         imageUrl: '/images/rakesh-jaiswal.jpeg',
-        tags: [
-          'Industry 4.0 & OT/IT',
-          'PLC / SCADA / MES / LIMS',
-          '21 CFR Part 11 & GMP',
-          'IQ / OQ / PQ & CSV',
-        ],
+        tags: [],
         experience: '10+ Years',
         linkedin: '',
       },
       {
         name: 'Vishal Bhurke',
-        title: 'Co-Founder & COO · Director, Operations & Delivery',
-        role: 'Software Engineering & Full-Stack Architecture · Operations & Digital Delivery',
-        qualification: 'Software Engineering & Full-Stack Architecture · Operations & Digital Delivery',
-        bio: 'Vishal Bhurke leads operational execution, software engineering, and digital solution delivery at Saphelon Labs Private Limited. Specialising in modern web platforms, real-time IIoT dashboards, cloud-to-plant integrations, and legacy application modernisation, he ensures engineering projects move cleanly from defined requirements to reliable, maintainable production systems.',
+        title: 'Director, Operations & Delivery',
+        role: 'Co-Founder & COO',
+        qualification: '',
+        bio: 'Vishal Bhurke leads operational execution and project delivery at Saphelon Labs Private Limited. Focusing on structured execution, cross-functional coordination, and operational governance, he ensures every engineering engagement moves cleanly from defined requirements to reliable, maintainable production outcomes.',
         imageUrl: '/images/vishal-bhurke.jpg',
-        tags: [
-          'Full-Stack Architecture',
-          'IIoT Platforms',
-          'Application Modernisation',
-          'Operational Delivery',
-        ],
+        tags: [],
         experience: '',
         linkedin: '',
       },
@@ -672,109 +671,109 @@ export const ABOUT_CONTENT = {
 export const SERVICES_REGISTRY: ServiceRegistryItem[] = [
   {
     id: '01',
-    name: 'Industrial Automation',
+    name: 'Industrial & Process Automation',
     slug: 'industrial-automation',
     href: ROUTES.industrialAutomation,
     category: 'core',
     imageUrl: '/images/service-industrial-automation.jpg',
     cardText:
-      'Control system engineering, integration and commissioning support for industrial environments.',
+      'Custom automation flows, PLC/DCS programming (Siemens, Allen-Bradley, Mitsubishi), HMI/SCADA deployment, and field instrumentation with P&ID documentation.',
     keyAreas: [
-      'PLC, SCADA and HMI engineering',
-      'Batch & skid automation (CIP/SIP, ISA-88)',
-      'Legacy migration & FAT/SAT commissioning',
+      'Custom automation flows, PLC/DCS & HMI/SCADA',
+      'Logic, safety, batching & sequence configuration',
+      'Field instrumentation, Hook-Up diagrams & P&IDs',
     ],
   },
   {
     id: '02',
-    name: 'IIoT & Industry 4.0',
+    name: 'IIoT & Industrial Intelligence',
     slug: 'iiot-industry-4-0',
     href: ROUTES.iiotIndustry40,
     category: 'core',
     imageUrl: '/images/iiot-smart-factory.jpg',
     cardText:
-      'Industrial Internet of Things (IIoT) connectivity, real-time dashboards and smart-manufacturing foundations that make plant data useful.',
+      '5-layer OT-to-edge connectivity turning existing machines and meters into live OEE/MEE, downtime CAPA, and machine-level energy intelligence.',
     keyAreas: [
-      'Edge gateways & non-invasive sensor integration',
-      'Real-time OEE dashboards & e-Logbooks',
-      'Digital weighing scales & MES/ERP bridges',
+      'Edge connectivity (Modbus, OPC-UA, MQTT, PROFINET)',
+      'Smart Manufacturing: OEE/MEE, CAPA & e-Logbooks',
+      'Energy Intelligence: power, utilities & idle waste',
     ],
   },
   {
     id: '03',
-    name: 'Artificial Intelligence',
+    name: 'AI, Vision & Immersive Analytics',
     slug: 'artificial-intelligence',
     href: ROUTES.artificialIntelligence,
     category: 'core',
     imageUrl: '/images/service-artificial-intelligence.jpg',
     cardText:
-      'Practical AI for equipment data, documents and workflows, chosen by use case, not by trend.',
+      'AI/ML predictive maintenance, CCTV safety and operational Vision analytics, AR/VR digital twins, and technical RAG knowledge search.',
     keyAreas: [
-      'Industrial use-case discovery & feasibility',
-      'Equipment anomaly analytics & vision concepts',
-      'Technical document extraction & RAG search',
+      'Predictive asset health & Remaining Useful Life',
+      'Vision IQ: PPE, intrusion, fire/smoke & ANPR alerts',
+      'Immersive AR/VR training, digital twins & RAG search',
     ],
   },
   {
     id: '04',
-    name: 'Software Solutions & Application Modernisation',
+    name: 'Software Solutions, WMS & Modernisation',
     slug: 'software-solutions',
     href: ROUTES.softwareSolutions,
-    secondaryLinkText: 'Explore Application Modernisation →',
+    secondaryLinkText: 'Explore Legacy Modernisation →',
     secondaryHref: ROUTES.applicationModernisation,
     category: 'core',
     imageUrl: '/images/service-software-solutions.jpg',
     cardText:
-      'Custom web applications, operational dashboards, workflow tools, and phased modernisation of legacy desktop tools, databases, and spreadsheets into secure, maintainable web platforms.',
+      'Custom control modules, OEE/downtime portals, real-time Asset Traceability & WMS, OT/IT APIs, and phased modernisation of legacy tools.',
     keyAreas: [
-      'Custom web applications, dashboards & internal tools',
-      'Digital checklists & OT/IT API integrations',
-      'Phased modernisation of legacy tools & databases',
+      'Custom control dashboards & OEE/downtime portals',
+      'Asset Traceability & Warehouse Management (WMS)',
+      'OT/IT APIs & phased legacy software modernisation',
     ],
   },
   {
     id: '05',
-    name: 'Control Panel Design',
+    name: 'PLC Control Panel Engineering',
     slug: 'control-panel-design',
     href: ROUTES.controlPanelDesign,
     category: 'supporting',
-    imageUrl: '/images/service-industrial-automation.jpg',
+    imageUrl: '/images/service-control-panel-design.jpg',
     cardText:
-      'Electrical schematics, GA layouts, I/O schedules, BOM specifications, and wiring documentation engineered before build.',
+      'PLC-related control panel engineering, electrical schematics, GA layouts, I/O schedules, BOMs, and panel testing & FAT documentation.',
     keyAreas: [
-      'Electrical schematics & Single Line Diagrams (SLD)',
-      'Panel GA layouts & terminal schedule documentation',
-      'BOM component selection & partner-build support',
+      'PLC panel schematics, SLDs & GA layouts',
+      'I/O schedules, BOM selection & terminal wiring',
+      'Panel testing, FAT documentation & partner-build coordination',
     ],
   },
   {
     id: '06',
-    name: 'Application Modernisation',
-    slug: 'application-modernisation',
-    href: ROUTES.applicationModernisation,
+    name: 'Plant, Electrical & Mechanical Engineering',
+    slug: 'plant-engineering',
+    href: ROUTES.plantEngineering,
     category: 'supporting',
-    imageUrl: '/images/service-software-solutions.jpg',
+    imageUrl: '/images/service-plant-engineering.jpg',
     cardText:
-      'Refactoring legacy desktop tools, databases, and spreadsheets into secure, maintainable web applications in phased cutovers.',
+      'Plant layout simulation, HV/LV & MCC electrical design, arc flash studies, 3D CAD (AutoCAD/SolidWorks), HVAC, and thermal/stress analysis.',
     keyAreas: [
-      'Legacy software audits & business logic extraction',
-      'Modern web interfaces (React) & REST/WebSocket APIs',
-      'Database migration & CSV validation-ready cutover',
+      'Plant simulation, utilities, PFD & energy audits',
+      'HV/LV systems, MCCs, arc flash & substation design',
+      '3D CAD (AutoCAD/SolidWorks), HVAC & stress analysis',
     ],
   },
   {
     id: '07',
-    name: 'Technical Support, AMC & Validation',
+    name: 'Field Service, AMC & Verification',
     slug: 'technical-support-validation',
     href: ROUTES.technicalSupportValidation,
     category: 'supporting',
-    imageUrl: '/images/service-industrial-automation.jpg',
+    imageUrl: '/images/service-field-support-amc.jpg',
     cardText:
-      'Annual Maintenance Contracts (AMC) for Automation, OT/IT Infrastructure, and Computer System Validation (CSV), alongside preventive health checks, troubleshooting, and structured FAT/SAT verification.',
+      'On-site commissioning and start-up, field instrumentation calibration, remote diagnostics, supply chain coordination, and SLA-backed AMC.',
     keyAreas: [
-      'AMC for Automation, OT/IT Infrastructure & CSV',
-      'Preventive health checks, remote & on-site troubleshooting',
-      'FAT/SAT execution support & verification handover dossiers',
+      'Commissioning, on-site start-up & operational handover',
+      'Remote diagnostics, repair, calibration & FAT/SAT',
+      'SLA-backed AMC for Automation & OT/IT Infrastructure',
     ],
   },
   {
@@ -782,8 +781,7 @@ export const SERVICES_REGISTRY: ServiceRegistryItem[] = [
     name: 'Pharmaceutical & CSV Solutions',
     slug: 'pharmaceutical-csv',
     href: ROUTES.pharmaceuticalCsv,
-    category: 'specialised',
-    isSpecialised: true,
+    category: 'supporting',
     imageUrl: '/images/service-pharmaceutical-csv.jpg',
     cardText:
       'Structured Computer System Validation (CSV) and ongoing CSV AMC support—including periodic reviews, change control documentation, audit trail reviews, and re-qualification—for pharmaceutical and regulated environments.',
@@ -799,47 +797,46 @@ export const SERVICES_HUB_CONTENT = {
   hero: {
     eyebrow: 'OUR SERVICES',
     title: 'Integrated Engineering and ',
-    titleAccent: 'Digital Solutions',
+    titleAccent: 'Industrial Intelligence',
     subtitle:
-      'From the plant floor to executive dashboards, our services address technical challenges across industrial operations and business workflows. Four core pillars are reinforced by three targeted supporting services—including Annual Maintenance Contracts (AMC)—and our specialised pharmaceutical computer system validation practice.',
+      'Eight equal engineering and digital services spanning automation, IIoT, AI, software & WMS, PLC panel engineering, plant engineering, field commissioning, and pharmaceutical CSV.',
     primaryCtaLabel: 'Explore Core Pillars',
     secondaryCtaLabel: 'Not Sure Where to Start?',
     matrixTitle: '8 CAPABILITIES · 4 TECHNICAL DOMAINS',
     domainRows: [
       {
         id: '01',
-        name: 'Control',
-        services: 'Industrial Automation & Control Panel Design',
+        name: 'Control & Plant Engineering',
+        services: 'Process Automation, PLC Panel Engineering & Plant/Electrical/Mechanical',
         targetId: 'core-pillars',
         stickerVariant: 'automation' as const,
       },
       {
         id: '02',
         name: 'Connect & Analyse',
-        services: 'IIoT & Industry 4.0 · Artificial Intelligence',
+        services: 'IIoT & Industrial Intelligence · AI, Vision & Immersive',
         targetId: 'core-pillars',
         stickerVariant: 'iiot' as const,
       },
       {
         id: '03',
-        name: 'Build',
-        services: 'Software Solutions & Application Modernisation',
+        name: 'Build & Modernise',
+        services: 'Custom Control Software, WMS & Legacy Modernisation',
         targetId: 'core-pillars',
         stickerVariant: 'software' as const,
       },
       {
         id: '04',
-        name: 'Assure & Maintain',
-        services: 'Pharmaceutical CSV & Annual Maintenance Contracts (AMC)',
-        targetId: 'pharma-csv',
+        name: 'Field Support & Assure',
+        services: 'Field Commissioning, SLA AMC & Pharmaceutical CSV',
+        targetId: 'supporting-services',
         stickerVariant: 'pharma-csv' as const,
       },
     ],
   },
   jumpLinks: [
-    { label: 'Core Pillars (01–04)', targetId: 'core-pillars' },
-    { label: 'Supporting Disciplines (05–07)', targetId: 'supporting-services' },
-    { label: 'Pharma & CSV (08)', targetId: 'pharma-csv' },
+    { label: 'Core Services (01–04)', targetId: 'core-pillars' },
+    { label: 'Engineering & Validation (05–08)', targetId: 'supporting-services' },
     { label: 'Solution Finder', targetId: 'solution-finder' },
     { label: 'Engagement Models', targetId: 'engagement-models' },
   ],
@@ -847,12 +844,12 @@ export const SERVICES_HUB_CONTENT = {
     overline: 'CORE CAPABILITIES',
     title: 'The Four Core Pillars',
     subtitle:
-      'Our foundational engineering and digital capabilities deployed across industrial facilities and operations.',
+      'Foundational automation, industrial intelligence, applied AI, and operational software connecting plant equipment to real-time decisions.',
     badges: {
-      'industrial-automation': 'PLC / SCADA / ISA-88',
-      'iiot-industry-4-0': 'Edge Gateways & OEE',
-      'artificial-intelligence': 'Applied Analytics & RAG',
-      'software-solutions': 'Web Platforms & Modernisation',
+      'industrial-automation': 'PLC / DCS / P&IDs',
+      'iiot-industry-4-0': 'OEE, Energy & 5-Layer IIoT',
+      'artificial-intelligence': 'Predictive AI, Vision & AR/VR',
+      'software-solutions': 'Dashboards, WMS & Modernisation',
     } as Record<string, string>,
     stickers: {
       'industrial-automation': 'automation',
@@ -862,25 +859,22 @@ export const SERVICES_HUB_CONTENT = {
     } as Record<string, string>,
   },
   supportingSection: {
-    overline: 'SUPPORTING DISCIPLINES',
-    title: 'Supporting Services',
+    overline: 'ENGINEERING, FIELD & VALIDATION',
+    title: 'Engineering, Field & Validation Services',
     subtitle:
-      'Specialised engineering capabilities that ensure control panels are designed right before build, legacy software is revitalised, and automation, OT/IT, and CSV systems remain supported through structured testing and AMC.',
+      'PLC-related control panel engineering, multidisciplinary plant, electrical & mechanical engineering, on-site commissioning and SLA-backed AMC, and pharmaceutical CSV validation.',
+    badges: {
+      'control-panel-design': 'Schematics, GA & FAT',
+      'plant-engineering': 'HV/LV, 3D CAD & Sim',
+      'technical-support-validation': 'Commissioning & AMC',
+      'pharmaceutical-csv': 'GAMP 5 & 21 CFR Part 11',
+    } as Record<string, string>,
     stickers: {
       'control-panel-design': 'panel',
-      'application-modernisation': 'modernisation',
+      'plant-engineering': 'plant',
       'technical-support-validation': 'amc',
+      'pharmaceutical-csv': 'pharma-csv',
     } as Record<string, string>,
-  },
-  specialisedBand: {
-    badgeLabel: 'SPECIALISED PRACTICE · SERVICE 08',
-    imageUrl: '/images/pharma-csv-facility.jpg',
-    imageAlt: 'Pharmaceutical computer system validation and compliant manufacturing cleanroom',
-    imageBadge: 'GAMP 5 & 21 CFR Part 11 Aligned',
-    stickerVariant: 'pharma-csv' as const,
-    scopeNotice:
-      'Explicit QA Sign-Off Boundary: SAPHELON provides structured technical, validation, and ongoing CSV AMC support aligned with GAMP 5 and 21 CFR Part 11. Final release, qualification sign-offs, and compliance endorsement remain the responsibility of your Quality Assurance unit.',
-    ctaText: 'Explore CSV Solutions',
   },
   whereToStart: {
     overline: 'SOLUTION FINDER',
@@ -888,44 +882,44 @@ export const SERVICES_HUB_CONTENT = {
     subtitle: 'Find the right service entry point based on your immediate operational challenge:',
     scenarios: [
       {
-        trigger: 'Your equipment needs better control or integration',
-        serviceName: 'View Industrial Automation',
+        trigger: 'Your plant needs PLC/DCS control, SCADA, or P&ID instrumentation engineering',
+        serviceName: 'View Industrial & Process Automation',
         href: ROUTES.industrialAutomation,
         stickerVariant: 'automation' as const,
       },
       {
-        trigger: 'You want to see what your machines and plant are doing',
-        serviceName: 'View IIoT & Industry 4.0',
+        trigger: 'You want live OEE/MEE, downtime CAPA, and machine-level energy intelligence',
+        serviceName: 'View IIoT & Industrial Intelligence',
         href: ROUTES.iiotIndustry40,
         stickerVariant: 'iiot' as const,
       },
       {
-        trigger: 'You have data or documents that people spend too long searching',
-        serviceName: 'View Artificial Intelligence',
+        trigger: 'You need predictive asset health, CCTV safety vision, AR/VR training, or RAG search',
+        serviceName: 'View AI, Vision & Immersive',
         href: ROUTES.artificialIntelligence,
         stickerVariant: 'ai' as const,
       },
       {
-        trigger: 'You need a tool built around your own workflow or legacy software modernised',
-        serviceName: 'View Software & Modernisation',
+        trigger: 'You need custom control dashboards, Asset Traceability & WMS, or legacy upgrades',
+        serviceName: 'View Software, WMS & Modernisation',
         href: ROUTES.softwareSolutions,
         stickerVariant: 'software' as const,
       },
       {
-        trigger: 'You need clean electrical schematics or panel engineering',
-        serviceName: 'View Control Panel Design',
+        trigger: 'You need PLC control panel schematics, GA layouts, BOMs, or FAT documentation',
+        serviceName: 'View PLC Panel Engineering',
         href: ROUTES.controlPanelDesign,
         stickerVariant: 'panel' as const,
       },
       {
-        trigger: 'Your existing desktop software or spreadsheet macro is slow or hard to maintain',
-        serviceName: 'View Application Modernisation',
-        href: ROUTES.applicationModernisation,
-        stickerVariant: 'modernisation' as const,
+        trigger: 'You need plant simulation, HV/LV & MCC design, 3D CAD, HVAC, or stress analysis',
+        serviceName: 'View Plant, Electrical & Mechanical',
+        href: ROUTES.plantEngineering,
+        stickerVariant: 'plant' as const,
       },
       {
-        trigger: 'You need an Annual Maintenance Contract (AMC), troubleshooting, or FAT/SAT verification',
-        serviceName: 'View Support, AMC & Validation',
+        trigger: 'You need commissioning start-up, calibration, remote diagnostics, or preventive AMC',
+        serviceName: 'View Field Service, AMC & Verification',
         href: ROUTES.technicalSupportValidation,
         stickerVariant: 'amc' as const,
       },
@@ -999,35 +993,55 @@ export const AUTOMATION_SERVICE_PAGE: ServiceDetailContent = {
   slug: 'industrial-automation',
   serviceNumber: '01',
   eyebrow: 'SERVICE 01',
-  title: 'Industrial ',
+  title: 'Industrial & Process ',
   titleAccent: 'Automation',
-  promise: 'Improve Control. Strengthen Operations.',
+  promise: 'Custom Automation Flows. Field Instrumentation to Supervisory Control.',
   intro:
-    'Industrial automation helps businesses run processes more consistently, control equipment reliably and support efficient operations. SAPHELON works with you to understand your automation requirements and define the right engineering solution.',
+    'SAPHELON develops tailored automation flows combining hardware, software, and analytics—delivering PLC and DCS programming, HMI/SCADA deployment, and complete field instrumentation and P&ID documentation.',
   overview: {
-    title: 'Precision Control from Field Devices to Supervisory Systems',
-    subtitle: 'Robust control architectures engineered for reliability, safety, and operational longevity.',
+    title: 'Precision Control from Field Instrumentation to Supervisory Systems',
+    subtitle: 'Robust PLC, DCS, SCADA, and instrumentation engineering built for zero-defect, maintainable plant operations.',
     narrative: [
-      'Modern manufacturing operations require control systems that execute repeatable cycles, respond safely to anomalies, and provide operators with instant visual feedback. At SAPHELON, we engineer control systems from the ground up—translating mechanical and chemical process requirements into structured PLC logic, dynamic SCADA visualisations, and organised electrical panel designs.',
-      'Whether implementing automation on a newly designed skid, retrofitting an obsolete control platform, or preparing comprehensive FAT/SAT acceptance protocols, our engineering approach emphasises modularity, complete documentation, and seamless site commissioning.',
+      'Modern facilities rely on deterministic control systems that manage complex logic, safety interlocks, batching, and sequence coordination cleanly. SAPHELON engineers custom automation flows across leading PLC and DCS platforms—including Siemens, Allen-Bradley, Mitsubishi, Schneider, and Delta—paired with intuitive HMI/SCADA visualisations and process data logging.',
+      'Beyond controller programming, we support your project from the field layer up with rugged field instrumentation engineering and full documentation packages—including Instrumentation Schedules, Hook-Up Diagrams, Instrument Indexes, and Piping & Instrumentation Diagrams (P&IDs)—through to FAT, SAT, and site commissioning.',
     ],
     diagramType: 'automation',
     highlights: [
-      { label: 'PLC / SCADA', value: 'Multi-Vendor' },
-      { label: 'Batch Standard', value: 'ISA-88' },
+      { label: 'Controllers', value: 'PLC & DCS' },
+      { label: 'Platforms', value: 'Siemens / AB / Mitsubishi' },
+      { label: 'Documentation', value: 'P&IDs & Hook-Ups' },
       { label: 'Commissioning', value: 'FAT / SAT' },
-      { label: 'Engineering Hub', value: 'Pune, India' },
     ],
   },
   keySolutions: [
     {
-      title: 'PLC, SCADA & HMI Engineering',
+      title: 'Custom Automation Flows & PLC/DCS Programming',
       visualType: 'plc',
       bullets: [
-        'Structured programming (Ladder Logic, Function Block, Structured Text) across major industrial controller platforms',
-        'Intuitive Human-Machine Interface (HMI) and Supervisory Control and Data Acquisition (SCADA) graphics with dynamic mimics',
-        'Standardised faceplates, PID loop tuning, and intelligent alarm shelving to prevent operator fatigue',
-        'Comprehensive I/O schedules, memory maps, and device networking architecture diagrams',
+        'Bespoke automation flows combining industrial hardware, control software, and operational analytics',
+        'Structured PLC and DCS programming (Siemens, Allen-Bradley, Mitsubishi, Schneider, Delta) in Ladder, FBD, and Structured Text',
+        'Dedicated logic for machine safety, batching, sequence management, and multi-station coordination',
+        'Standardised faceplates, PID loop tuning, and rationalised alarm management to reduce operator fatigue',
+      ],
+    },
+    {
+      title: 'HMI / SCADA Systems & Process Monitoring',
+      visualType: 'scada',
+      bullets: [
+        'Supervisory Control and Data Acquisition (SCADA) and Human-Machine Interface (HMI) screens with live process mimics',
+        'Continuous process monitoring, historian trend capture, and automated data logging',
+        'Remote monitoring and IIoT integration connecting plant-floor controllers to operational dashboards',
+        'Role-based operator access, batch event tracking, and clear diagnostic fault messaging',
+      ],
+    },
+    {
+      title: 'Field Instrumentation & P&ID Documentation',
+      visualType: 'panel',
+      bullets: [
+        'Selection and integration of rugged field instrumentation engineered for demanding industrial environments',
+        'Authoring of Piping & Instrumentation Diagrams (P&ID) and complete Instrument Indexes',
+        'Detailed Instrumentation Schedules, cable/junction box routing, and Hook-Up Diagrams',
+        'Loop sheet preparation and 4–20mA / smart transmitter calibration range definitions',
       ],
     },
     {
@@ -1037,7 +1051,7 @@ export const AUTOMATION_SERVICE_PAGE: ServiceDetailContent = {
         'Modular recipe management, phase logic, and unit coordination structured according to ISA-88 standards',
         'Automated Clean-in-Place (CIP) and Steam-in-Place (SIP) cycle execution with temperature and conductivity verification',
         'Interlocked valve manifold control, dosing pumps, and tank level protections preventing cross-contamination',
-        'Recipe setpoint validation and batch event logging for consistent multi-product processing',
+        'Recipe setpoint verification and batch event logging for consistent multi-product processing',
       ],
     },
     {
@@ -1045,113 +1059,87 @@ export const AUTOMATION_SERVICE_PAGE: ServiceDetailContent = {
       visualType: 'migration',
       bullets: [
         'Structured modernisation and replacement of obsolete PLCs, operator panels, and legacy SCADA systems',
-        'Reverse engineering and translation of legacy control code into modern, maintainable architectures',
-        'Phased cutover planning and drop-in swing-arm retrofits designed to avoid unplanned production downtime',
-        'Pre-commissioning parallel testing and sequence verification against existing equipment',
+        'Reverse engineering and translation of legacy control code into clean, maintainable modern architectures',
+        'Phased cutover planning and retrofit engineering designed to minimise unplanned production downtime',
+        'Pre-commissioning simulation and sequence verification against existing equipment behaviour',
       ],
     },
     {
-      title: 'Control Panel Schematics & Partner Integration',
-      visualType: 'panel',
-      bullets: [
-        'Electrical control schematics, Single Line Diagrams (SLD), and General Arrangement (GA) drawings',
-        'Detailed bills of materials (BOM), terminal mapping, and safety circuit / emergency stop loop design',
-        'Engineering supervision and wiring inspection for partner-built control panels and enclosures',
-        'Segregation of high-voltage AC power and sensitive 24V DC instrumentation signals',
-      ],
-    },
-    {
-      title: 'FAT / SAT & Commissioning Support',
+      title: 'Fieldbus Networking & FAT/SAT Commissioning',
       visualType: 'testing',
       bullets: [
-        'Structured Factory Acceptance Testing (FAT) with simulated I/O signals, fault injection, and interlock checks',
-        'Site Acceptance Testing (SAT) verifying field device terminations, sensor ranges, and safety cutouts',
-        'Cold loop checking, dry cycle runs, and hot process commissioning alongside your operational staff',
-        'Detailed discrepancy logs, punch-list remediation, and signed commissioning handover records',
-      ],
-    },
-    {
-      title: 'Fieldbus & Device Communication',
-      visualType: 'scada',
-      bullets: [
-        'Industrial Ethernet (Profinet, EtherNet/IP, Modbus TCP) network topology design and deployment',
-        'Serial and fieldbus networking (RS-485, Modbus RTU, Profibus-DP) connecting drives and smart instruments',
-        'Variable Frequency Drive (VFD) and servo motion controller parameterisation and speed coordination',
-        'Network diagnostics, managed switch configuration, and electromagnetic noise mitigation',
+        'Industrial Ethernet (PROFINET, EtherNet/IP, Modbus TCP) and fieldbus (RS-485, Modbus RTU, Profibus-DP) topologies',
+        'Variable Frequency Drive (VFD) and servo motion parameterisation and speed synchronisation',
+        'Factory Acceptance Testing (FAT) with simulated I/O and fault injection prior to dispatch',
+        'Site Acceptance Testing (SAT), cold/hot loop checks, and signed operational handover documentation',
       ],
     },
   ],
   areasHeading: 'What We Do',
   areas: [
     {
-      title: 'PLC, SCADA and HMI engineering',
+      title: 'Custom automation & system configuration',
       description:
-        'Programming, configuration and operator screens for programmable logic controllers (PLCs), supervisory control and data acquisition (SCADA) systems, and human-machine interfaces (HMIs).',
+        'Bespoke logic, safety, batching, and sequence management code tailored to your equipment and process flows.',
     },
     {
-      title: 'Batch & Skid Automation',
+      title: 'PLC, DCS, HMI & SCADA engineering',
       description:
-        'ISA-88 recipe execution, automated CIP/SIP skid control, and valve manifold sequencing for consistent processing.',
+        'Programming and deployment across Siemens, Allen-Bradley, Mitsubishi, and other industrial control platforms.',
     },
     {
-      title: 'Control system integration',
+      title: 'Field instrumentation & documentation support',
       description:
-        'Bringing machines, electrical panels and field devices together into one unified, controlled system.',
+        'Instrumentation Schedules, Hook-Up Diagrams, Instrument Indexes, and Piping & Instrumentation Diagrams (P&IDs).',
     },
     {
-      title: 'Equipment communication & networking',
+      title: 'Process monitoring, logging & IIoT bridge',
       description:
-        'Connecting controllers, variable frequency drives, instruments and third-party equipment to exchange reliable data.',
+        'Reliable data logging, remote monitoring hooks, and fieldbus networking across drives and smart instruments.',
     },
     {
-      title: 'FAT, SAT and commissioning support',
+      title: 'Upgrades, migrations & FAT/SAT commissioning',
       description:
-        'Structured factory and site acceptance testing (FAT, SAT) and start-up support with clear engineering records. For ongoing post-commissioning AMC and verification, explore our Technical Support, AMC & Validation service.',
-    },
-    {
-      title: 'Upgrades, migrations and optimisation',
-      description:
-        'Migrating obsolete PLCs, investigating intermittent faults, retrofitting controls, and improving line performance. For routine system health audits and continuous AMC support, see Technical Support, AMC & Validation.',
+        'Migrating obsolete controllers and executing structured factory and site acceptance tests.',
     },
   ],
   deliverablesHeading: 'Typical Deliverables',
   deliverablesNote: 'Deliverables vary depending on the agreed scope of work:',
   deliverables: [
     'Functional descriptions & software design specifications',
-    'Control logic source files & PLC code archives',
+    'Control logic source files & PLC/DCS program archives',
     'Configured HMI touchscreens and SCADA visual mimics',
+    'P&IDs, Instrument Index, Instrumentation Schedules & Hook-Up Diagrams',
     'I/O schedules & alarm configuration matrices',
-    'FAT and SAT test protocols, logs, and sign-offs',
-    'Commissioning notes & site handover documentation',
-    'As-built electrical control panel schematics',
+    'FAT and SAT test protocols, logs, and commissioning handover records',
   ],
   outcomesHeading: 'Outcomes We Aim For',
   outcomes: [
-    'More consistent and repeatable process execution',
-    'Clearer control requirements and documented logic',
-    'Less reliance on manual intervention where appropriate',
-    'Automation architectures that are easier to service and maintain',
+    'Zero-defect process execution with consistent, repeatable cycle control',
+    'Complete instrumentation and control documentation for faster maintenance',
+    'Seamless integration across field sensors, drives, PLCs, and SCADA',
+    'Maintainable automation architectures ready for IIoT connectivity',
   ],
   faqHeading: 'Frequently Asked Questions',
   faq: [
     {
-      question: 'Can you work with our existing PLC or SCADA platform?',
+      question: 'Which PLC, DCS, and SCADA platforms do you support?',
       answer:
-        'We review your current platform and constraints first. Platform compatibility, licensing, and integration scope are evaluated and confirmed during discovery.',
+        'We work across major industrial platforms including Siemens, Allen-Bradley (Rockwell), Mitsubishi, Schneider Electric, and Delta, matching your plant standards and licensing.',
     },
     {
-      question: 'Do you supply hardware?',
+      question: 'Do you prepare instrumentation documentation such as P&IDs and Hook-Up diagrams?',
       answer:
-        'Hardware supply depends on the specific project and is agreed in the detailed scope of work. We engineer schematics and collaborate with verified integration partners for physical enclosure fabrication.',
+        'Yes. We prepare Instrumentation Schedules, Instrument Indexes, Hook-Up Diagrams, and P&ID documentation alongside PLC/SCADA engineering.',
     },
     {
       question: 'Do you support FAT and SAT?',
       answer:
-        'Yes. Structured testing support, verification protocols, and testing records are core parts of our delivery approach within agreed scope.',
+        'Yes. Structured Factory Acceptance Testing (FAT), Site Acceptance Testing (SAT), loop checking, and signed commissioning handover are core parts of our delivery.',
     },
   ],
-  ctaHeading: 'Ready to Modernise Your Control Systems?',
-  ctaText: 'Speak with our automation engineers about your equipment and line requirements.',
+  ctaHeading: 'Ready to Modernise Your Control & Instrumentation?',
+  ctaText: 'Speak with our automation engineers about your PLC, SCADA, or plant instrumentation requirements.',
   ctaButtonText: 'Discuss an Automation Project',
 };
 
@@ -1159,54 +1147,64 @@ export const IIOT_SERVICE_PAGE: ServiceDetailContent = {
   slug: 'iiot-industry-4-0',
   serviceNumber: '02',
   eyebrow: 'SERVICE 02',
-  title: 'IIoT & Industry ',
-  titleAccent: '4.0',
-  promise: 'Connect Equipment. Make Data Useful.',
+  title: 'IIoT & Industrial ',
+  titleAccent: 'Intelligence',
+  promise: 'Industrial Intelligence for Plants That Run on Data.',
   intro:
-    'Connecting equipment creates the chance to see how your plant is really performing and decide with better information. SAPHELON helps you assess how IIoT (the Industrial Internet of Things) and Industry 4.0 approaches could fit your existing operations, without starting over.',
+    'Your plant already has the sensors, PLCs, and energy meters spinning. SAPHELON connects to the equipment you already own and brings OEE/MEE tracking, downtime CAPA analysis, energy intelligence, and 5-layer edge connectivity into one live operational view—while the shift is still running.',
   overview: {
-    title: 'Transform Machine Signals into Actionable Operational Intelligence',
-    subtitle: 'Connecting plant floor assets to edge compute, live OEE dashboards, and enterprise platforms.',
+    title: 'Connect Existing Machines. Turn Telemetry into Shift-Level Decisions.',
+    subtitle: '5-layer OT-to-Edge Industrial Intelligence engineered to run alongside your SCADA, CMMS, and BI systems.',
     narrative: [
-      'Industrial machines generate valuable operational telemetry every second—running speeds, temperatures, pressures, cycle counts, and trip codes. However, in many facilities, this data remains locked inside individual machine cabinets or lost in end-of-shift paper tallies.',
-      'SAPHELON connects your equipment through non-invasive sensors and industrial edge gateways. We structure, buffer, and stream that data into real-time Overall Equipment Effectiveness (OEE) dashboards, digital logbooks, scale integrations, and enterprise systems, giving your operations and maintenance teams instant clarity.',
+      'Most plants only discover energy waste, unrecorded micro-stops, or machine bottlenecks after the month closes. SAPHELON Industrial Intelligence connects non-invasively to your installed base—speaking Modbus TCP/RTU, OPC-UA, MQTT, RS-485, EtherNet/IP, PROFINET, BACnet, REST API, and WebSockets across Siemens, Rockwell, Schneider, Mitsubishi, and Delta controls.',
+      'Deploy one module or scale across the plant. Whether hosted on-premise, in the cloud, or fully air-gapped inside your OT network, data quality is validated at the edge so your operations stay resilient without requiring permanent cloud connectivity.',
     ],
     diagramType: 'iiot',
     highlights: [
-      { label: 'Edge Protocol', value: 'MQTT / OPC UA' },
-      { label: 'Plant Visibility', value: 'Live OEE' },
-      { label: 'Data Integrity', value: 'Store & Forward' },
-      { label: 'Architecture', value: 'Cloud / On-Prem' },
+      { label: 'Protocols', value: 'OPC-UA / MQTT / Modbus' },
+      { label: 'Core Modules', value: 'OEE, MEE & Energy' },
+      { label: 'Deployment', value: 'On-Prem / Cloud / Air-Gap' },
+      { label: 'Rollout', value: 'Phased in Weeks' },
     ],
   },
   keySolutions: [
     {
-      title: 'Edge Gateways & Sensor Integration',
-      visualType: 'edge',
+      title: 'Smart Manufacturing & Process Excellence (OEE / MEE)',
+      visualType: 'oee',
       bullets: [
-        'Industrial edge gateway deployment supporting Modbus, OPC UA, Profinet, and serial device drivers',
-        'Non-invasive sensor retrofits for vibration, thermal monitoring, motor current, and pulse counting',
-        'Store-and-forward edge data caching to prevent telemetry loss during intermittent plant network outages',
-        'Secure outbound-only TLS/MQTT encryption preserving plant operational technology (OT) network security',
+        'Real-time Overall Equipment Effectiveness (OEE) and MEE calculated automatically across lines and shifts',
+        'Categorised downtime analysis with integrated Corrective and Preventive Action (CAPA) workflows',
+        'Capacity utilisation tracking, shift pacing, and AI-assisted root-cause analysis on downtime events',
+        'Auto-generated shift, daily, and weekly operational reports replacing manual paper tallies',
       ],
     },
     {
-      title: 'Real-Time OEE & Production Dashboards',
-      visualType: 'oee',
+      title: 'Energy Intelligence & Sustainability Monitoring',
+      visualType: 'alerts',
       bullets: [
-        'Automated calculation of Overall Equipment Effectiveness (OEE): Availability, Performance rate, and Quality',
-        'Live shift pacing, target vs. actual counters, and dynamic line bottleneck visualisations',
-        'Categorised downtime tracking distinguishing mechanical breakdowns, changeovers, and material shortages',
-        'Responsive browser-based visual displays for plant floor kiosks, tablets, and engineering desktops',
+        'Electrical telemetry: kW, kVAR, kVA, power factor, voltage, current, THD, and harmonics per feeder or machine',
+        'Multi-utility tracking across steam, compressed air, water, gas, and solar generation against grid draw',
+        'Specific energy consumption per unit, tonne, or batch and real-time energy cost per shift',
+        'Idle-waste detection highlighting machines consuming power while running unloaded or stopped',
+      ],
+    },
+    {
+      title: '5-Layer End-to-End Connectivity & Edge Intelligence',
+      visualType: 'edge',
+      bullets: [
+        'Field & Control layers: sensors, energy meters, ACBs/MCCBs, PLCs, and industrial gateways (Modbus, OPC-UA, PROFINET, EtherNet/IP, BACnet)',
+        'Network & Server layers: Ethernet/IP and fibre backbones feeding on-premise, cloud, or air-gapped OT servers',
+        'Edge Intelligence: local data-quality validation, store-and-forward buffering, and edge FFT/anomaly baselines',
+        'Coexists alongside SCADA, CMMS, and BI systems—providing intelligence without replacing systems of record',
       ],
     },
     {
       title: 'Electronic Logbooks (e-Logbooks)',
       visualType: 'logbook',
       bullets: [
-        'Digitised shift handover logs and equipment event tracking replacing paper-based records',
+        'Digitised shift handover logs and equipment event tracking replacing paper-based shop-floor records',
         'Standardised entries for line cleaning, minor stoppages, tooling changes, and maintenance checks',
-        'Role-based digital sign-offs with immutable timestamps to strengthen traceability and accountability',
+        'Role-based digital sign-offs with immutable timestamps strengthening traceability and accountability',
         'Instant historical query filters and automated PDF shift summaries for plant leadership',
       ],
     },
@@ -1215,7 +1213,7 @@ export const IIOT_SERVICE_PAGE: ServiceDetailContent = {
       visualType: 'scale',
       bullets: [
         'Direct serial (RS-232/485) and Ethernet data capture from industrial bench scales and platform balances',
-        'Automated tare, gross, and net weight recording that removes manual transcription',
+        'Automated tare, gross, and net weight recording removing manual transcription errors',
         'Pre-configured tolerance checking flagging overweight or underweight batch containers instantly',
         'Seamless integration with material tracking systems and quality inspection records',
       ],
@@ -1226,353 +1224,323 @@ export const IIOT_SERVICE_PAGE: ServiceDetailContent = {
       bullets: [
         'Bidirectional data bridges linking plant controllers with Manufacturing Execution Systems (MES) and ERPs',
         'Automated work-order dispatch, recipe setpoint downloads, and batch material consumption recording',
-        'Finished goods production counts and real-time scrap rate updates synced to business planning',
-        'Standardised REST APIs and database connectors avoiding restrictive vendor-specific locks',
-      ],
-    },
-    {
-      title: 'Condition Monitoring & Automated Alerts',
-      visualType: 'alerts',
-      bullets: [
-        'Continuous telemetry monitoring for critical motors, pump bearings, chillers, and compressors',
-        'Rule-based threshold alerts dispatched via SMS, email, and web notifications before catastrophic trips',
-        'Historical trend logging and baseline comparison tools to identify gradual mechanical wear',
-        'Custom alert escalation ladders ensuring critical process breaches receive prompt engineering action',
+        'Finished goods production counts and real-time scrap updates synced to enterprise planning',
+        'Standardised REST APIs, WebSockets, and database connectors avoiding vendor lock-in',
       ],
     },
   ],
-  areasHeading: 'What We Do',
-  areas: [], // Retained for backwards compatibility, driven by subSections
+  areasHeading: 'How SAPHELON Connects Your Plant',
+  areas: [],
   subSections: [
     {
-      heading: 'Part 1: Industrial IoT (Connect)',
-      subheading: 'Get data out of machines and into a form people can use.',
+      heading: 'Part 1: Five-Layer End-to-End Connectivity',
+      subheading: 'Works with your existing machines—no rip-and-replace required.',
       items: [
         {
-          title: 'Sensor and gateway integration',
+          title: '1. Field Layer',
           description:
-            'Adding or using industrial sensors and edge gateways to read equipment signals accurately.',
+            'Sensors, energy meters, ACBs and MCCBs on Modbus RS-485 loops, alongside existing PLCs and plant cameras.',
         },
         {
-          title: 'Edge data collection',
+          title: '2. Control & Protocol Gateways',
           description:
-            'Collecting machine data close to the equipment, reliably, securely, and buffered during network dropouts.',
+            'Industrial gateways speaking Modbus TCP/IP & RTU, OPC-UA, MQTT, RS-485, EtherNet/IP, PROFINET, BACnet, REST API, and WebSockets.',
         },
         {
-          title: 'Machine connectivity assessment',
+          title: '3. Resilient Plant Network',
           description:
-            'Reviewing what telemetry and communications your existing equipment can already provide.',
+            'Segmented Ethernet/IP backbones and fibre links between panel rooms preserving strict OT security.',
         },
         {
-          title: 'Cloud or on-premise data transfer',
+          title: '4. Flexible Server Deployment',
           description:
-            'Moving operational data to the destination that matches your enterprise IT and security requirements.',
+            'Deploy on-premise, in your cloud tenancy, or fully air-gapped inside the OT network under data-residency policies.',
         },
         {
-          title: 'Real-time dashboards',
+          title: '5. Edge Intelligence',
           description:
-            'Live, browser-based views of operating status, line speeds, temperatures, and production counts.',
-        },
-        {
-          title: 'Alerts and notifications',
-          description:
-            'Rule-based triggers that notify maintenance and operators via SMS or email when parameters breach thresholds.',
+            'Data quality validation, store-and-forward buffering, and local FFT/anomaly baselines that operate even without constant cloud links.',
         },
       ],
     },
     {
-      heading: 'Part 2: Industry 4.0 (Use)',
-      subheading: 'Turn connected data into visibility, KPIs and a clear roadmap.',
+      heading: 'Part 2: Why Plants Choose This Architecture',
+      subheading: 'Built around practical plant operations and backed by automation expertise.',
       items: [
         {
-          title: 'Smart-manufacturing assessment',
+          title: 'Works with your installed base',
           description:
-            'A thorough current-state review to uncover the highest-value digital opportunities for your plant.',
+            'Connects cleanly to Rockwell, Schneider, Siemens, Mitsubishi, and Delta controllers without replacing equipment.',
         },
         {
-          title: 'MES and enterprise-system integration support',
+          title: 'Works alongside existing systems',
           description:
-            'Linking plant-floor data with Manufacturing Execution Systems (MES) and ERP enterprise platforms.',
+            'Complements your existing SCADA, CMMS, MES, and BI platforms rather than forcing disruptive replacements.',
         },
         {
-          title: 'Production visibility',
+          title: 'Deploy in weeks, expand by value',
           description:
-            'Clear, shared shift-by-shift views of what is happening across the entire shop floor.',
+            'Start with one critical machine, production line, or electrical feeder and scale across plants once proven.',
         },
         {
-          title: 'OEE and performance dashboards',
+          title: 'Real-time shift accountability',
           description:
-            'Calculating Overall Equipment Effectiveness (OEE) by tracking availability, performance rate, and quality.',
-        },
-        {
-          title: 'Digital workflows & e-Logbooks',
-          description:
-            'Replacing manual paper logs and shift handovers with digital checklists and automated time-stamps.',
-        },
-        {
-          title: 'Analytics-ready data foundations and phased roadmap',
-          description:
-            'Structuring, contextualising, and storing plant data properly so future AI and analytics can succeed.',
+            'Unifies OEE/MEE, downtime CAPA, energy cost per unit, and digital logbooks in one live operational view.',
         },
       ],
     },
   ],
   principles: [
-    'Start Small. Scale with Evidence — We recommend starting with an assessment or a focused pilot on one line or one machine group. You see real results, and the next phase is planned from evidence, budget and business priorities.',
+    'Start Small. Scale with Evidence — Begin with one critical machine, line, or utility feeder, verify live OEE and energy visibility within weeks, and expand across your plant.',
   ],
   deliverablesHeading: 'Typical Deliverables',
   deliverablesNote: 'Deliverables vary depending on the agreed scope of work:',
   deliverables: [
-    'Connectivity assessment & equipment readiness matrix',
-    'Signal mapping & telemetry definitions',
-    'Gateway configuration & network architecture diagram',
-    'Live OEE and operational dashboard views',
-    'Alert rules and notification escalation matrix',
-    'e-Logbook workflow configuration and user permissions',
-    'Scale integration interface & data bridge documentation',
-    'MES/ERP data bridge specification & test records',
-    'Pilot implementation plan & phased scaling roadmap',
-    'Operational handover & maintenance documentation',
+    'Machine connectivity audit & 5-layer OT/IT architecture diagram',
+    'Edge gateway configuration, protocol mapping & signal definitions',
+    'Live OEE/MEE, downtime CAPA & shift reporting dashboards',
+    'Energy intelligence views (electrical parameters, utilities & idle waste)',
+    'e-Logbook workflow configuration & weighing scale interfaces',
+    'MES/ERP REST/WebSocket bridges & operational handover documentation',
   ],
   outcomesHeading: 'Outcomes We Aim For',
   outcomes: [
-    'Immediate visibility into selected production operations',
-    'More accessible operational information for operators and plant managers',
-    'Better-informed maintenance and production scheduling decisions',
-    'A scalable, secure foundation for future digital initiatives',
+    'Same-shift visibility into OEE losses, bottlenecks, and downtime root causes',
+    'Real-time control over energy waste across feeders, lines, and plant utilities',
+    'Elimination of manual shift tallies and paper logbook delays',
+    'Secure, scalable data foundations ready for predictive AI analytics',
   ],
   faqHeading: 'Frequently Asked Questions',
   faq: [
     {
-      question: 'What is Industry 4.0 in plain terms?',
+      question: 'Do we have to replace our existing PLCs, meters, or SCADA?',
       answer:
-        'It means connecting machines, data, and systems so people can see and act on what is happening in operations, and then building on that foundation step by step.',
+        'No. Our connectivity layer works with your installed base over Modbus, OPC-UA, MQTT, PROFINET, EtherNet/IP, and RS-485—running alongside your existing SCADA, CMMS, and ERP systems.',
     },
     {
-      question: 'Do we have to replace our machines?',
+      question: 'Where is our operational data stored?',
       answer:
-        'Not necessarily. We assess what your existing equipment can already provide and where an edge gateway or non-invasive sensor can unlock critical data without altering certified controller logic.',
+        'Your data stays where your governance policies dictate—on-premise, in your cloud tenancy, or fully air-gapped inside your OT network.',
     },
     {
-      question: 'Where is our data stored?',
+      question: 'Can we start with just OEE or Energy Intelligence on one line?',
       answer:
-        'Either on-premise on your local server or in the cloud. We determine the architecture during the design phase based strictly on your IT, security, and governance requirements.',
+        'Yes. You can deploy a single module on one critical machine or feeder in weeks and expand across additional modules and lines on the same gateway and data layer.',
     },
   ],
-  ctaHeading: 'Ready to Connect Your Plant Floor?',
-  ctaText: 'Discover how machine connectivity and real-time dashboards can improve your operations.',
-  ctaButtonText: 'Explore IIoT Solutions',
+  ctaHeading: 'Turn Your Plant Telemetry into Shift-Level Decisions',
+  ctaText: 'Speak with our IIoT team to map your existing machines, energy meters, and OEE goals.',
+  ctaButtonText: 'Explore Industrial Intelligence',
 };
 
 export const AI_SERVICE_PAGE: ServiceDetailContent = {
   slug: 'artificial-intelligence',
   serviceNumber: '03',
   eyebrow: 'SERVICE 03',
-  title: 'Artificial ',
-  titleAccent: 'Intelligence',
-  promise: 'Apply AI Where It Creates Value.',
+  title: 'AI, Vision & ',
+  titleAccent: 'Immersive Analytics',
+  promise: 'Predict Failures Early. Turn CCTV & SOPs into Actionable Intelligence.',
   intro:
-    'AI can help teams work with equipment data, documents and repetitive workflows. SAPHELON approaches AI through use-case discovery, feasibility assessment and solution design, so you invest only where it makes sense.',
+    'SAPHELON applies AI/ML predictive maintenance, real-time Vision safety and operations analytics, AR/VR digital twins, and technical RAG knowledge search—solving concrete plant bottlenecks from vibration monitoring to floor safety and operator training.',
   overview: {
-    title: 'Practical, Problem-First Artificial Intelligence for Industry',
-    subtitle: 'Extract value from machine telemetry, documents, and technical knowledge—without the hype.',
+    title: 'Predictive Asset Health, Vision Intelligence & Digital Twins for Industry',
+    subtitle: 'Practical AI, video analytics, and immersive AR/VR modules engineered around real plant equipment and SOPs.',
     narrative: [
-      'In industrial operations, the most effective AI implementations solve concrete, quantifiable friction: spotting anomalous telemetry patterns before a machine trips, extracting key specifications from dense PDF certificates, or providing engineers with instant answers from technical manuals.',
-      'SAPHELON approaches industrial AI pragmatically. We evaluate your data readiness, test feasibility on a tight scope, and deploy robust machine learning models and Retrieval-Augmented Generation (RAG) assistants that integrate directly into the daily software tools your teams already use.',
+      'Critical machines rarely fail without early physical symptoms, and most plant CCTV footage goes completely unreviewed. SAPHELON turns triaxial vibration, temperature, and acoustic telemetry into early warning health scores and Remaining Useful Life (RUL) indicators—while converting existing plant cameras into live PPE, safety, fire/smoke, dock, and ANPR alerts.',
+      'Alongside predictive and vision analytics, our Immersive Intelligence capabilities transform your SOPs, drawings, and P&IDs into interactive VR training simulators, AR field assistance overlays, and 3D plant layout twins—paired with private RAG search across technical manuals and batch records.',
     ],
     diagramType: 'ai',
     highlights: [
-      { label: 'Evaluation', value: 'Use-Case First' },
-      { label: 'Analytics', value: 'Anomaly Detection' },
-      { label: 'Knowledge', value: 'RAG Search' },
-      { label: 'Deployment', value: 'Private / On-Prem' },
+      { label: 'Maintenance', value: 'Health Score & RUL' },
+      { label: 'Vision IQ', value: 'Safety / PPE / ANPR' },
+      { label: 'Immersive', value: 'AR / VR Digital Twins' },
+      { label: 'Knowledge', value: 'Private RAG Search' },
     ],
   },
   keySolutions: [
     {
-      title: 'Industrial Use-Case Discovery & Feasibility',
-      visualType: 'discovery',
-      bullets: [
-        'Structured technical discovery evaluating plant bottlenecks and identifying where AI offers measurable ROI',
-        'Data readiness audit assessing sensor history, sampling rates, timestamp alignment, and label quality',
-        'Technical feasibility report defining algorithmic requirements and compute prerequisites',
-        'Tight proof-of-concept (PoC) roadmap with clearly defined operational success criteria',
-      ],
-    },
-    {
-      title: 'Equipment Anomaly & Pattern Analytics',
+      title: 'AI/ML Predictive Maintenance & Asset Health',
       visualType: 'anomaly',
       bullets: [
-        'Machine learning algorithms detecting anomalous patterns across multi-variable temperature, pressure, and vibration streams',
-        'Unsupervised baseline modelling highlighting equipment degradation prior to threshold alarm triggers',
-        'Correlation analytics linking subtle parameter shifts to upstream process variations',
-        'Actionable health scores and predictive warning indicators fed into maintenance scheduling',
+        'Models learn each machine’s normal operating profile from triaxial vibration, temperature, and noise streams',
+        'Per-machine Asset Health Score (0–100) with historical degradation trends and early-warning alerts',
+        'Automatic diagnostics and maintenance recommendations detailing fault type, risk level, and corrective actions',
+        'Remaining Useful Life (RUL) tracking showing estimated days to warning and critical thresholds',
       ],
     },
     {
-      title: 'Vision-Based Quality Inspection Concepts',
+      title: 'Vision IQ — Safety, Security & Operations Analytics',
       visualType: 'vision',
       bullets: [
-        'Feasibility assessment and prototyping for image-based automated defect identification on production lines',
-        'Evaluation of optical requirements, camera positioning, and illumination parameters for reliable inspection',
-        'Exploration of deep-learning classification models for label alignment, packaging seals, and surface defects',
-        'Design of edge-computing camera architectures capable of running low-latency inference on the line',
+        'Turns existing plant CCTV feeds into real-time safety, security, and operational intelligence',
+        'Automated PPE compliance detection, restricted-zone intrusion alerts, and fire/smoke detection',
+        'Cargo and loading dock operational monitoring plus Automated Number Plate Recognition (ANPR) vehicle tracking',
+        'Low-latency edge video inference integrated directly with plant notification ladders and dashboards',
       ],
     },
     {
-      title: 'Document Extraction & Information Processing',
+      title: 'Immersive Intelligence — AR/VR & Digital Twins',
+      visualType: 'workflow',
+      bullets: [
+        'VR simulation training allowing operators to practise real procedures safely until sequences become muscle memory',
+        'AR field assistance overlaying instructions and highlighted machine parts directly on physical equipment',
+        'SOP-to-3D animation converting written procedures, drawings, and P&IDs into step-by-step visual guides',
+        'Safety & emergency simulators (fire response, high-voltage work, working at height) and 3D plant layout testing',
+      ],
+    },
+    {
+      title: 'Document Extraction & Batch Record Processing',
       visualType: 'extraction',
       bullets: [
-        'Automated extraction of structured figures, tables, and test certificates from scanned engineering PDFs and batch records',
-        'Optical Character Recognition (OCR) combined with layout-aware language models to parse vendor COAs',
-        'Automated validation checks comparing extracted values against expected chemical or physical specifications',
-        'Direct export of clean, structured data into SQL databases, ERP systems, or reporting dashboards',
+        'Automated extraction of structured figures, tables, and test data from scanned engineering PDFs and batch records',
+        'Optical Character Recognition (OCR) combined with layout-aware parsing for vendor Certificates of Analysis (COA)',
+        'Automated tolerance checks comparing extracted parameters against expected process specifications',
+        'Direct export of validated structured records into SQL databases, ERP systems, and dashboards',
       ],
     },
     {
       title: 'RAG Knowledge Search & Technical Query',
       visualType: 'rag',
       bullets: [
-        'Retrieval-Augmented Generation (RAG) architecture indexing Standard Operating Procedures (SOPs), manuals, and work instructions',
-        'Natural-language search enabling technicians to query troubleshooting steps and machine parameters in seconds',
-        'Verifiable responses with exact source citations and page references to prevent model hallucinations',
-        'Private on-premise or sovereign cloud vector storage ensuring strict technical IP confidentiality',
+        'Retrieval-Augmented Generation (RAG) indexing Standard Operating Procedures (SOPs), manuals, and maintenance logs',
+        'Natural-language search enabling technicians to query troubleshooting steps and parameters in seconds',
+        'Verifiable answers with exact source citations and page references to prevent hallucinations',
+        'Private on-premise or dedicated cloud vector storage preserving strict technical IP confidentiality',
       ],
     },
     {
-      title: 'Operational Workflow & AI Integration',
-      visualType: 'workflow',
+      title: 'Use-Case Discovery & Data Readiness Audits',
+      visualType: 'discovery',
       bullets: [
-        'Embedding AI inferences and predictions seamlessly into web dashboards, mobile tools, and existing operator UIs',
-        'Human-in-the-loop review interfaces allowing domain engineers to validate or adjust model recommendations',
-        'Continuous model performance tracking, drift detection, and scheduled retraining procedures',
-        'Lightweight REST and WebSocket API endpoints serving fast inferences to plant software systems',
+        'Structured technical discovery evaluating plant bottlenecks to prioritise high-impact AI initiatives',
+        'Data readiness audit assessing sensor sampling rates, timestamp alignment, and CCTV/document coverage',
+        'Focused proof-of-concept (PoC) scoping with clear operational acceptance criteria before full rollout',
+        'Human-in-the-loop review workflows embedding model predictions into daily operator and maintenance tools',
       ],
     },
   ],
   principles: [
-    'Start with the problem, not the model — We define what business decision needs improvement before selecting any algorithms.',
-    'Check the data first — Feasibility depends on what data exists, how clean it is, and whether it represents reality.',
-    'Pilot before you commit — We prove tangible value on a tight scope before recommending enterprise deployment.',
+    'Start with the operational bottleneck — We target measurable maintenance, safety, training, or knowledge friction before selecting models.',
+    'Validate data & edge readiness first — We audit sensor quality, camera angles, and SOP coverage prior to deployment.',
+    'Prove value on a tight scope — Pilot on critical assets or a single zone before scaling across facilities.',
   ],
   areasHeading: 'What We Do',
   areas: [
     {
-      title: 'Use-case discovery and feasibility',
+      title: 'Predictive maintenance & asset health',
       description:
-        'Identify which industrial and business problems suit AI, which do not, and what data prerequisites are required.',
+        'Triaxial vibration, temperature, and acoustic pattern analytics producing Asset Health Scores, diagnostics, and RUL estimates.',
     },
     {
-      title: 'Equipment analytics and predictive maintenance',
+      title: 'Vision IQ safety & dock analytics',
       description:
-        'Pattern and anomaly analysis on machine and process sensor data to flag potential mechanical issues earlier.',
+        'Real-time PPE detection, zone intrusion, fire/smoke alerts, cargo/dock monitoring, and ANPR on existing CCTV cameras.',
     },
     {
-      title: 'Vision-based quality checks',
+      title: 'Immersive AR/VR & digital twins',
       description:
-        'Image-based inspection concepts and feasibility testing for automated defect identification in production.',
+        'VR SOP training, AR field overlays, 3D animations from P&IDs, emergency simulators, and 3D plant layout models.',
     },
     {
-      title: 'Document processing and information extraction',
+      title: 'Document extraction & RAG search',
       description:
-        'Pulling structured records, test figures, and metadata from batch records, technical reports, and vendor sheets.',
-    },
-    {
-      title: 'Knowledge search and question-answering',
-      description:
-        'Enabling technical teams to query standard operating procedures, manuals, and internal documentation quickly.',
-    },
-    {
-      title: 'Workflow automation and AI integration',
-      description:
-        'Embedding AI capabilities directly into the software tools and dashboards your engineering teams already use.',
+        'Structured extraction from COAs and batch sheets plus cited natural-language search across engineering SOPs and manuals.',
     },
   ],
   deliverablesHeading: 'Typical Deliverables',
   deliverablesNote: 'Deliverables vary depending on the agreed scope of work:',
   deliverables: [
-    'Use-case assessment & ROI prioritisation matrix',
-    'Data readiness & quality review report',
-    'Proof-of-concept (PoC) scope & test parameters',
-    'Trained model weights & evaluation benchmark report',
-    'RAG pipeline deployment & document vector index',
-    'Solution architecture & technical design document',
-    'Integration and deployment plan for operational software',
+    'AI use-case & data/camera readiness assessment',
+    'Predictive Asset Health Score, fault diagnostics & RUL dashboards',
+    'Vision IQ safety, PPE, fire/smoke & ANPR alert pipelines',
+    'VR training modules, AR field guides & 3D plant twin assets',
+    'Private RAG knowledge index & document extraction pipelines',
+    'Solution architecture & operator/maintenance handover documentation',
   ],
   outcomesHeading: 'Outcomes We Aim For',
   outcomes: [
-    'Faster access to critical operational and procedure information',
-    'Reduced manual effort for document-heavy and repetitive tasks',
-    'Earlier visibility of abnormal equipment behaviour and parameter drift',
-    'Structured foundations for data-assisted engineering decisions',
+    'Planned maintenance ahead of unexpected equipment breakdowns',
+    'Continuous, automated visibility into plant safety, PPE, and gate/dock operations',
+    'Faster, repeatable operator onboarding without competing with live production hours',
+    'Instant access to cited SOPs and automated document data capture',
   ],
   faqHeading: 'Frequently Asked Questions',
   faq: [
     {
-      question: 'Do we need a lot of data?',
+      question: 'Can Vision IQ work with our existing plant CCTV cameras?',
       answer:
-        'It depends on the specific use case. Document processing and RAG knowledge assistants can be deployed on existing SOPs immediately, whereas predictive telemetry models require representative historical sensor logs. Our feasibility assessment checks data availability and quality upfront.',
+        'Yes. We evaluate camera placement, resolution, and lighting during discovery so analytics can run over existing RTSP/IP camera streams where suitable.',
     },
     {
-      question: 'Can AI be used in regulated environments?',
+      question: 'How do you build AR/VR training and digital twins?',
       answer:
-        'Yes, but it requires careful controls around data integrity, traceability, and validation boundaries. We evaluate these requirements together during discovery.',
+        'We convert your existing SOPs, engineering drawings, and P&IDs into interactive 3D equipment models, step-by-step animations, and safe VR simulation scenarios.',
     },
     {
-      question: 'How is our data handled and protected?',
+      question: 'How is our plant data and IP protected?',
       answer:
-        'Hosting, access rights, and data confidentiality are agreed during the design stage according to your enterprise security standards. Models and knowledge indices can be deployed on private local servers or designated cloud tenancies.',
+        'Models, camera feeds, and RAG knowledge indices can run on-premise inside your facility network or in dedicated private cloud environments according to your IT governance.',
     },
   ],
-  ctaHeading: 'Explore Practical AI for Your Operations',
-  ctaText: 'Discuss your use case with our team to evaluate feasibility and return on investment.',
-  ctaButtonText: 'Explore AI Opportunities',
+  ctaHeading: 'Explore Predictive, Vision & Immersive AI for Your Plant',
+  ctaText: 'Discuss your maintenance, safety vision, or AR/VR training use cases with our engineering team.',
+  ctaButtonText: 'Explore AI & Vision Capabilities',
 };
 
 export const SOFTWARE_SERVICE_PAGE: ServiceDetailContent = {
   slug: 'software-solutions',
   serviceNumber: '04',
   eyebrow: 'SERVICE 04',
-  title: 'Software Solutions & ',
-  titleAccent: 'Application Modernisation',
-  promise: 'Software Designed Around Real Workflows.',
+  title: 'Software Solutions, WMS & ',
+  titleAccent: 'Modernisation',
+  promise: 'Custom Control Modules, WMS & Software Built Around Real Operations.',
   intro:
-    'Every business has processes that depend on accurate information, clear coordination and accessible systems. We turn defined requirements into practical digital applications—including operational dashboards, OT/IT tools, and phased modernisation of legacy desktop software, databases, and spreadsheets.',
+    'SAPHELON builds bespoke operational software—from customised control modules and live OEE/downtime dashboards to Asset Traceability & Warehouse Management Systems (WMS), OT/IT API bridges, and phased modernisation of legacy desktop tools.',
   overview: {
-    title: 'Custom Operational Software & Legacy Modernisation for Engineers and Plant Teams',
+    title: 'Custom Control Software, Asset Traceability & Legacy Modernisation',
     subtitle:
-      'Bespoke web applications, operational reporting dashboards, OT/IT integration pipelines, and structured legacy application modernisation.',
+      'Replace fragile spreadsheets and legacy tools with real-time control modules, OEE portals, WMS, and maintainable web platforms.',
     narrative: [
-      'Off-the-shelf software rarely fits the unique operational rhythms, handoffs, and equipment constraints of industrial and technical organisations. Teams often compensate with fragile spreadsheets, outdated desktop tools, manual message threads, and duplicated data entry.',
-      'SAPHELON designs and engineers custom web applications, production dashboards, and mobile-friendly digital checklists tailored to your exact workflows—and modernises legacy desktop applications into secure, maintainable web platforms in phased cutovers. For dedicated legacy system re-platforming programmes, also explore our Application Modernisation track (/services/application-modernisation).',
+      'Every plant has critical workflows—dispatch, material traceability, shift checklists, downtime reviews, and custom equipment interfaces—that off-the-shelf software fails to match. Teams end up bridging the gap with fragile spreadsheets, outdated desktop tools, and manual re-entry.',
+      'SAPHELON engineers tailored web applications, customised operational control modules, OEE/downtime dashboards, and real-time Warehouse Management & Asset Traceability Systems (WMS) using React, TypeScript, and resilient REST/WebSocket APIs—and modernises legacy software cleanly in phased cutovers. For dedicated legacy re-platforming programmes, explore our Application Modernisation track (/services/application-modernisation).',
     ],
     diagramType: 'software',
     highlights: [
-      { label: 'Frontend Stack', value: 'React / TypeScript' },
-      { label: 'Integration', value: 'REST / WebSocket' },
-      { label: 'Access Control', value: 'Granular RBAC' },
-      { label: 'Deployment', value: 'Docker / Cloud' },
+      { label: 'Control UI', value: 'Custom Dashboards' },
+      { label: 'Operations', value: 'OEE & Downtime' },
+      { label: 'Logistics', value: 'Asset & WMS' },
+      { label: 'Stack', value: 'React / REST / WS' },
     ],
   },
   keySolutions: [
     {
-      title: 'Custom Web Applications',
+      title: 'Customised Control Modules & Dashboards',
       visualType: 'web-app',
       bullets: [
-        'Tailored web applications designed around your exact operational workflows rather than generic rigid templates',
-        'Responsive, modern user interfaces built with React, TypeScript, and accessible UI component frameworks',
-        'Role-Based Access Control (RBAC) ensuring precise permissions for operators, supervisors, and managers',
-        'High-performance backend services utilising Node.js, Python, or robust relational database architectures',
+        'Digitally control every aspect of plant workflows through bespoke, role-based web modules',
+        'Responsive interfaces built with React, TypeScript, and accessible UI component architectures',
+        'Granular Role-Based Access Control (RBAC) separating operators, supervisors, and engineering admins',
+        'High-performance backend services with relational databases and structured audit logging',
       ],
     },
     {
-      title: 'Operational Reporting Dashboards',
+      title: 'OEE, Downtime & Operational Reporting',
       visualType: 'dashboard',
       bullets: [
-        'Clean, intuitive visualisations of operational metrics, shift throughput, energy usage, and line efficiency',
-        'Automated scheduled report generation in PDF and Excel formats delivered directly to stakeholder inboxes',
-        'Interactive filtering, historical trend comparisons, and line-by-line drill-downs into raw production logs',
-        'Real-time WebSocket subscriptions updating browser screens with sub-second latency as telemetry arrives',
+        'Clear operational portals surfacing OEE, downtime metrics, bottleneck trends, and shift throughput',
+        'Automated scheduled report generation in PDF and Excel formats delivered to plant stakeholders',
+        'Interactive filtering, historical trend comparisons, and line-by-line drill-downs into production logs',
+        'Real-time WebSocket updates refreshing browser views with sub-second telemetry latency',
+      ],
+    },
+    {
+      title: 'Asset Traceability & Warehouse Management (WMS)',
+      visualType: 'internal-tools',
+      bullets: [
+        'Real-time Warehouse Management Systems (WMS) tracking raw materials, WIP, and finished goods',
+        'Barcode, QR, and RFID asset traceability linking batch genealogy, pallet movements, and dispatch',
+        'Centralised relational storage eliminating version confusion and manual stock spreadsheets',
+        'Strict schema validation and business-rule checks preventing incomplete inventory entries',
       ],
     },
     {
@@ -1580,73 +1548,53 @@ export const SOFTWARE_SERVICE_PAGE: ServiceDetailContent = {
       visualType: 'checklist',
       bullets: [
         'Mobile and tablet-optimised digital checklists replacing paper clipboards on the production floor',
-        'Step-by-step required validation prompts with photo attachments, pass/fail thresholds, and supervisor sign-offs',
-        'Instant alert triggering when recorded values violate quality tolerances or safety limits',
-        'Searchable, tamper-evident historical audit records for rapid compliance and internal reviews',
+        'Required validation prompts with photo attachments, tolerance checks, and supervisor sign-offs',
+        'Instant alert triggering when recorded parameters fall outside quality or safety limits',
+        'Searchable, tamper-evident historical records supporting internal audits and compliance reviews',
       ],
     },
     {
       title: 'OT / IT API Integrations',
       visualType: 'api',
       bullets: [
-        'Secure data pipelines linking industrial control networks (SCADA, PLC, historians) with enterprise IT systems',
-        'Standardised RESTful and WebSocket API endpoints documented with OpenAPI / Swagger specifications',
-        'Resilient message queue architectures (e.g. RabbitMQ/Kafka) ensuring zero telemetry loss during interruptions',
-        'Automated webhooks synchronizing shift schedules, work orders, and inventory status across applications',
-      ],
-    },
-    {
-      title: 'Data-Driven Internal Tools',
-      visualType: 'internal-tools',
-      bullets: [
-        'Dedicated internal web applications that eliminate fragile spreadsheets, manual copy-pasting, and version confusion',
-        'Strict schema validation and automated business logic checks preventing corrupt or incomplete data entry',
-        'Centralised database storage establishing a single, authoritative source of operational truth',
-        'Streamlined user flows designed specifically to minimise friction for busy operational staff',
+        'Secure data pipelines linking industrial control networks (SCADA, PLC, historians) with enterprise IT and ERP',
+        'Standardised RESTful and WebSocket API endpoints documented with OpenAPI specifications',
+        'Resilient message queue architectures ensuring zero telemetry loss during network interruptions',
+        'Automated synchronisation of shift schedules, work orders, and inventory counts across platforms',
       ],
     },
     {
       title: 'Application Modernisation & Refactoring',
       visualType: 'modernisation',
       bullets: [
-        'Auditing, refactoring, and upgrading legacy internal web tools, desktop software, and macro-heavy spreadsheets',
+        'Auditing, refactoring, and upgrading legacy internal web tools, desktop software, and macro spreadsheets',
         'Database migrations from legacy desktop files (Access, legacy SQL) to modern scalable engines',
-        'Containerised packaging (Docker) enabling reliable deployments across local servers or cloud environments',
-        'Comprehensive technical documentation, code comments, and handover administrator runbooks',
+        'Containerised packaging (Docker) enabling reliable deployment across on-premise servers or cloud',
+        'Complete technical documentation, source handover, and administrator runbooks',
       ],
     },
   ],
   areasHeading: 'What We Do',
   areas: [
     {
-      title: 'Custom web applications',
+      title: 'Customised control modules',
       description:
-        'Tailored applications built around your exact operational workflows, rather than rigid off-the-shelf templates.',
+        'Bespoke web dashboards and operational modules built around your exact shop-floor and business workflows.',
     },
     {
-      title: 'Dashboards and reporting',
+      title: 'OEE & downtime metrics',
       description:
-        'Clean, clear visualisations of operational metrics, shift totals, and performance indicators used daily.',
+        'Live visibility into line bottlenecks, shift totals, and productivity trends with automated reporting.',
     },
     {
-      title: 'Workflow and task management',
+      title: 'Asset traceability & WMS',
       description:
-        'Digital approvals, work orders, audit-trailed checklists, logs, and maintenance request tracking.',
+        'Real-time warehouse management, barcode/RFID tracking, and material genealogy across plant operations.',
     },
     {
-      title: 'Data-driven internal tools',
+      title: 'OT/IT APIs & legacy modernisation',
       description:
-        'Robust applications that eliminate fragile spreadsheets, manual copy-pasting, and communication bottlenecks.',
-    },
-    {
-      title: 'API and system integration',
-      description:
-        'Connecting plant-floor databases, edge gateways, cloud services, and third-party enterprise tools.',
-    },
-    {
-      title: 'Application modernisation and enhancement',
-      description:
-        'Refactoring, updating, and extending legacy internal software tools that your business depends upon. Explore our dedicated Application Modernisation workflow at /services/application-modernisation.',
+        'Connecting plant-floor systems to enterprise tools and refactoring legacy desktop software in phased cutovers.',
     },
   ],
   deliverablesHeading: 'Typical Deliverables',
@@ -1654,40 +1602,40 @@ export const SOFTWARE_SERVICE_PAGE: ServiceDetailContent = {
   deliverables: [
     'User requirements & technical specification document',
     'Responsive interface wireframes & interactive prototypes',
-    'Working web application with clean, maintainable code',
-    'API documentation & database schema diagrams',
+    'Working web application, WMS module, or OEE portal with documented source code',
+    'API documentation & relational database schema diagrams',
     'Role-based access matrix & security guidelines',
-    'Deployment documentation & administrator handover notes',
+    'Deployment scripts & administrator handover runbooks',
   ],
   standardsNote:
-    'Looking for a dedicated legacy desktop, MS Access, or spreadsheet re-platforming programme? Visit our Application Modernisation service (/services/application-modernisation) for full phased cutover and CSV-ready migration details.',
+    'Looking for a dedicated legacy desktop, MS Access, or spreadsheet re-platforming programme? Visit our Application Modernisation track (/services/application-modernisation) for full phased cutover and CSV-ready migration details.',
   outcomesHeading: 'Outcomes We Aim For',
   outcomes: [
-    'More organised, coordinated workflows across engineering teams',
-    'Instant access to operational data without spreadsheet friction',
-    'Reduction in administrative data re-entry and human error',
-    'Full transparency across tracked business and technical processes',
+    'Unified visibility across production, warehouse, and engineering workflows',
+    'Elimination of fragile spreadsheets and manual data re-entry',
+    'Real-time traceability from raw material receipt through finished dispatch',
+    'Maintainable software systems owned and operated cleanly by your team',
   ],
   faqHeading: 'Frequently Asked Questions',
   faq: [
     {
-      question: 'Can you build on top of what we already use?',
+      question: 'Can you build WMS and asset traceability integrated with our plant floor?',
       answer:
-        'Yes. We review your existing tools, databases, and APIs, and integrate or extend them wherever technically and economically feasible.',
+        'Yes. We design real-time Warehouse Management Systems and asset traceability modules connected directly to barcode/RFID scanners, weighing scales, PLCs, and your ERP.',
     },
     {
       question: 'Who owns the software and source code?',
       answer:
-        'Ownership, licensing terms, and IP rights are explicitly defined and agreed in the statement of work before development begins. SAPHELON delivers documented source code upon project completion.',
+        'Ownership, licensing terms, and IP rights are explicitly defined in the statement of work. SAPHELON delivers documented source code upon project completion.',
     },
     {
-      question: 'Will we get documentation and source handover?',
+      question: 'Can you modernise our existing desktop tools or Access/Excel systems?',
       answer:
-        'Yes. Complete handover documentation, architectural diagrams, deployment scripts, and administrator runbooks are standard project deliverables.',
+        'Yes. We audit existing business logic, migrate data cleanly to modern relational databases, and roll out browser-based replacements in phased cutovers.',
     },
   ],
-  ctaHeading: 'Need Software Built or Modernised for Your Engineers?',
-  ctaText: 'Let us build or modernise a web tool or dashboard tailored to your exact process requirements.',
+  ctaHeading: 'Need Custom Control Software, WMS, or Modernisation?',
+  ctaText: 'Discuss your workflow, traceability, or legacy modernisation requirements with our software team.',
   ctaButtonText: 'Discuss a Software Requirement',
 };
 
@@ -1695,150 +1643,120 @@ export const PANEL_DESIGN_SERVICE_PAGE: ServiceDetailContent = {
   slug: 'control-panel-design',
   serviceNumber: '05',
   eyebrow: 'SERVICE 05',
-  title: 'Control Panel ',
-  titleAccent: 'Design',
-  promise: 'Design It Right Before It Is Built.',
+  title: 'PLC Control Panel ',
+  titleAccent: 'Engineering',
+  promise: 'PLC-Related Panel Engineering, Schematics & FAT Testing.',
   intro:
-    'Control panels are the physical backbone of industrial automation. Well-engineered electrical design ensures equipment safety, simplifies troubleshooting, and eliminates costly wiring errors during fabrication and commissioning.',
+    'SAPHELON provides PLC-related control panel engineering—delivering electrical schematic design, General Arrangement (GA) layouts, I/O schedules, Bill of Materials (BOM) selection, wiring documentation, and panel testing & FAT records. Physical enclosure manufacturing is coordinated through partner panel builders.',
   overview: {
-    title: 'Clear Schematics and Rigorous Layouts Engineered for Reliability',
+    title: 'PLC Control Panel Engineering, Schematics & Testing Documentation',
     subtitle:
-      'Complete electrical engineering packages from I/O schedules and schematics to terminal arrangements and partner-build coordination.',
+      'Complete electrical engineering packages, PLC/HMI panel integration, and Factory Acceptance Testing (FAT)—built right before assembly.',
     narrative: [
-      'A well-designed control panel starts with disciplined engineering before a single wire is cut. At SAPHELON, we prepare detailed electrical schematics, component specifications, general arrangement (GA) drawings, and comprehensive terminal maps.',
-      'Our documentation follows standard industrial electrical drafting practices, with clean separation between high-voltage power distribution and sensitive low-voltage instrumentation signals. We support you through fabrication and testing alongside your preferred panel builder or through an agreed manufacturing partner.',
+      'Reliable automation begins with clean PLC panel engineering before a single wire is terminated. SAPHELON engineers multi-sheet electrical schematics, Single Line Diagrams (SLD), General Arrangement (GA) layouts, I/O lists, and terminal schedules with strict segregation between AC power distribution and sensitive 24V DC instrumentation signals.',
+      'We deliver turnkey PLC-related panel engineering, testing, and FAT documentation—supporting panel testing, continuity checks, and PLC/HMI verification alongside your preferred fabrication partner (SAPHELON focuses on engineering, integration, and testing rather than standalone sheet-metal enclosure manufacturing).',
     ],
     diagramType: 'panel-design',
     highlights: [
-      { label: 'Electrical CAD', value: 'Standard-Compliant' },
+      { label: 'Focus', value: 'PLC Control Panels' },
       { label: 'Signal Safety', value: 'AC / DC Segregation' },
-      { label: 'Deliverables', value: 'Complete BOM & GA' },
-      { label: 'Fabrication', value: 'Partner-Built' },
+      { label: 'Deliverables', value: 'Schematics, GA & BOM' },
+      { label: 'Verification', value: 'Panel Testing & FAT' },
     ],
   },
   keySolutions: [
     {
-      title: 'Requirement Review & Panel Specification',
+      title: 'PLC Panel Specification & Requirement Review',
       visualType: 'discovery',
       bullets: [
-        'Operational voltage, short-circuit withstand, and power distribution requirements review',
-        'Enclosure ingress protection (IP/NEMA) selection based on ambient plant conditions',
-        'Thermal management, internal heat dissipation, and cooling fan/air conditioner sizing',
-        'Emergency stop safety loop design per applicable standards and safety relay circuit definitions',
+        'Operational voltage, fault-level withstand, and power distribution review for PLC & automation panels',
+        'Enclosure ingress protection (IP) selection aligned to ambient plant floor conditions',
+        'Thermal load estimation, heat dissipation, and cooling fan/air conditioner sizing',
+        'Emergency stop and safety relay loop engineering tailored to machine hazards',
       ],
     },
     {
       title: 'Electrical Schematics & Single Line Diagrams',
       visualType: 'panel',
       bullets: [
-        'Detailed multi-sheet electrical schematics for three-phase power, control, and auxiliary circuits',
-        'Single Line Diagrams (SLD) depicting incoming switchgear, circuit breakers, and busbars',
+        'Multi-sheet electrical schematics for three-phase power, PLC control, and auxiliary circuits',
+        'Single Line Diagrams (SLD) detailing incoming switchgear, circuit breakers, and busbars',
         'Standardised wire numbering, line cross-references, and component tag designations',
-        'Segregated power supply circuits with surge protection devices (SPD) and DC power distribution',
+        'Segregated DC power supply circuits with surge protection devices (SPD) and distribution',
       ],
     },
     {
-      title: 'I/O Lists & Signal Definition',
+      title: 'I/O Lists & Signal Conditioning',
       visualType: 'plc',
       bullets: [
-        'Input/output (I/O) schedules categorising digital inputs, digital outputs, and analog signals',
-        'Signal conditioning specifications for RTDs, thermocouples, 4-20mA loops, and load cells',
-        'Field sensor power budgeting, fuse protection, and terminal channel assignments',
-        'Multi-pair cable schedules and field junction box (JB) interconnection diagrams',
+        'Input/output (I/O) schedules mapping digital inputs, digital outputs, and analog channels',
+        'Signal definitions for RTDs, thermocouples, 4–20mA loops, encoders, and load cells',
+        'Field sensor power budgeting, fuse protection, and PLC module channel assignments',
+        'Multi-pair cable schedules and field junction box (JB) interconnection drawings',
       ],
     },
     {
       title: 'Panel Layout & General Arrangement (GA)',
       visualType: 'panel',
       bullets: [
-        'Dimensional GA drawings showing door elevations, sub-panel mounting plates, and gland plates',
-        'Ergonomic component spacing ensuring adequate clearance for cable bending and heat dissipation',
-        'DIN-rail layout, wire duct routing channels, and segregated trunking paths',
+        'Dimensional GA drawings showing door elevations, mounting plates, and gland plate layouts',
+        'Ergonomic component spacing ensuring adequate clearance for cable bending and airflow',
+        'DIN-rail layout, wire duct routing channels, and segregated trunking pathways',
         'Door cutouts and mounting details for HMIs, pushbuttons, pilot lamps, and selector switches',
       ],
     },
     {
-      title: 'BOM & Component Selection Support',
+      title: 'BOM & Component Selection',
       visualType: 'checklist',
       bullets: [
-        'Comprehensive bill of materials (BOM) specifying manufacturer part numbers and exact ratings',
-        'Vendor-neutral component selection across Siemens, Schneider, ABB, Phoenix Contact, and Rockwell',
-        'Calculation of contactor ratings, motor protection circuit breakers (MPCB), and overload relays',
-        'Terminal block selection with test disconnect, fuse, and grounding terminal specifications',
+        'Itemised Bill of Materials (BOM) specifying vendor part numbers, quantities, and electrical ratings',
+        'Vendor-neutral component selection across Siemens, Schneider, ABB, Rockwell, and Phoenix Contact',
+        'Sizing of contactors, Motor Protection Circuit Breakers (MPCB), VFDs, and overload relays',
+        'Terminal block schedules with test disconnect, fused, and grounding terminal designations',
       ],
     },
     {
-      title: 'Wiring & Terminal Documentation',
-      visualType: 'api',
-      bullets: [
-        'Point-to-point terminal connection schedules and multi-core cable termination schedules',
-        'Terminal rail layouts with end clamps, partition plates, and wire ferruling designations',
-        'Earthing and shielding documentation for low-voltage signal cables and VFD motor cables',
-        'External field wiring interconnection diagrams between panel terminals and skid devices',
-      ],
-    },
-    {
-      title: 'Update of Existing Drawings (As-Built Redlines)',
+      title: 'Wiring Schedules & As-Built Redlines',
       visualType: 'migration',
       bullets: [
-        'Site surveys and reverse engineering of unrecorded control panel modifications and additions',
-        'Redline conversion of marked-up paper schematics into modern, editable CAD drawing sets',
-        'Verification of actual terminal connections against outdated historical documentation',
-        'Archived revision control and PDF drawing packages prepared for plant maintenance teams',
+        'Point-to-point terminal connection schedules, wire ferruling tags, and field cable tables',
+        'Earthing and shielding specifications for low-voltage instrumentation and VFD motor cables',
+        'Site surveys and reverse engineering of existing panels to convert paper redlines into clean CAD sets',
+        'Revision-controlled as-built schematic archives for plant maintenance teams',
       ],
     },
     {
-      title: 'Support During Build & Testing',
+      title: 'Panel Testing & FAT Documentation',
       visualType: 'testing',
       bullets: [
-        'Engineering supervision and drawing interpretation support during panel assembly',
-        'Cold-wire continuity checks and point-to-point verification before initial power-up',
-        'Live voltage checks, power sequencing, and phase rotation verification',
-        'Pre-dispatch punch-list inspections to confirm compliance with schematics before site delivery',
+        'Engineering supervision during partner-built panel wiring and assembly',
+        'Cold-wire continuity checks, point-to-point verification, and insulation checks prior to power-up',
+        'Live power sequencing, PLC/HMI rack diagnostics, and simulated I/O functional tests',
+        'Formal Factory Acceptance Test (FAT) protocols, discrepancy logs, and pre-dispatch punch-lists',
       ],
     },
   ],
   areasHeading: 'What We Do',
   areas: [
     {
-      title: 'Requirement review and panel specification',
+      title: 'PLC panel schematic & SLD design',
       description:
-        'Evaluating functional requirements, environmental ingress (IP rating), incoming power supply, and safety standards.',
+        'Multi-sheet schematics covering power distribution, PLC control loops, safety interlocks, and auxiliary circuits.',
     },
     {
-      title: 'Electrical schematics and SLD authoring',
+      title: 'GA layouts, I/O schedules & BOMs',
       description:
-        'Multi-sheet schematics covering power distribution, control loops, safety interlocks, and auxiliary circuits.',
+        'Dimensional internal layouts, DIN rail/duct spacing, door HMI cutouts, and complete itemised BOMs.',
     },
     {
-      title: 'I/O lists and signal definitions',
+      title: 'Wiring documentation & as-built updates',
       description:
-        'Structured digital and analog signal schedules matching field instrumentation to controller module terminals.',
+        'Point-to-point terminal schedules, ferruling designations, and CAD updates for legacy panels.',
     },
     {
-      title: 'Panel layout and General Arrangement (GA)',
+      title: 'Panel testing & FAT documentation',
       description:
-        'Dimensional internal component placement, DIN rail spacing, wire duct pathways, and front-door operator cutout plans.',
-    },
-    {
-      title: 'BOM and component selection',
-      description:
-        'Detailed bill of materials (BOM) with manufacturer part codes, contactor ratings, circuit protection, and terminals.',
-    },
-    {
-      title: 'Wiring and terminal documentation',
-      description:
-        'Clear point-to-point wiring schedules, ferruling numbering rules, and field interconnection drawings.',
-    },
-    {
-      title: 'As-built drawing updates',
-      description:
-        'Surveying existing physical control panels and updating outdated schematics to match actual plant conditions.',
-    },
-    {
-      title: 'Fabrication and testing support',
-      description:
-        'Collaborating with panel fabrication workshops to verify build fidelity, wiring continuity, and pre-commissioning checks.',
+        'Continuity verification, simulated I/O checks, FAT protocol execution, and partner-build supervision.',
     },
   ],
   deliverablesHeading: 'Typical Deliverables',
@@ -1850,42 +1768,172 @@ export const PANEL_DESIGN_SERVICE_PAGE: ServiceDetailContent = {
     'Categorised I/O schedules & instrument loop sheets',
     'Itemised Bill of Materials (BOM) with vendor part numbers',
     'Terminal block arrangement & field cable connection tables',
-    'Panel inspection reports & pre-dispatch punch-lists',
+    'Panel testing records & FAT documentation packages',
   ],
   standardsNote:
-    'SAPHELON provides electrical design, engineering documentation, and testing supervision. Physical panel fabrication, sheet-metal cutting, and enclosure assembly are carried out by an agreed panel builder or your preferred panel shop unless explicitly agreed otherwise.',
+    'SAPHELON specialises in PLC-related control panel engineering, electrical schematics, BOM specification, panel testing, and FAT documentation. Standalone sheet-metal fabrication and general panel manufacturing are not performed in-house; physical enclosure assembly is carried out through qualified fabrication partners or your preferred panel shop.',
   scopeNotes: [
-    'Our focus is on design accuracy, standards compliance, and clear documentation that minimises assembly errors.',
-    'We work closely with the fabrication partner to inspect wiring, clarify schematic details, and ensure adherence to agreed engineering standards before equipment leaves the workshop.',
+    'Our focus is on design accuracy, safe power/signal segregation, and clear documentation that eliminates wiring errors.',
+    'We coordinate directly with partner panel builders to inspect wiring, execute PLC panel testing, and complete FAT sign-off before site delivery.',
   ],
   outcomesHeading: 'Outcomes We Aim For',
   outcomes: [
-    'Reduction of ambiguity and wiring errors during panel shop assembly',
-    'Safe physical segregation between high-voltage power and sensitive signal circuits',
-    'Standardised electrical designs that are straightforward for plant technicians to maintain',
-    'Accurate as-built schematics that speed up future line modifications and troubleshooting',
+    'Zero wiring ambiguity during panel assembly and site termination',
+    'Safe physical segregation between AC power distribution and sensitive PLC/instrumentation signals',
+    'Complete FAT-tested PLC control panels ready for smooth site commissioning',
+    'Accurate as-built schematics that accelerate maintenance and future line upgrades',
   ],
   faqHeading: 'Frequently Asked Questions',
   faq: [
     {
-      question: 'Do you manufacture the control panels in-house?',
+      question: 'Does SAPHELON manufacture control panel enclosures in-house?',
       answer:
-        'SAPHELON focuses strictly on electrical engineering, schematic design, BOM specification, and testing supervision. Physical fabrication, sheet-metal punching, and wiring assembly are carried out by an agreed panel builder or your preferred panel manufacturing partner.',
+        'No — SAPHELON does not perform standalone sheet-metal or general panel manufacturing. We deliver PLC-related control panel engineering, schematics, GA layouts, BOMs, PLC/HMI integration, and panel testing & FAT documentation, working alongside qualified fabrication partners for physical enclosure assembly.',
     },
     {
-      question: 'Can you update old paper drawings for an existing panel?',
+      question: 'Can you update old paper drawings for an existing PLC panel?',
       answer:
-        'Yes. We conduct site surveys, trace existing wiring connections, and convert obsolete or redlined paper drawings into clean, maintainable CAD schematics.',
+        'Yes. We conduct site surveys, trace existing terminal wiring, and convert outdated or redlined paper drawings into clean, maintainable CAD schematics.',
     },
     {
-      question: 'Which component brands do you support?',
+      question: 'Which PLC and switchgear brands do you support?',
       answer:
-        'We work vendor-neutrally across major industrial switchgear and automation brands, including Siemens, Schneider Electric, ABB, Rockwell Automation, Phoenix Contact, and Weidmüller.',
+        'We work vendor-neutrally across major industrial brands including Siemens, Allen-Bradley (Rockwell), Mitsubishi, Schneider Electric, ABB, and Phoenix Contact.',
     },
   ],
-  ctaHeading: 'Need Precision Control Panel Engineering?',
-  ctaText: 'Speak with our electrical design engineers about your panel requirements and drawings.',
-  ctaButtonText: 'Discuss Panel Design',
+  ctaHeading: 'Need Precision PLC Control Panel Engineering?',
+  ctaText: 'Speak with our engineers about PLC panel schematics, BOMs, and FAT documentation.',
+  ctaButtonText: 'Discuss PLC Panel Engineering',
+};
+
+export const PLANT_ENGINEERING_SERVICE_PAGE: ServiceDetailContent = {
+  slug: 'plant-engineering',
+  serviceNumber: '06',
+  eyebrow: 'SERVICE 06',
+  title: 'Plant, Electrical & ',
+  titleAccent: 'Mechanical Engineering',
+  promise: 'Concept-to-Commissioning Multidisciplinary Plant Engineering.',
+  intro:
+    'SAPHELON delivers full-scale plant, electrical, and mechanical engineering solutions—spanning process layout and plant simulation, HV/LV power and MCC design, 3D CAD modelling, HVAC and thermal stress analysis, and energy-efficiency audits.',
+  overview: {
+    title: 'Integrated Plant, Power & Mechanical Engineering for Operational Excellence',
+    subtitle:
+      'From Process Flow Diagrams (PFD) and electrical load studies to 3D CAD models and substation commissioning.',
+    narrative: [
+      'Greenfield expansions and brownfield plant upgrades demand seamless coordination across process layout, utility sizing, electrical power distribution, and mechanical equipment engineering. When these disciplines work in silos, projects suffer rework, space clashes, and energy inefficiencies.',
+      'SAPHELON unites plant engineering, electrical power design, and 3D mechanical CAD simulation under one engineering roof—focusing on process optimisation, safety systems integration, cost efficiency, and practical retrofit execution.',
+    ],
+    diagramType: 'plant-engineering',
+    highlights: [
+      { label: 'Plant', value: 'Layout & Simulation' },
+      { label: 'Electrical', value: 'HV/LV, MCC & Arc Flash' },
+      { label: 'Mechanical', value: 'AutoCAD / SolidWorks' },
+      { label: 'Audits', value: 'Energy & Thermal' },
+    ],
+  },
+  keySolutions: [
+    {
+      title: 'Plant Engineering & Process Simulation',
+      visualType: 'discovery',
+      bullets: [
+        'Process layout design, Process Flow Diagrams (PFD), and end-to-end plant simulation',
+        'Utility engineering design across steam, compressed air, chilled water, and process piping',
+        'Machinery and equipment selection aligned to throughput, maintainability, and lifecycle cost',
+        'Safety systems integration alongside environmental and energy-efficiency audits',
+      ],
+    },
+    {
+      title: 'Electrical Engineering Solutions (HV / LV & MCC)',
+      visualType: 'panel',
+      bullets: [
+        'High and low voltage (HV/LV) electrical system architecture and load calculations',
+        'Motor Control Centre (MCC) engineering, feeder scheduling, and switchgear coordination',
+        'Arc flash analysis, earthing/grounding studies, and short-circuit protection reviews',
+        'Industrial substation design, installation supervision, and commissioning support',
+      ],
+    },
+    {
+      title: 'Mechanical Engineering & Equipment Design',
+      visualType: 'plc',
+      bullets: [
+        'Industrial rotating and fluid equipment engineering covering pumps, fans, and compressors',
+        'HVAC and industrial ducting systems engineered for cleanrooms, process halls, and utilities',
+        'Retrofit and equipment replacement planning designed around live plant constraints',
+        'Detailed fabrication drawings, tolerances, and mechanical bill of materials',
+      ],
+    },
+    {
+      title: '3D CAD Modelling, Piping & Stress Analysis',
+      visualType: 'workflow',
+      bullets: [
+        'Detailed 3D mechanical and plant modelling using AutoCAD and SolidWorks',
+        'Piping flexibility and thermal stress analysis preventing expansion and vibration failures',
+        'Structural and mechanical finite-element analysis for skids, supports, and platforms',
+        'Clash detection and digital walk-through models prior to site fabrication',
+      ],
+    },
+  ],
+  areasHeading: 'What We Do',
+  areas: [
+    {
+      title: 'Plant layout, utilities & energy audits',
+      description:
+        'Process simulation, PFD authoring, utility sizing, safety integration, and environmental/energy audits.',
+    },
+    {
+      title: 'HV/LV power, MCCs & substations',
+      description:
+        'Electrical load calculations, Motor Control Centres, arc flash & grounding studies, and substation commissioning.',
+    },
+    {
+      title: 'Mechanical systems & HVAC',
+      description:
+        'Pumps, fans, compressors, HVAC/ducting engineering, and brownfield retrofit planning.',
+    },
+    {
+      title: '3D CAD & simulation (AutoCAD / SolidWorks)',
+      description:
+        '3D mechanical modelling alongside piping, thermal, and structural stress analysis.',
+    },
+  ],
+  deliverablesHeading: 'Typical Deliverables',
+  deliverablesNote: 'Deliverables vary depending on the agreed scope of work:',
+  deliverables: [
+    'Process Flow Diagrams (PFD) & plant simulation reports',
+    'Electrical load calculations, SLDs, MCC schedules & arc flash studies',
+    '3D CAD assemblies & fabrication drawings (AutoCAD / SolidWorks)',
+    'Piping, thermal & structural stress analysis reports',
+    'Utility engineering, HVAC ducting & equipment sizing sheets',
+    'Energy-efficiency audit findings & retrofit execution plans',
+  ],
+  outcomesHeading: 'Outcomes We Aim For',
+  outcomes: [
+    'Clash-free plant layouts and right-sized utility and electrical infrastructure',
+    'Safer, resilient HV/LV power distribution with verified grounding and arc flash margins',
+    'Lower energy consumption through targeted utility and mechanical efficiency upgrades',
+    'Faster brownfield retrofits backed by accurate 3D CAD and simulation models',
+  ],
+  faqHeading: 'Frequently Asked Questions',
+  faq: [
+    {
+      question: 'Which CAD and engineering tools does SAPHELON support?',
+      answer:
+        'We prepare 2D/3D mechanical and plant models in AutoCAD and SolidWorks alongside electrical load, arc flash, thermal, and piping stress analysis deliverables.',
+    },
+    {
+      question: 'Can you handle brownfield plant retrofits without halting operations?',
+      answer:
+        'Yes. We perform site surveys, model existing clearances in 3D CAD, and plan phased electrical and mechanical cutovers around scheduled shutdown windows.',
+    },
+    {
+      question: 'How does Plant Engineering connect with your Automation and IIoT teams?',
+      answer:
+        'Our plant, electrical, and mechanical engineers collaborate directly with our PLC/SCADA and IIoT specialists—ensuring PFDs, P&IDs, MCCs, instrumentation, and edge telemetry align seamlessly.',
+    },
+  ],
+  ctaHeading: 'Planning a Plant Expansion, Utility Upgrade, or Retrofit?',
+  ctaText: 'Speak with our plant, electrical, and mechanical engineering team about your project scope.',
+  ctaButtonText: 'Discuss Plant Engineering',
 };
 
 export const MODERNISATION_SERVICE_PAGE: ServiceDetailContent = {
@@ -2089,218 +2137,151 @@ export const TECH_SUPPORT_SERVICE_PAGE: ServiceDetailContent = {
   slug: 'technical-support-validation',
   serviceNumber: '07',
   eyebrow: 'SERVICE 07',
-  title: 'Technical Support, AMC & ',
-  titleAccent: 'Validation',
-  promise: 'Keep Systems Running. Maintain Compliance. Confirm They Work as Specified.',
+  title: 'Field Service, AMC & ',
+  titleAccent: 'Verification',
+  promise: 'On-Site Commissioning. Remote Diagnostics. SLA-Backed AMC.',
   intro:
-    'Reliable industrial operations require proactive Annual Maintenance Contracts (AMC), responsive technical support for Automation and OT/IT Infrastructure, and structured validation for Computer System Validation (CSV) and engineering verification. SAPHELON provides disciplined lifecycle support and objective testing across plant, OT/IT, and regulated environments.',
+    'From technical procurement and on-site commissioning start-ups to field instrumentation calibration, remote troubleshooting, SLA-backed Annual Maintenance Contracts (AMC), and FAT/SAT verification—SAPHELON keeps your plant running reliably.',
   overview: {
-    title: 'Annual Maintenance Contracts (AMC), Operational Continuity & Objective Verification',
+    title: 'Field Service Engineering, Supply Chain Support & Lifecycle AMC',
     subtitle:
-      'Structured AMC coverage for Automation, OT/IT Infrastructure, and CSV alongside proactive support and FAT/SAT functional verification.',
+      'On-ground commissioning and calibration paired with remote diagnostics, preventive AMC, and defensible FAT/SAT verification.',
     narrative: [
-      'Plant managers and engineering leads face ongoing operational demands: keeping PLC/SCADA automation and OT/IT networks stable, maintaining audit readiness across validated computerised systems, and verifying that new or modified equipment functions according to specifications before sign-off.',
-      'SAPHELON delivers structured support through Annual Maintenance Contracts (AMC) and project testing engagements. Part 1 covers Automation, OT/IT Infrastructure, and CSV AMC—preventive health checks, SLA-backed troubleshooting within agreed windows, controlled change management, and periodic validation reviews. Part 2 covers rigorous technical validation—authoring detailed test cases, executing FAT and SAT protocols, and producing defensible test evidence.',
+      'Industrial systems need experienced engineering support both during project start-up and throughout daily plant operations. Unexpected PLC trips, drifted sensors, vendor procurement bottlenecks, or unverified field modifications can halt production for hours.',
+      'SAPHELON combines hands-on Field Service Engineering and Supply Chain coordination with SLA-backed Annual Maintenance Contracts (AMC) for Automation and OT/IT Infrastructure—plus structured FAT and SAT execution so every system is commissioned on time and handed over with complete records.',
     ],
     diagramType: 'tech-support',
     highlights: [
-      { label: 'AMC Coverage', value: 'Automation, OT/IT & CSV' },
-      { label: 'Part 1: Support', value: 'Preventive & SLA' },
-      { label: 'Part 2: Validate', value: 'FAT / SAT & Loop' },
-      { label: 'Integrity', value: 'Traceable Evidence' },
+      { label: 'Field Service', value: 'Start-Up & Calibration' },
+      { label: 'Remote', value: 'Diagnostics & Support' },
+      { label: 'AMC Coverage', value: 'Automation & OT/IT' },
+      { label: 'Verification', value: 'FAT / SAT Handover' },
     ],
   },
   keySolutions: [
     {
-      title: 'Annual Maintenance Contracts (AMC) — Automation, OT/IT & CSV',
-      visualType: 'checklist',
-      bullets: [
-        'Scheduled preventive health checks for PLC/SCADA controllers, industrial networks, edge gateways, and plant servers',
-        'OT/IT infrastructure support covering OPC UA/MQTT brokers, historians, backup restores, and security patching coordination',
-        'Ongoing CSV AMC support: periodic system reviews, change control documentation, 21 CFR Part 11 audit trail checks, and re-qualification assistance',
-        'SLA-backed remote and on-site engineering response windows tailored to your plant operating schedule',
-      ],
-    },
-    {
-      title: 'Remote & On-Site Engineering Support',
-      visualType: 'alerts',
-      bullets: [
-        'Structured troubleshooting for unexpected PLC trips, communication dropouts, and HMI errors',
-        'Rapid remote diagnostic sessions via secure plant VPN tunnels',
-        'On-site engineering visits across Pune and Maharashtra industrial clusters for hardware diagnostics',
-        'Clear, written incident reports documenting root causes and corrective actions taken',
-      ],
-    },
-    {
-      title: 'Preventive Health Checks & System Audits',
-      visualType: 'discovery',
-      bullets: [
-        'Periodic inspection of control panel wiring, power supply voltages, and backup battery health',
-        'Controller scan-time analysis, memory utilisation audits, and communication network traffic reviews',
-        'Verification of software, PLC program, and database backup archives with test-restore procedures',
-        'Actionable maintenance recommendations prioritising critical operational risks',
-      ],
-    },
-    {
-      title: 'Controlled Changes & Engineering Updates',
-      visualType: 'migration',
-      bullets: [
-        'Formally planned minor logic adjustments, setpoint limit expansions, and recipe additions',
-        'Pre-change backup archiving, impact assessments, and structured rollback plans for every modification',
-        'Redline schematic updates and GxP change control documentation reflecting field modifications',
-        'Immediate operator briefing on revised button functions or modified alarm limits',
-      ],
-    },
-    {
-      title: 'Test Planning & Test Case Authoring',
+      title: 'Commissioning & On-Site Expertise',
       visualType: 'testing',
       bullets: [
-        'Creation of detailed test matrices derived directly from functional and design specifications',
-        'Step-by-step test scripts defining prerequisites, exact operator actions, and expected criteria',
-        'Boundary condition, negative testing, and fault-injection scenarios (e.g. wire break, e-stop trip)',
-        'Pre-execution review and approval workflows with your engineering and quality stakeholders',
+        'Accurate, on-time project start-ups with systematic cold and hot commissioning sequences',
+        'Field I/O verification, motor rotation checks, and full operational handover to plant staff',
+        'On-site engineering support across industrial clusters for hardware and loop diagnostics',
+        'Punch-list tracking, discrepancy closure, and signed commissioning handover packs',
       ],
     },
     {
-      title: 'FAT & SAT Execution Support',
-      visualType: 'qualification',
+      title: 'Remote Diagnostics & Troubleshooting',
+      visualType: 'alerts',
       bullets: [
-        'Factory Acceptance Testing (FAT) on simulation rigs prior to equipment dispatch',
-        'Site Acceptance Testing (SAT) verifying field I/O wiring, drive rotations, and sensor loop accuracy',
-        'Cold loop checks, sequence interlock verification, and full-load hot process commissioning',
-        'Real-time discrepancy logging, punch-list tracking, and signed protocol witness records',
+        'Secure remote diagnostics, fault reporting, and rapid troubleshooting from anywhere',
+        'Root-cause investigation for intermittent PLC trips, drive faults, and network dropouts',
+        'Clear incident reports detailing root causes, patches applied, and preventive fixes',
+        'SLA-backed response windows tailored to your plant shift schedule',
       ],
     },
     {
-      title: 'Functional & Integration Testing',
+      title: 'Supply Chain, Calibration & Field Services',
       visualType: 'api',
       bullets: [
-        'End-to-end testing of automated batch recipes, interlocks, and safety trip thresholds',
-        'Verification of communication bridges between field PLCs, SCADA, and enterprise database systems',
-        'Data throughput and latency stress-testing during peak plant production cycles',
-        'Confirmation of alarm generation, audio/visual beacons, and notification escalation paths',
+        'Technical procurement support and multi-vendor engineering coordination',
+        'Real-time instrumentation diagnostics, field troubleshooting, repair, and loop calibration',
+        'On-site testing and verification of field sensors, transmitters, and control valves',
+        'Pre-change backup archiving and controlled field modification records',
       ],
     },
     {
-      title: 'Verification Summary & System Handover',
-      visualType: 'dossier',
+      title: 'Annual Maintenance Contracts (AMC) & Health Checks',
+      visualType: 'checklist',
       bullets: [
-        'Comprehensive Technical Verification Summary Report documenting all test outcomes',
-        'Consolidation of executed test scripts, approved deviations, and calibration certificates',
-        'Final acceptance punch-list closure and formal system handover to plant operations',
-        'Complete technical file archiving for future plant reference and audit readiness',
+        'Scheduled preventive health checks for PLC/SCADA controllers, edge gateways, and plant networks',
+        'OT/IT infrastructure care covering OPC-UA/MQTT brokers, historians, and backup-restore testing',
+        'Ongoing CSV AMC support (periodic reviews, change control, audit trail checks) in coordination with Service 08',
+        'Controller scan-time, memory utilisation, and control panel power/battery inspections',
+      ],
+    },
+    {
+      title: 'FAT & SAT Execution & Verification Dossiers',
+      visualType: 'qualification',
+      bullets: [
+        'Authoring step-by-step FAT and SAT test matrices derived from functional specifications',
+        'Fault-injection, interlock, and safety trip verification on test rigs and installed lines',
+        'End-to-end integration testing across PLCs, SCADA, and enterprise databases',
+        'Consolidated Technical Verification Summary Reports and signed witness sheets',
       ],
     },
   ],
   areasHeading: 'What We Do',
   areas: [
     {
-      title: 'AMC for Automation, OT/IT Infrastructure & CSV',
+      title: 'Commissioning & operational handover',
       description:
-        'Scheduled preventive maintenance, SLA-backed troubleshooting, backup verification, and ongoing CSV periodic reviews, change control documentation, and audit trail checks.',
+        'On-site start-up execution, loop checks, and structured handover to plant operations.',
     },
     {
-      title: 'Part 1: Remote and on-site troubleshooting',
+      title: 'Supply chain & field calibration',
       description:
-        'Diagnosing PLC faults, communication timeouts, instrument calibration drifts, and software glitches.',
+        'Technical procurement, vendor coordination, field repair, diagnostics, and instrumentation calibration.',
     },
     {
-      title: 'Part 1: Preventive health checks',
+      title: 'Remote diagnostics & SLA AMC',
       description:
-        'Periodic audits of controller memory, communication traffic, panel power supplies, and backup validity.',
+        'Remote troubleshooting, preventive system health checks, backups, and Automation/OT-IT AMC.',
     },
     {
-      title: 'Part 1: Issue tracking and root-cause analysis',
+      title: 'FAT & SAT verification',
       description:
-        'Systematic investigation of recurring anomalies to implement permanent software or electrical corrections.',
-    },
-    {
-      title: 'Part 1: Controlled change management',
-      description:
-        'Carefully planned minor logic adjustments, setpoint modifications, and safe rollback procedures.',
-    },
-    {
-      title: 'Part 1: Documentation and drawing maintenance',
-      description:
-        'Updating electrical schematics, I/O schedules, and functional specifications to reflect operational revisions.',
-    },
-    {
-      title: 'Part 2: Test planning and protocol development',
-      description:
-        'Authoring objective, step-by-step test cases derived from engineering design specifications.',
-    },
-    {
-      title: 'Part 2: FAT and SAT execution support',
-      description:
-        'Witnessing and executing factory and site acceptance testing with rigorous discrepancy logging.',
-    },
-    {
-      title: 'Part 2: Functional and integration verification',
-      description:
-        'End-to-end testing of automated sequences, safety cutoffs, and OT/IT data exchange channels.',
-    },
-    {
-      title: 'Part 2: Test evidence and deviation management',
-      description:
-        'Recording raw test evidence, logging deviations, and supervising corrective action re-tests.',
-    },
-    {
-      title: 'Part 2: Verification summary and handover',
-      description:
-        'Delivering structured test reports and signed acceptance packages ready for plant engineering sign-off.',
+        'Objective acceptance test planning, execution, discrepancy closure, and handover documentation.',
     },
   ],
   deliverablesHeading: 'Typical Deliverables',
   deliverablesNote: 'Deliverables vary depending on the agreed scope of work:',
   deliverables: [
-    'AMC preventive health check & system audit reports with prioritised actions',
-    'CSV AMC periodic review, audit trail check & change control records',
-    'Root-cause failure analysis (RCFA) reports & logic patch notes',
+    'Commissioning checklists & signed operational handover packs',
+    'Instrumentation calibration & field diagnostic records',
+    'AMC preventive health check & root-cause analysis (RCFA) reports',
     'As-built schematic redlines & updated I/O schedules',
     'Factory Acceptance Test (FAT) & Site Acceptance Test (SAT) protocols',
-    'Executed test records with signed witness verification sheets',
-    'Technical Verification Summary Report & system handover binder',
+    'Technical Verification Summary Reports & witness verification sheets',
   ],
   standardsNote:
-    'Testing and Validation: What Is the Difference? In technical support and acceptance testing, validation confirms that a technical system operates according to engineering specifications and functional descriptions. In contrast, formal Computer System Validation (CSV) in regulated industries (such as pharmaceuticals) produces legally defensible qualification evidence aligned with GAMP 5 and 21 CFR Part 11 requirements. SAPHELON provides technical testing and Automation/OT/IT AMC across industrial sectors, and delivers formal CSV and CSV AMC documentation in alignment with your Quality Assurance unit.',
+    'Testing and Validation Distinction: Technical verification confirms that automation and OT/IT systems operate as specified in engineering designs. For formal GAMP 5 and 21 CFR Part 11 regulatory validation in regulated industries, SAPHELON delivers structured CSV and CSV AMC through our Pharmaceutical & CSV Solutions practice (/services/pharmaceutical-csv), with final approval remaining with your Quality Assurance unit.',
   scopeNotes: [
-    'Annual Maintenance Contracts (AMC) and technical support are delivered under agreed response windows, scheduled preventive maintenance visits, and clearly defined scope.',
-    'SAPHELON provides technical testing, AMC maintenance, and validation documentation support; formal system release, GxP change approval, and operational authorisation remain the responsibility of the client engineering lead or Quality Assurance unit.',
+    'Annual Maintenance Contracts (AMC) and remote/on-site support are delivered under agreed SLA response windows and preventive visit schedules.',
   ],
   outcomesHeading: 'Outcomes We Aim For',
   outcomes: [
-    'Minimised unplanned plant downtime through proactive AMC health checks and disciplined troubleshooting',
-    'Sustained audit readiness across validated automation and OT/IT systems',
-    'Verified operational reliability before newly integrated equipment enters production',
-    'Traceable, auditable testing evidence proving conformance to engineering specifications',
+    'Faster, predictable plant commissioning and smooth operational handover',
+    'Minimised unplanned downtime through preventive AMC checks and remote diagnostics',
+    'Accurate, calibrated field instrumentation and verified safety interlocks',
+    'Traceable FAT/SAT test evidence proving conformance to engineering specifications',
   ],
   faqHeading: 'Frequently Asked Questions',
   faq: [
     {
       question: 'What does an Annual Maintenance Contract (AMC) with SAPHELON cover?',
       answer:
-        'Our AMC packages can cover Industrial Automation (PLCs, SCADA, HMIs, control panels), OT/IT Infrastructure (edge gateways, historians, operational software, data bridges), and Pharmaceutical CSV maintenance (periodic reviews, change control documentation, 21 CFR Part 11 audit trail checks, and re-qualification support) under agreed SLA response windows.',
+        'Our AMC packages cover Industrial Automation (PLCs, SCADA, HMIs, PLC panels), OT/IT Infrastructure (edge gateways, historians, operational software), and Pharmaceutical CSV maintenance under agreed SLA response windows.',
     },
     {
-      question: 'How is Technical Validation different from Pharmaceutical CSV?',
+      question: 'Do you provide both on-site commissioning and remote troubleshooting?',
       answer:
-        'Technical validation verifies that an automation system or software tool works correctly according to its engineering design. Pharmaceutical Computer System Validation (CSV) is a formal regulatory process following GAMP 5 lifecycle models to produce legally mandated compliance records for audit authorities. We provide technical verification for all industries, and formal CSV and CSV AMC through our specialised pharmaceutical practice.',
+        'Yes. Our field engineers handle on-site start-ups, calibration, and SAT execution, while our remote support desk provides secure VPN diagnostics and rapid troubleshooting.',
     },
     {
-      question: 'Can you support FAT at our equipment vendor’s facility?',
+      question: 'Can you support FAT at an equipment vendor’s facility?',
       answer:
-        'Yes. We can support pre-shipment FAT at OEM machine builder or fabrication shop facilities by agreement, to execute protocols, verify I/O wiring, test interlocks, and ensure equipment is ready for site delivery.',
+        'Yes. We execute pre-shipment FAT protocols at OEM or panel-builder facilities to verify wiring, I/O, and interlocks prior to site dispatch.',
     },
   ],
-  ctaHeading: 'Need an AMC, Ongoing Support, or Acceptance Testing?',
-  ctaText: 'Speak with our engineering team about Annual Maintenance Contracts (AMC), preventive health checks, or upcoming FAT/SAT testing.',
-  ctaButtonText: 'Discuss Support, AMC & Testing',
+  ctaHeading: 'Need Field Commissioning, AMC, or FAT/SAT Verification?',
+  ctaText: 'Speak with our engineering team about start-up support, calibration, remote diagnostics, or AMC packages.',
+  ctaButtonText: 'Discuss Field Support & AMC',
 };
 
 export const CSV_SERVICE_PAGE: ServiceDetailContent = {
   slug: 'pharmaceutical-csv',
   serviceNumber: '08',
-  eyebrow: 'SPECIALISED SERVICE 08',
+  eyebrow: 'SERVICE 08',
   title: 'Pharmaceutical & ',
   titleAccent: 'CSV Solutions',
   promise: 'Structured Validation & Ongoing CSV AMC Support for Computerised Systems.',
@@ -2312,7 +2293,7 @@ export const CSV_SERVICE_PAGE: ServiceDetailContent = {
       'Bridging engineering rigor, initial qualification, and ongoing CSV AMC compliance support for pharmaceutical computerised systems.',
     narrative: [
       'In pharmaceutical and life-sciences manufacturing, computerised systems controlling autoclaves, formulation vessels, packaging lines, and cleanroom monitoring must withstand rigorous regulatory scrutiny—both at initial qualification and continuously throughout their operational lifecycle.',
-      'SAPHELON provides specialised CSV engineering support throughout the GAMP 5 V-Model lifecycle as well as ongoing CSV Annual Maintenance Contracts (AMC). We author specifications, execute qualification protocols (IQ, OQ, PQ), conduct periodic system and 21 CFR Part 11 audit trail reviews, prepare change control documentation, and support re-qualification—maintaining the strict professional boundary that SAPHELON provides technical and validation support while regulatory compliance release remains the authority of your Quality Assurance unit.',
+      'SAPHELON provides structured CSV engineering support throughout the GAMP 5 V-Model lifecycle as well as ongoing CSV Annual Maintenance Contracts (AMC). We author specifications, execute qualification protocols (IQ, OQ, PQ), conduct periodic system and 21 CFR Part 11 audit trail reviews, prepare change control documentation, and support re-qualification—maintaining the strict professional boundary that SAPHELON provides technical and validation support while regulatory compliance release remains the authority of your Quality Assurance unit.',
     ],
     diagramType: 'csv',
     highlights: [
@@ -2485,6 +2466,7 @@ export const SERVICE_PAGES_MAP: Record<string, ServiceDetailContent> = {
   'artificial-intelligence': AI_SERVICE_PAGE,
   'software-solutions': SOFTWARE_SERVICE_PAGE,
   'control-panel-design': PANEL_DESIGN_SERVICE_PAGE,
+  'plant-engineering': PLANT_ENGINEERING_SERVICE_PAGE,
   'application-modernisation': MODERNISATION_SERVICE_PAGE,
   'technical-support-validation': TECH_SUPPORT_SERVICE_PAGE,
   'pharmaceutical-csv': CSV_SERVICE_PAGE,
@@ -2498,6 +2480,9 @@ export const INDUSTRIES_LIST: IndustrySector[] = [
   {
     id: 'pharma',
     number: '01',
+    categoryId: 'process',
+    categoryLabel: 'Process & Regulated',
+    featuredOnHome: true,
     filterLabel: 'Pharma & Life Sciences',
     title: 'Pharmaceuticals & Life Sciences',
     intro:
@@ -2557,92 +2542,29 @@ export const INDUSTRIES_LIST: IndustrySector[] = [
     ],
     services: [
       'Pharmaceutical & CSV Solutions',
-      'Industrial Automation',
-      'IIoT & Industry 4.0',
-      'Software Solutions & Application Modernisation',
-    ],
-  },
-  {
-    id: 'manufacturing',
-    number: '02',
-    filterLabel: 'Automobile & Manufacturing',
-    title: 'Automobile & Discrete Manufacturing',
-    intro:
-      'Assembly line automation, robotic cell integration, press/weld/paint shop telemetry, poka-yoke and part traceability systems, and real-time OEE monitoring for automotive OEMs and Tier-1/Tier-2 suppliers alongside discrete manufacturing operations.',
-    challengeSummary:
-      'Automotive OEMs and Tier-1/Tier-2 suppliers face cycle-time bottlenecks, manual shift reporting, and strict zero-defect poka-yoke and part genealogy requirements.',
-    deliverableHighlights: [
-      'Assembly line PLC/HMI engineering & robotic cell safety integration',
-      'Press, weld & paint shop telemetry with real-time OEE dashboards',
-      'Poka-yoke interlocks, barcode/RFID traceability & MES/ERP bridges',
-    ],
-    serviceTags: ['Automation', 'IIoT', 'Software', 'AI'],
-    capabilities: [
-      {
-        boldTitle: 'Assembly Line & Robotic Cell Integration',
-        description:
-          'Robust programmable logic controller (PLC) engineering, safety interlocks, and station synchronisation for automotive assembly lines, robotic cells, and discrete manufacturing stations.',
-      },
-      {
-        boldTitle: 'Press, Weld & Paint Shop Telemetry & OEE',
-        description:
-          'Non-invasive sensor integration and live Overall Equipment Effectiveness (OEE) dashboards tracking press/weld/paint shop cycle times, availability, and downtime causes.',
-      },
-      {
-        boldTitle: 'Poka-Yoke & Part Traceability Systems',
-        description:
-          'Error-proofing interlocks, barcode/RFID part genealogy, torque and vision verification, and end-of-line quality traceability built for automotive OEMs and Tier-1/Tier-2 suppliers.',
-      },
-      {
-        boldTitle: 'Shop Floor MES/ERP & Digital e-Logbooks',
-        description:
-          'Bidirectional data exchange bridging machine-level controllers to Manufacturing Execution Systems (MES), ERP planning, and tamper-evident digital shift logbooks.',
-      },
-    ],
-    pills: [
-      'Automotive OEM & Tier-1/2',
-      'Robotic Cell & Assembly PLC',
-      'Poka-Yoke & Traceability',
-      'Press/Weld/Paint OEE',
-    ],
-    imageUrl: '/images/iiot-smart-factory.jpg',
-    imageAlt: 'Automotive robotic assembly cell and smart factory production telemetry',
-    badge: 'Automobile & Discrete Manufacturing Cell',
-    statusBadge: 'Robotic Cell & Line OEE',
-    challenges: [
-      'Maintaining part-level traceability and poka-yoke compliance across Tier-1/Tier-2 automotive supply chains',
-      'Limited real-time visibility across press, weld, and paint shops and robotic assembly cells',
-      'Manual, delayed end-of-shift production reporting and breakdown logging',
-      'Older shop-floor machinery with limited connectivity siloed from MES/ERP systems',
-    ],
-    howWeHelp: [
-      'Assembly line automation, PLC retrofits, and robotic cell integration',
-      'Press, weld, and paint shop telemetry with real-time OEE dashboards',
-      'Poka-yoke interlocks and barcode/RFID part traceability software',
-      'MES/ERP data bridges and digital shift e-Logbooks',
-    ],
-    services: [
-      'Industrial Automation',
-      'IIoT & Industry 4.0',
-      'Software Solutions & Application Modernisation',
-      'Artificial Intelligence',
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'Software Solutions, WMS & Modernisation',
     ],
   },
   {
     id: 'chemicals',
-    number: '03',
+    number: '02',
+    categoryId: 'process',
+    categoryLabel: 'Process & Regulated',
+    featuredOnHome: true,
     filterLabel: 'Chemicals & Process',
     title: 'Chemicals & Process Industries',
     intro:
-      'Reliable batch and continuous control architectures designed for demanding chemical synthesis, blending, and utility operations.',
+      'Reliable batch and continuous control architectures, P&ID instrumentation, and safety interlocks designed for chemical synthesis, blending, and utility operations.',
     challengeSummary:
       'Multi-product reactor recipes, strict safety interlocks, and legacy control panels create operational risk when batch records and supervisory views remain fragmented.',
     deliverableHighlights: [
       'ISA-88 modular batch recipe control & dosing sequence logic',
-      'Centralised SCADA mimics, dynamic alarms & safety interlocks',
+      'Centralised SCADA mimics, P&IDs, Hook-Up diagrams & safety interlocks',
       'Fieldbus instrumentation integration & digital batch trend logs',
     ],
-    serviceTags: ['Automation', 'IIoT', 'Software', 'AMC'],
+    serviceTags: ['Automation', 'Instrumentation', 'IIoT', 'AMC'],
     capabilities: [
       {
         boldTitle: 'Batch Automation & ISA-88 Structuring',
@@ -2655,9 +2577,9 @@ export const INDUSTRIES_LIST: IndustrySector[] = [
           'Centralised Supervisory Control and Data Acquisition (SCADA) screens providing intuitive graphic mimics, trend logging, dynamic alarms, and safety tracking.',
       },
       {
-        boldTitle: 'Field Instrumentation & Networking',
+        boldTitle: 'Field Instrumentation & P&ID Documentation',
         description:
-          'Industrial Ethernet, Modbus, and fieldbus networking connecting flow meters, pressure transmitters, and temperature sensors across plant skids.',
+          'Industrial Ethernet, Modbus, and fieldbus networking alongside Instrumentation Schedules, Hook-Up Diagrams, and P&IDs.',
       },
       {
         boldTitle: 'Automated Safety Interlocks & ESD Coordination',
@@ -2668,40 +2590,481 @@ export const INDUSTRIES_LIST: IndustrySector[] = [
     pills: [
       'ISA-88 Batch Control',
       'SCADA Mimics & Alarms',
-      'Process Instrumentation',
+      'P&IDs & Instrumentation',
       'Safety Interlocks',
     ],
-    imageUrl: '/images/service-industrial-automation.jpg',
-    imageAlt: 'Chemical and continuous process automation skid with instrumentation and control loops',
+    imageUrl: '/images/industry-chemicals.jpg',
+    imageAlt: 'Automated chemical synthesis plant with stainless-steel reactors, process piping, and instrumentation',
     badge: 'Continuous & Batch Process Skid',
     statusBadge: 'Batch & Continuous Control',
-    challenges: [
-      'Complex multi-product recipe changes with high risk of manual error',
-      'Strict temperature, pressure, and dosing safety tolerances requiring fail-safe interlocking',
-      'Legacy control panels lacking centralized supervisory visibility',
-      'Fragmented batch records making quality audits laborious',
-    ],
-    howWeHelp: [
-      'Structured batch automation and ISA-88 recipe execution',
-      'Comprehensive SCADA engineering and alarm management',
-      'Control panel upgrades and partner-built panel integration',
-      'Digital batch reporting and process trend archives',
-    ],
     services: [
-      'Industrial Automation',
-      'IIoT & Industry 4.0',
-      'Software Solutions & Application Modernisation',
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'Plant, Electrical & Mechanical Engineering',
+    ],
+  },
+  {
+    id: 'food-beverage',
+    number: '03',
+    categoryId: 'process',
+    categoryLabel: 'Process & Regulated',
+    featuredOnHome: true,
+    filterLabel: 'Food & Beverage',
+    title: 'Food & Beverage Manufacturing',
+    intro:
+      'High-speed bottling, packaging, CIP/SIP automation, live OEE/MEE tracking, and cold-chain energy intelligence engineered for food and beverage plants.',
+    challengeSummary:
+      'Packaging and beverage lines lose margin to unrecorded micro-stops, slow changeovers, manual batch tallies, and unmonitored refrigeration and steam energy loads.',
+    deliverableHighlights: [
+      'High-speed line PLC/HMI control & automated CIP hygiene sequences',
+      'Live OEE/MEE dashboards, downtime CAPA & shift productivity reports',
+      'Batch traceability, WMS dispatch tracking & utility energy monitoring',
+    ],
+    serviceTags: ['Automation', 'OEE & IIoT', 'Energy', 'WMS'],
+    capabilities: [
+      {
+        boldTitle: 'Packaging, Bottling & CIP Automation',
+        description:
+          'Deterministic PLC/HMI control, recipe management, and automated Clean-in-Place sequences across filling, sealing, and conveyor lines.',
+      },
+      {
+        boldTitle: 'Live OEE & Downtime CAPA Tracking',
+        description:
+          'Real-time monitoring of shift speeds, micro-stoppages, changeover losses, and root-cause corrective actions.',
+      },
+      {
+        boldTitle: 'Energy & Utility Intelligence',
+        description:
+          'Tracking refrigeration, compressed air, steam, and electrical consumption per batch or SKU to reduce idle waste.',
+      },
+      {
+        boldTitle: 'Lot Traceability & WMS Integration',
+        description:
+          'Barcode/RFID material genealogy, checkweigher integration, and warehouse dispatch tracking.',
+      },
+    ],
+    pills: [
+      'Packaging & Bottling OEE',
+      'CIP Hygiene Control',
+      'Cold-Chain Energy',
+      'Lot & WMS Traceability',
+    ],
+    imageUrl: '/images/industry-food-beverage.jpg',
+    imageAlt: 'Automated food and beverage stainless-steel bottling line with optical sensors',
+    badge: 'Automated Food & Beverage Line',
+    statusBadge: 'High-Speed OEE & Traceability',
+    services: [
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'Software Solutions, WMS & Modernisation',
+    ],
+  },
+  {
+    id: 'oil-gas',
+    number: '04',
+    categoryId: 'process',
+    categoryLabel: 'Process & Regulated',
+    featuredOnHome: true,
+    filterLabel: 'Oil & Gas',
+    title: 'Oil, Gas & Petrochemicals',
+    intro:
+      'Rugged field instrumentation, P&ID/Hook-Up engineering, PLC/DCS process control, HV/LV electrical studies, and remote telemetry for oil and gas assets.',
+    challengeSummary:
+      'Upstream, midstream, and terminal facilities demand high-reliability instrumentation, piping stress integrity, hazardous-area safety interlocks, and remote visibility.',
+    deliverableHighlights: [
+      'P&IDs, Instrument Indexes, Hook-Up Diagrams & piping thermal stress analysis',
+      'PLC/DCS safety logic, tank farm SCADA & remote telemetry gateways',
+      'Vision fire/smoke & zone intrusion alerts alongside predictive pump/compressor health',
+    ],
+    serviceTags: ['Automation', 'Plant Eng.', 'Vision IQ', 'Field Service'],
+    capabilities: [
+      {
+        boldTitle: 'DCS/PLC Process Control & Safety Logic',
+        description:
+          'Robust sequence, ESD interlock, and custody-transfer automation across pumping skids, manifolds, and tank terminals.',
+      },
+      {
+        boldTitle: 'Instrumentation & Piping Engineering',
+        description:
+          'Complete P&IDs, Instrumentation Schedules, Hook-Up Diagrams, PFDs, and piping/thermal stress analysis.',
+      },
+      {
+        boldTitle: 'Predictive Rotating Asset Health',
+        description:
+          'Triaxial vibration and temperature monitoring for critical compressors, pumps, and transfer motors.',
+      },
+      {
+        boldTitle: 'Site Safety & Perimeter Vision Analytics',
+        description:
+          'Real-time CCTV analytics for PPE compliance, restricted-zone intrusion, fire/smoke alerts, and tanker ANPR.',
+      },
+    ],
+    pills: [
+      'PLC / DCS & Safety Logic',
+      'P&IDs & Hook-Up Diagrams',
+      'Piping Stress Analysis',
+      'Predictive & Vision Safety',
+    ],
+    imageUrl: '/images/industry-oil-gas.jpg',
+    imageAlt: 'Oil, natural gas, and petrochemical terminal pipelines with digital flow transmitters and storage spheres',
+    badge: 'Process & Terminal Engineering',
+    statusBadge: 'Instrumentation & Process Control',
+    services: [
+      'Industrial & Process Automation',
+      'Plant, Electrical & Mechanical Engineering',
+      'AI, Vision & Immersive Analytics',
+    ],
+  },
+  {
+    id: 'manufacturing',
+    number: '05',
+    categoryId: 'manufacturing',
+    categoryLabel: 'Manufacturing, Textile & OEM',
+    featuredOnHome: true,
+    filterLabel: 'Automobile & Manufacturing',
+    title: 'Automobile & Discrete Manufacturing',
+    intro:
+      'Assembly line automation, robotic cell integration, press/weld/paint shop telemetry, poka-yoke traceability, and real-time OEE monitoring for automotive OEMs and Tier-1/Tier-2 suppliers.',
+    challengeSummary:
+      'Automotive OEMs and Tier-1/Tier-2 suppliers face cycle-time bottlenecks, manual shift reporting, and strict zero-defect poka-yoke and part genealogy requirements.',
+    deliverableHighlights: [
+      'Assembly line PLC/HMI engineering & robotic cell safety integration',
+      'Press, weld & paint shop telemetry with real-time OEE & energy dashboards',
+      'Poka-yoke interlocks, barcode/RFID traceability & MES/ERP bridges',
+    ],
+    serviceTags: ['Automation', 'IIoT', 'Software & WMS', 'AI'],
+    capabilities: [
+      {
+        boldTitle: 'Assembly Line & Robotic Cell Integration',
+        description:
+          'Robust PLC engineering, safety interlocks, and station synchronisation for automotive assembly lines and robotic cells.',
+      },
+      {
+        boldTitle: 'Press, Weld & Paint Shop Telemetry & OEE',
+        description:
+          'Non-invasive sensor integration and live OEE/MEE dashboards tracking cycle times, availability, and downtime CAPA.',
+      },
+      {
+        boldTitle: 'Poka-Yoke & Part Traceability Systems',
+        description:
+          'Error-proofing interlocks, barcode/RFID part genealogy, torque verification, and WMS dispatch traceability.',
+      },
+      {
+        boldTitle: 'Shop Floor MES/ERP & Digital e-Logbooks',
+        description:
+          'Bidirectional data bridges connecting controllers to MES, ERP planning, and digital shift logbooks.',
+      },
+    ],
+    pills: [
+      'Automotive OEM & Tier-1/2',
+      'Robotic Cell & Assembly PLC',
+      'Poka-Yoke & Traceability',
+      'Press/Weld/Paint OEE',
+    ],
+    imageUrl: '/images/industry-automobile-manufacturing.jpg',
+    imageAlt: 'Automated automotive assembly and robotic welding line with car chassis and multi-axis industrial robots',
+    badge: 'Automobile & Discrete Manufacturing Cell',
+    statusBadge: 'Robotic Cell & Line OEE',
+    services: [
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'Software Solutions, WMS & Modernisation',
+      'AI, Vision & Immersive Analytics',
+    ],
+  },
+  {
+    id: 'textile',
+    number: '06',
+    categoryId: 'manufacturing',
+    categoryLabel: 'Manufacturing, Textile & OEM',
+    featuredOnHome: true,
+    filterLabel: 'Textile Manufacturing',
+    title: 'Textile & Spinning/Weaving Mills',
+    intro:
+      'Precision drive and tension control, loom and spinning telemetry, humidification/HVAC automation, machine-level energy intelligence, and fabric lot traceability for textile mills.',
+    challengeSummary:
+      'High-speed spinning, weaving, and dyeing floors experience yarn breaks, humidification swings, unmonitored compressor/chiller energy waste, and manual loom-stoppage logging.',
+    deliverableHighlights: [
+      'VFD/PLC drive synchronisation, yarn tension loops & dyeing batch automation',
+      'Live loom/spindle OEE monitoring, stoppage categorisation & energy per kg/metre',
+      'Mill HVAC/humidification control, predictive motor health & fabric WMS tracking',
+    ],
+    serviceTags: ['Automation', 'IIoT & Energy', 'HVAC & Eng.', 'WMS'],
+    capabilities: [
+      {
+        boldTitle: 'Loom, Spinning & Dyeing Control Systems',
+        description:
+          'Synchronised VFD/PLC drive control, tension regulation, and automated temperature/dosing sequences for dyeing and finishing lines.',
+      },
+      {
+        boldTitle: 'Real-Time Mill OEE & Stoppage Analytics',
+        description:
+          'Automated tracking of warp/weft stops, spindle efficiency, shift output, and AI root-cause downtime classification.',
+      },
+      {
+        boldTitle: 'Mill Energy & Compressed Air Intelligence',
+        description:
+          'Monitoring kW/kVA, power factor, compressed air, steam, and specific energy consumption per kilogram or metre produced.',
+      },
+      {
+        boldTitle: 'Humidification HVAC & Predictive Asset Health',
+        description:
+          'Automated relative-humidity HVAC control paired with vibration monitoring on blowers, compressors, and main drive motors.',
+      },
+    ],
+    pills: [
+      'Spinning & Weaving OEE',
+      'Dyeing Batch Control',
+      'Energy per kg / metre',
+      'Humidification & HVAC',
+    ],
+    imageUrl: '/images/industry-textile.jpg',
+    imageAlt: 'Automated textile weaving mill with precision tension sensors and stainless PLC control cabinets',
+    badge: 'Automated Textile & Weaving Mill',
+    statusBadge: 'Mill Telemetry & Energy Control',
+    services: [
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'Plant, Electrical & Mechanical Engineering',
+      'Software Solutions, WMS & Modernisation',
+    ],
+  },
+  {
+    id: 'oem-machinery',
+    number: '07',
+    categoryId: 'manufacturing',
+    categoryLabel: 'Manufacturing, Textile & OEM',
+    featuredOnHome: false,
+    filterLabel: 'OEM Machine Builders',
+    title: 'OEM Machine Builders & Industrial Equipment',
+    intro:
+      'Custom control system engineering, standardised PLC panel schematics, and plug-and-play IIoT connectivity for Original Equipment Manufacturers (OEMs).',
+    challengeSummary:
+      'Machine builders lose delivery margin rewriting custom PLC logic per order, managing inconsistent panel drawings, and spending weeks commissioning on customer sites.',
+    deliverableHighlights: [
+      'Modular, reusable machine PLC/HMI libraries & custom operator UIs',
+      'CAD electrical schematics, GA panel layouts & complete BOMs',
+      'Plug-and-play IIoT remote diagnostics & structured FAT protocols',
+    ],
+    serviceTags: ['Automation', 'PLC Panels', 'IIoT', 'FAT/SAT'],
+    capabilities: [
+      {
+        boldTitle: 'Standardised Machine PLC & HMI Architecture',
+        description:
+          'Modular, reusable codebases and intuitive touchscreens tailored for packaging, material handling, and special-purpose machines.',
+      },
+      {
+        boldTitle: 'PLC Control Panel Engineering & FAT',
+        description:
+          'Clean electrical schematics, bill of materials (BOM), panel testing, and partner-built enclosure coordination.',
+      },
+      {
+        boldTitle: 'Plug-and-Play IIoT Gateway Provisioning',
+        description:
+          'Pre-configured edge connectivity enabling machine builders to offer remote diagnostics and digital service models.',
+      },
+      {
+        boldTitle: 'Rigorous FAT Protocols & Commissioning',
+        description:
+          'Structured Factory Acceptance Testing (FAT) procedures and verification documentation ensuring rapid site commissioning.',
+      },
+    ],
+    pills: [
+      'Standardised Machine Logic',
+      'PLC Panel Schematics',
+      'OEM Edge Gateway',
+      'FAT Verification Support',
+    ],
+    imageUrl: '/images/industry-oem-machinery.jpg',
+    imageAlt: 'Custom OEM packaging and automation machine with safety guarding, HMI panel, and FAT engineer',
+    badge: 'OEM Standardised Control Engineering',
+    statusBadge: 'Custom OEM PLC Panels',
+    services: [
+      'Industrial & Process Automation',
+      'PLC Control Panel Engineering',
+      'IIoT & Industrial Intelligence',
+    ],
+  },
+  {
+    id: 'heavy-engineering',
+    number: '08',
+    categoryId: 'manufacturing',
+    categoryLabel: 'Manufacturing, Textile & OEM',
+    featuredOnHome: false,
+    filterLabel: 'Heavy Engineering',
+    title: 'Heavy Engineering & Capital Equipment',
+    intro:
+      '3D CAD mechanical design, structural and thermal stress analysis, CNC/shop-floor OEE, predictive vibration analytics, and crane/safety Vision IQ for heavy engineering plants.',
+    challengeSummary:
+      'Heavy fabrication and machining bays struggle with unplanned critical-machine trips, high peak-demand power costs, and safety monitoring around overhead cranes and bays.',
+    deliverableHighlights: [
+      '3D CAD (AutoCAD/SolidWorks), structural/thermal stress analysis & retrofit plans',
+      'Machine-level energy monitoring, CNC OEE & predictive triaxial vibration health',
+      'Vision IQ PPE compliance, zone intrusion alerts & cargo/bay tracking',
+    ],
+    serviceTags: ['Plant & Mech. Eng.', 'Predictive AI', 'Vision IQ', 'Energy'],
+    capabilities: [
+      {
+        boldTitle: '3D CAD, Structural & Thermal Simulation',
+        description:
+          'Mechanical engineering in AutoCAD and SolidWorks covering equipment design, structural analysis, and plant retrofits.',
+      },
+      {
+        boldTitle: 'Predictive Health on Heavy Assets',
+        description:
+          'Triaxial vibration, thermal, and acoustic monitoring delivering Asset Health Scores and Remaining Useful Life indicators.',
+      },
+      {
+        boldTitle: 'Shop-Floor Energy & Peak-Load Control',
+        description:
+          'Feeder-level electrical monitoring (kW, power factor, harmonics) to eliminate idle machine energy waste.',
+      },
+      {
+        boldTitle: 'Vision Safety & Crane Zone Alerts',
+        description:
+          'Automated CCTV detection for PPE adherence, restricted crane/weld zones, and gate ANPR.',
+      },
+    ],
+    pills: [
+      '3D CAD & Stress Analysis',
+      'Predictive Asset Health',
+      'Feeder Energy Monitoring',
+      'Vision PPE & Zone Safety',
+    ],
+    imageUrl: '/images/industry-heavy-engineering.jpg',
+    imageAlt: 'Heavy engineering manufacturing hall with CNC machining centers and gantry crane',
+    badge: 'Heavy Machining & Structural Engineering',
+    statusBadge: '3D CAD & Asset Health',
+    services: [
+      'Plant, Electrical & Mechanical Engineering',
+      'AI, Vision & Immersive Analytics',
+      'IIoT & Industrial Intelligence',
+    ],
+  },
+  {
+    id: 'pulp-paper',
+    number: '09',
+    categoryId: 'manufacturing',
+    categoryLabel: 'Manufacturing, Textile & OEM',
+    featuredOnHome: false,
+    filterLabel: 'Pulp & Paper',
+    title: 'Pulp & Paper Processing',
+    intro:
+      'Continuous process PLC/DCS control, coordinated web tension and drive engineering, steam and power utility audits, and predictive bearing monitoring for paper mills.',
+    challengeSummary:
+      'Continuous pulp digesters and high-speed paper machines cannot tolerate unscheduled bearing failures, drive speed drift, or high steam and water energy losses.',
+    deliverableHighlights: [
+      'Coordinated multi-drive PLC/DCS speed & tension loops with P&ID documentation',
+      'Continuous predictive vibration & temperature alerts on rolls, pumps & gearboxes',
+      'Steam, water & electrical specific-energy intelligence per tonne of paper',
+    ],
+    serviceTags: ['Automation', 'Plant Eng.', 'Predictive AI', 'Energy'],
+    capabilities: [
+      {
+        boldTitle: 'Continuous Pulping & Web Control',
+        description:
+          'PLC/DCS sequence, consistency, and multi-motor speed/tension coordination across wet-end and dry-end sections.',
+      },
+      {
+        boldTitle: 'Roll & Gearbox Predictive Maintenance',
+        description:
+          'Early fault diagnostics and Remaining Useful Life scoring across high-speed rollers, refiners, and vacuum pumps.',
+      },
+      {
+        boldTitle: 'Steam, Water & Power Efficiency',
+        description:
+          'Real-time monitoring of boiler steam, process water, and MCC electrical loads per tonne produced.',
+      },
+      {
+        boldTitle: 'Legacy Control & SCADA Migration',
+        description:
+          'Phased upgrades of ageing DCS/PLC racks and operator stations during planned mill shutdowns.',
+      },
+    ],
+    pills: [
+      'PLC / DCS Web Control',
+      'Predictive Roll Health',
+      'Steam & Power per Tonne',
+      'Shutdown Retrofit',
+    ],
+    imageUrl: '/images/industry-pulp-paper.jpg',
+    imageAlt: 'Automated pulp and paper mill rolling line with precision optical web tension sensors',
+    badge: 'Continuous Mill Automation',
+    statusBadge: 'Drive Sync & Predictive Health',
+    services: [
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'AI, Vision & Immersive Analytics',
+    ],
+  },
+  {
+    id: 'energy-utilities',
+    number: '10',
+    categoryId: 'utilities',
+    categoryLabel: 'Utilities & Infrastructure',
+    featuredOnHome: true,
+    filterLabel: 'Energy & Utilities',
+    title: 'Energy & Power Utilities',
+    intro:
+      'HV/LV electrical engineering, substation design, MCC coordination, arc flash and grounding studies, and real-time power quality and solar-vs-grid telemetry.',
+    challengeSummary:
+      'Industrial campuses and utility operators struggle with blind spots in feeder harmonics, power factor penalties, solar-vs-grid balancing, and substation protection coordination.',
+    deliverableHighlights: [
+      'HV/LV system architecture, electrical load studies, MCCs & arc flash analysis',
+      'Substation design, commissioning support & SCADA energy monitoring',
+      'Live kW, kVAR, kVA, THD, harmonics & solar-vs-grid intelligence dashboards',
+    ],
+    serviceTags: ['Electrical Eng.', 'Energy IIoT', 'SCADA', 'Field Service'],
+    capabilities: [
+      {
+        boldTitle: 'HV/LV System & Substation Engineering',
+        description:
+          'Load calculations, Motor Control Centres (MCC), substation design, earthing/grounding, and arc flash studies.',
+      },
+      {
+        boldTitle: 'Feeder-Level Power Quality Telemetry',
+        description:
+          'Real-time capture of kW, kVAR, kVA, power factor, voltage, current, THD, and harmonics across ACBs and MCCBs.',
+      },
+      {
+        boldTitle: 'Multi-Utility & Solar-vs-Grid Balancing',
+        description:
+          'Unified visibility across electrical grid draw, rooftop/captive solar, steam, compressed air, water, and gas.',
+      },
+      {
+        boldTitle: 'Commissioning & Preventive AMC',
+        description:
+          'Protection verification, meter loop testing, and ongoing preventive health audits.',
+      },
+    ],
+    pills: [
+      'HV/LV & Substation Design',
+      'Arc Flash & Grounding',
+      'Power Quality & THD',
+      'Solar vs. Grid Telemetry',
+    ],
+    imageUrl: '/images/industry-energy-utilities.jpg',
+    imageAlt: 'Modern industrial electrical substation and energy telemetry control gallery',
+    badge: 'Power Distribution & Energy Intelligence',
+    statusBadge: 'HV/LV & Smart Energy Monitoring',
+    services: [
+      'Plant, Electrical & Mechanical Engineering',
+      'IIoT & Industrial Intelligence',
+      'Field Service, AMC & Verification',
     ],
   },
   {
     id: 'water-utilities',
-    number: '04',
+    number: '11',
+    categoryId: 'utilities',
+    categoryLabel: 'Utilities & Infrastructure',
+    featuredOnHome: true,
     filterLabel: 'Water & Wastewater',
     title: 'Water & Wastewater Utilities (WTP / ETP / RO)',
     intro:
       'Automated supervisory control and remote telemetry for Water Treatment Plants (WTP), Effluent Treatment Plants (ETP), and Reverse Osmosis (RO) systems.',
     challengeSummary:
-      'Utility plants run 24/7 with remote pump stations and strict effluent compliance thresholds where manual backwashing leads to membrane fouling and downtime.',
+      'Utility plants run continuously with remote pump stations and strict effluent compliance thresholds where manual backwashing leads to membrane fouling and downtime.',
     deliverableHighlights: [
       'Automated filtration backwash & RO skid sequence protection',
       'Edge gateway telemetry streaming flow, pH, turbidity & tank levels',
@@ -2712,22 +3075,22 @@ export const INDUSTRIES_LIST: IndustrySector[] = [
       {
         boldTitle: 'Multi-Stage Treatment Cycle Automation',
         description:
-          'Automated sequence control for chemical dosing, clarifier rake mechanisms, sand/carbon filtration backwashing, and sludge dewatering.',
+          'Automated sequence control for chemical dosing, clarifier rakes, sand/carbon filtration backwashing, and sludge dewatering.',
       },
       {
         boldTitle: 'RO Skid Sequencing & Membrane Protection',
         description:
-          'Precision high-pressure pump sequencing, automated membrane flush cycles, and conductivity/TDS monitoring safeguards.',
+          'Precision high-pressure pump sequencing, automated membrane flush cycles, and conductivity/TDS safeguards.',
       },
       {
         boldTitle: 'Remote Telemetry & Edge Gateway Uplink',
         description:
-          'Real-time cellular and industrial Ethernet telemetry streaming flow rates, pH, turbidity, and tank levels to central operations dashboards.',
+          'Real-time industrial Ethernet and cellular telemetry streaming flow rates, pH, turbidity, and tank levels.',
       },
       {
         boldTitle: 'Regulatory Effluent Quality Logging',
         description:
-          'Automated parameter recording, compliance threshold alerting, and tamper-resistant digital audit logging for environmental monitoring.',
+          'Automated parameter recording, compliance threshold alerting, and tamper-resistant digital audit logs.',
       },
     ],
     pills: [
@@ -2736,157 +3099,126 @@ export const INDUSTRIES_LIST: IndustrySector[] = [
       'Edge Telemetry Uplink',
       'Effluent Quality Logging',
     ],
-    imageUrl: '/images/service-iiot-industry40.jpg',
-    imageAlt: 'Water and wastewater utility treatment facility with automated pumps and telemetry sensors',
+    imageUrl: '/images/industry-water-utilities.jpg',
+    imageAlt: 'Industrial water and wastewater treatment plant with RO membrane pressure vessels, pumps, and telemetry',
     badge: 'Industrial Water Treatment Infrastructure',
     statusBadge: 'SCADA & Remote Telemetry',
-    challenges: [
-      'Continuous 24/7 pumping and treatment without unexpected pump trip outages',
-      'Manual backwash triggering causing inconsistent water quality and membrane fouling',
-      'Remote utility plants with limited on-site engineering staff',
-      'Strict regulatory compliance for continuous effluent discharge parameters',
-    ],
-    howWeHelp: [
-      'Automated filtration and backwash logic sequencing',
-      'Reverse Osmosis skid sequence control and pressure interlocks',
-      'Remote edge gateway telemetry and cloud or on-premise monitoring',
-      'Automated compliance logging and threshold alert dispatch',
-    ],
     services: [
-      'Industrial Automation',
-      'IIoT & Industry 4.0',
-      'Software Solutions & Application Modernisation',
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'Software Solutions, WMS & Modernisation',
     ],
   },
   {
-    id: 'oem-machinery',
-    number: '05',
-    filterLabel: 'OEM Machine Builders',
-    title: 'OEM Machine Builders & Industrial Equipment',
+    id: 'infrastructure',
+    number: '12',
+    categoryId: 'utilities',
+    categoryLabel: 'Utilities & Infrastructure',
+    featuredOnHome: false,
+    filterLabel: 'Civil & Infrastructure',
+    title: 'Civil Construction & Infrastructure Projects',
     intro:
-      'Custom control system engineering, standardised electrical schematics, and digital interface software for Original Equipment Manufacturers (OEMs).',
+      'HVAC and ducting engineering, utility pumping automation, BACnet/Modbus building telemetry, 3D CAD modelling, and safety/ANPR Vision analytics for infrastructure facilities.',
     challengeSummary:
-      'Machine builders lose delivery margin rewriting custom PLC logic per order, managing inconsistent panel drawings, and spending weeks commissioning on customer sites.',
+      'Large infrastructure sites and commercial plants require unified monitoring across HVAC, chilled water, electrical risers, site perimeter security, and multi-contractor handovers.',
     deliverableHighlights: [
-      'Modular, reusable machine PLC/HMI libraries & touch interfaces',
-      'CAD electrical schematics, GA panel layouts & complete BOMs',
-      'Plug-and-play IIoT remote diagnostics & structured FAT protocols',
+      'Utility HVAC/ducting engineering, structural CAD & electrical load distribution',
+      'BACnet/Modbus BMS/SCADA integration across chillers, pumps & substations',
+      'Vision IQ perimeter intrusion, fire/smoke & vehicle ANPR intelligence',
     ],
-    serviceTags: ['Automation', 'Panel Design', 'IIoT', 'FAT/SAT'],
+    serviceTags: ['Plant & Mech. Eng.', 'BACnet / IIoT', 'Vision IQ', 'Field Service'],
     capabilities: [
       {
-        boldTitle: 'Standardised Machine PLC & HMI Architecture',
+        boldTitle: 'Utility & HVAC Engineering',
         description:
-          'Modular, reusable codebases and intuitive touchscreens tailored for packaging, material handling, and special-purpose machines.',
+          'Design of industrial HVAC/ducting systems, chilled-water pumping stations, and structural/mechanical supports.',
       },
       {
-        boldTitle: 'Control Panel Schematics & Partner Integration',
+        boldTitle: 'BACnet / SCADA Infrastructure Telemetry',
         description:
-          'Professional electrical schematics, bill of materials (BOM), and partner-built panel integration support.',
+          'Centralised monitoring of air handling units, ventilation fans, generators, and power risers.',
       },
       {
-        boldTitle: 'Plug-and-Play IIoT Gateway Provisioning',
+        boldTitle: 'Perimeter Safety & Vehicle ANPR',
         description:
-          'Pre-configured edge connectivity enabling machine builders to offer remote diagnostics and digital service models to their customers.',
+          'Automated CCTV detection for restricted zones, PPE compliance, fire/smoke hazards, and gate vehicle tracking.',
       },
       {
-        boldTitle: 'Rigorous FAT Protocols & Commissioning',
+        boldTitle: 'Commissioning & Operational Handover',
         description:
-          'Structured Factory Acceptance Testing (FAT) procedures and verification documentation ensuring rapid, hassle-free site commissioning.',
+          'Structured SAT testing, calibration records, and as-built CAD documentation packages.',
       },
     ],
     pills: [
-      'Standardised Machine Logic',
-      'Control Panel Schematics',
-      'OEM Edge Gateway',
-      'FAT Verification Support',
+      'HVAC & Utility Systems',
+      'BACnet / SCADA BMS',
+      'ANPR & Site Safety Vision',
+      'SAT & As-Built Handover',
     ],
-    imageUrl: '/images/service-software-solutions.jpg',
-    imageAlt: 'OEM industrial machine control panel and operator touch interface during testing',
-    badge: 'OEM Standardised Control Engineering',
-    statusBadge: 'Custom OEM Control Panels',
-    challenges: [
-      'Each new machine requires custom programming, creating delivery delays',
-      'Customers demanding remote diagnostic dashboards and digital connectivity',
-      'Inconsistent electrical drawings and panel wiring documentation',
-      'Extended on-site commissioning times eating into machine margins',
-    ],
-    howWeHelp: [
-      'Modular, standardised PLC/HMI software libraries',
-      'Clean electrical schematics and documentation packages',
-      'Pre-configured edge gateway connectivity kits for remote monitoring',
-      'Structured FAT/SAT verification templates for accelerated sign-offs',
-    ],
+    imageUrl: '/images/industry-infrastructure.jpg',
+    imageAlt: 'Active civil construction and infrastructure site with elevated viaduct works, tower cranes, and site engineers',
+    badge: 'Infrastructure & Utility Engineering',
+    statusBadge: 'BMS, HVAC & Telemetry',
     services: [
-      'Industrial Automation',
-      'IIoT & Industry 4.0',
-      'Software Solutions & Application Modernisation',
+      'Plant, Electrical & Mechanical Engineering',
+      'IIoT & Industrial Intelligence',
+      'AI, Vision & Immersive Analytics',
     ],
   },
   {
     id: 'digital-transformation',
-    number: '06',
+    number: '13',
+    categoryId: 'utilities',
+    categoryLabel: 'Utilities & Infrastructure',
+    featuredOnHome: false,
     filterLabel: 'Digital Transformation',
-    title: 'Digitally Transforming Businesses',
+    title: 'Digitally Transforming Enterprises',
     intro:
-      'Pragmatic software development, application modernisation, operational dashboards, and practical AI discovery to modernise legacy workflows and data flow.',
+      'Custom control software, real-time Asset Traceability & WMS, legacy application modernisation, AR/VR digital twins, and private RAG knowledge search.',
     challengeSummary:
-      'Operations teams outgrow macro-heavy spreadsheets, legacy desktop databases, and disconnected tools without a low-risk path to modern web workflows or practical AI.',
+      'Operations teams outgrow macro-heavy spreadsheets, legacy desktop databases, and paper SOPs without a low-risk, air-gap-friendly path to modern web workflows and practical AI.',
     deliverableHighlights: [
-      'Phased legacy desktop & spreadsheet modernisation to React web apps',
-      'Custom workflow portals, shift checklists & OT/IT REST APIs',
-      'Use-case-driven AI feasibility, OCR extraction & RAG search',
+      'Phased legacy desktop & spreadsheet modernisation to React web platforms',
+      'Custom control modules, Asset Traceability & Warehouse Management (WMS)',
+      'AR/VR SOP training twins, OCR extraction & private RAG search',
     ],
-    serviceTags: ['Software', 'Modernisation', 'AI', 'IIoT'],
+    serviceTags: ['Software & WMS', 'Modernisation', 'AI & AR/VR', 'IIoT'],
     capabilities: [
       {
-        boldTitle: 'Custom Operational Web Applications',
+        boldTitle: 'Custom Operational Apps & WMS',
         description:
-          'Purpose-built internal software tools, work-order management portals, and digital quality checklists that eliminate spreadsheet bottlenecks.',
+          'Purpose-built control dashboards, Warehouse Management Systems (WMS), and digital shift checklists eliminating spreadsheets.',
       },
       {
-        boldTitle: 'Practical Industrial AI Discovery & Feasibility',
+        boldTitle: 'Immersive AR/VR & Digital Twins',
         description:
-          'Structured discovery evaluating pattern analytics on machine sensor telemetry, vision screening concepts, and data readiness.',
+          'VR operator training modules, AR machine overlays, and 3D plant models generated from your SOPs and P&IDs.',
       },
       {
         boldTitle: 'Technical Knowledge Extraction & RAG',
         description:
-          'Retrieval-Augmented Generation (RAG) search tools allowing technical staff to query engineering manuals and standard operating procedures quickly.',
+          'Retrieval-Augmented Generation (RAG) search tools allowing staff to query engineering manuals and SOPs with citations.',
       },
       {
         boldTitle: 'Enterprise OT / IT System Bridges',
         description:
-          'Secure RESTful and WebSocket API integrations interconnecting shop-floor databases, edge gateways, and enterprise IT platforms.',
+          'Secure RESTful and WebSocket APIs connecting plant historians and edge gateways with ERP, CMMS, and BI platforms.',
       },
     ],
     pills: [
-      'Custom Web Applications',
-      'Industrial AI Discovery',
+      'Custom Apps & WMS',
+      'AR / VR Digital Twins',
       'RAG Technical Search',
       'OT / IT API Bridges',
     ],
-    imageUrl: '/images/about-team-collaboration.jpg',
-    imageAlt: 'Engineering and digital software specialists collaborating on industrial dashboard solutions',
-    badge: 'Enterprise Digital Transformation Lab',
-    statusBadge: 'Legacy-to-Cloud Modernisation',
-    challenges: [
-      'Heavy reliance on spreadsheet-based tracking and manual coordination',
-      'Information fragmented across disjointed departmental tools',
-      'No clear, practical starting point for evaluating AI opportunities',
-      'Difficulty judging which digital investments will provide actual returns',
-    ],
-    howWeHelp: [
-      'Workflow digitisation, internal tools, and legacy application modernisation',
-      'Modern web applications and real-time operational dashboards',
-      'API integrations connecting legacy systems to modern databases',
-      'AI-assisted information extraction and document processing',
-      'Use-case discovery and feasibility assessments',
-    ],
+    imageUrl: '/images/service-immersive-intelligence.jpg',
+    imageAlt: 'Industrial engineer inspecting 3D digital twin and operational telemetry on tablet',
+    badge: 'Enterprise Digital Transformation',
+    statusBadge: 'WMS, Modernisation & Twins',
     services: [
-      'Software Solutions & Application Modernisation',
-      'Artificial Intelligence',
-      'IIoT & Industry 4.0',
+      'Software Solutions, WMS & Modernisation',
+      'AI, Vision & Immersive Analytics',
+      'IIoT & Industrial Intelligence',
     ],
   },
 ];
@@ -2901,35 +3233,35 @@ export const INDUSTRIES_STANDARDS = [
     description: 'Standardised batch & enterprise-control integration',
   },
   {
-    title: 'OPC UA / MQTT / Profinet',
-    description: 'Vendor-neutral plant-floor connectivity',
+    title: 'OPC-UA / MQTT / PROFINET',
+    description: 'Vendor-neutral 5-layer plant-floor connectivity',
   },
   {
-    title: 'FAT / SAT & AMC Support',
-    description: 'Verified commissioning & SLA lifecycle care',
+    title: 'FAT / SAT & SLA AMC',
+    description: 'Verified commissioning & lifecycle maintenance',
   },
 ];
 
 export const INDUSTRIES_CONTENT = {
   hero: {
     eyebrow: 'INDUSTRIES WE SUPPORT',
-    title: 'Technology for Industry-Specific ',
-    titleAccent: 'Challenges',
+    title: 'Engineering & Intelligence Across ',
+    titleAccent: '13 Sectors',
     subtitle:
-      'Different industries face distinct operational, technical and compliance demands. From automotive OEMs and Tier-1/Tier-2 suppliers to regulated pharmaceutical facilities, we tailor our engineering, connectivity, validation, and software capabilities around the concrete requirements of your sector.',
+      'Structured across Process & Regulated Industries, Discrete/Textile & Heavy Manufacturing, and Utilities & Digital Enterprises—we align automation, plant engineering, IIoT, and software with the realities of your sector.',
     matrixTitle: 'Sector Coverage Matrix',
-    matrixBadge: '6 TARGET SECTORS',
+    matrixBadge: '13 TARGET SECTORS',
   },
   allFilterLabel: 'All Sectors',
   cardCtaText: 'Discuss Sector Solution →',
   standardsOverline: 'SHARED FOUNDATIONS',
-  standardsTitle: 'Cross-Industry Compliance & Engineering Standards',
+  standardsTitle: 'Cross-Industry Engineering & Connectivity Foundations',
   standards: INDUSTRIES_STANDARDS,
   sectors: INDUSTRIES_LIST,
   cta: {
     heading: 'Tell Us About Your Industry and Your Challenge.',
     subtitle:
-      'We will review your requirements and discuss which services may be relevant.',
+      'We will review your operational context and recommend the right engineering or digital scope.',
     buttonText: 'Get in Touch',
     buttonHref: ROUTES.contact,
   },
@@ -3634,22 +3966,30 @@ export const CONTACT_CONTENT = {
     title: 'Send a Business Enquiry',
     subtitle: 'Fill in your details below and our engineering team will get back to you shortly.',
     serviceOptions: [
-      'Industrial Automation',
-      'IIoT & Industry 4.0',
-      'Artificial Intelligence',
-      'Software Solutions & Application Modernisation',
-      'Control Panel Design',
-      'Technical Support, AMC & Validation',
+      'Industrial & Process Automation',
+      'IIoT & Industrial Intelligence',
+      'AI, Vision & Immersive Analytics',
+      'Software Solutions, WMS & Modernisation',
+      'PLC Control Panel Engineering',
+      'Plant, Electrical & Mechanical Engineering',
+      'Field Service, AMC & Verification',
       'Pharmaceutical & CSV Solutions',
       'Multiple / Not Sure Yet',
     ],
     industryOptions: [
       'Pharmaceuticals & Life Sciences',
-      'Automobile & Discrete Manufacturing',
       'Chemicals & Process Industries',
-      'Water & Wastewater Utilities (WTP / ETP / RO)',
+      'Food & Beverage Manufacturing',
+      'Oil, Gas & Petrochemicals',
+      'Automobile & Discrete Manufacturing',
+      'Textile & Spinning/Weaving Mills',
       'OEM Machine Builders & Industrial Equipment',
-      'Digitally Transforming Businesses',
+      'Heavy Engineering & Capital Equipment',
+      'Pulp & Paper Processing',
+      'Energy & Power Utilities',
+      'Water & Wastewater Utilities (WTP / ETP / RO)',
+      'Civil Construction & Infrastructure Projects',
+      'Digitally Transforming Enterprises',
       'Other',
     ],
     preferredContactMethods: [
@@ -3916,34 +4256,39 @@ export const SEO_DATA: Record<string, SeoMeta> = {
       'Learn about Saphelon Labs Private Limited in Pune: our engineering domains, mission, values, delivery methodology, and leadership team.',
   },
   services: {
-    title: 'Engineering & Digital Services | SAPHELON',
+    title: 'Engineering & Industrial Intelligence Services | SAPHELON',
     description:
-      'Industrial automation, IIoT, AI, software & application modernisation, control panel design, AMC and CSV services from Pune, India. Explore all 8 services.',
+      'Process automation, PLC panel engineering, plant/electrical/mechanical engineering, IIoT & energy intelligence, AI/Vision/AR-VR, WMS software, field commissioning, and pharma CSV.',
   },
   industrialAutomation: {
-    title: 'Industrial Automation: PLC, SCADA, HMI | SAPHELON',
+    title: 'Industrial & Process Automation: PLC, DCS, SCADA, P&IDs | SAPHELON',
     description:
-      'PLC, SCADA and HMI engineering, control integration, FAT/SAT and commissioning support for industrial environments in India.',
+      'Custom automation flows, PLC/DCS programming, HMI/SCADA deployment, and field instrumentation with Hook-Up diagrams and P&IDs.',
   },
   iiotIndustry40: {
-    title: 'IIoT & Industry 4.0 Solutions | SAPHELON',
+    title: 'IIoT & Industrial Intelligence: OEE, Energy & Edge | SAPHELON',
     description:
-      'Machine connectivity, real-time dashboards, OEE and MES integration support for smarter, more visible manufacturing operations.',
+      '5-layer OT-to-edge connectivity, real-time OEE/MEE, downtime CAPA, and energy intelligence deployed on-premise, cloud, or air-gapped.',
   },
   artificialIntelligence: {
-    title: 'Industrial & Business AI Solutions | SAPHELON',
+    title: 'AI, Vision IQ & Immersive Digital Twins | SAPHELON',
     description:
-      'Use-case-driven AI for equipment data, documents and workflows: discovery, feasibility, solution design and integration.',
+      'Predictive asset health & RUL, CCTV PPE/safety/ANPR Vision analytics, AR/VR training digital twins, and private RAG knowledge search.',
   },
   softwareSolutions: {
-    title: 'Software Solutions & Application Modernisation | SAPHELON',
+    title: 'Software Solutions, WMS & Modernisation | SAPHELON',
     description:
-      'Custom web applications, dashboards, workflow tools, OT/IT integrations, and phased legacy application modernisation built for your teams.',
+      'Customised control modules, OEE & downtime portals, Asset Traceability & WMS, OT/IT APIs, and phased legacy modernisation.',
   },
   controlPanelDesign: {
-    title: 'Control Panel Design & Schematics | SAPHELON',
+    title: 'PLC Control Panel Engineering, Schematics & FAT | SAPHELON',
     description:
-      'Electrical schematics, panel layouts, BOM component selection, and wiring documentation engineered in Pune, India.',
+      'PLC-related control panel engineering, electrical schematics, GA layouts, BOM selection, and panel testing & FAT documentation.',
+  },
+  plantEngineering: {
+    title: 'Plant, Electrical & Mechanical Engineering | SAPHELON',
+    description:
+      'Plant simulation, HV/LV & MCC design, arc flash & grounding studies, 3D CAD (AutoCAD/SolidWorks), HVAC, and piping/thermal stress analysis.',
   },
   applicationModernisation: {
     title: 'Application Modernisation & Migration | SAPHELON',
@@ -3951,9 +4296,9 @@ export const SEO_DATA: Record<string, SeoMeta> = {
       'Modernise legacy internal tools, databases, and enterprise software to secure web platforms with zero unplanned downtime.',
   },
   technicalSupportValidation: {
-    title: 'Technical Support, AMC & Validation | SAPHELON',
+    title: 'Field Service Engineering, AMC & Verification | SAPHELON',
     description:
-      'Annual Maintenance Contracts (AMC) for Automation, OT/IT & CSV, preventive system health checks, troubleshooting, and FAT/SAT verification records.',
+      'On-site commissioning start-up, instrumentation calibration, remote diagnostics, supply chain support, SLA AMC, and FAT/SAT verification.',
   },
   pharmaceuticalCsv: {
     title: 'Pharmaceutical CSV & CSV AMC Support | SAPHELON',
@@ -3961,9 +4306,9 @@ export const SEO_DATA: Record<string, SeoMeta> = {
       'GAMP 5-aligned CSV and CSV AMC support in India: URS/FS, IQ/OQ/PQ, 21 CFR Part 11 reviews, periodic reviews and re-qualification. We support; your QA approves.',
   },
   industries: {
-    title: 'Industries We Support | SAPHELON',
+    title: '13 Industries We Support | SAPHELON',
     description:
-      'Technology and engineering services for pharmaceutical, automobile & discrete manufacturing, chemical, water utilities, and OEM businesses.',
+      'Automation, plant engineering, IIoT, and software across pharma, oil & gas, food & beverage, textiles, automotive, heavy engineering, energy, and utilities.',
   },
   approach: {
     title: 'Our Project Delivery Approach | SAPHELON',
@@ -4025,7 +4370,7 @@ export const SERVICES_CONTENT = {
     animatedIconUrl: s.animatedIconUrl || null,
     imageUrl: s.imageUrl,
   })),
-  supportingItems: SERVICES_REGISTRY.slice(4, 7).map((s) => ({
+  supportingItems: SERVICES_REGISTRY.slice(4, 8).map((s) => ({
     id: s.id,
     title: s.name,
     description: s.cardText,

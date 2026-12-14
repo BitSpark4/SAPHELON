@@ -7,8 +7,7 @@ export interface NavServiceDropdownItem {
   name: string;
   slug?: string;
   href: string;
-  category?: 'core' | 'supporting' | 'specialised';
-  isSpecialised?: boolean;
+  category?: 'core' | 'supporting';
 }
 
 export interface NavLinkItem {
@@ -60,8 +59,7 @@ export interface ServiceRegistryItem {
   secondaryLinkText?: string;
   secondaryHref?: string;
   cardText: string;
-  category?: 'core' | 'supporting' | 'specialised';
-  isSpecialised?: boolean;
+  category?: 'core' | 'supporting';
   keyAreas?: string[];
   animatedIconUrl?: string | null;
   imageUrl?: string;
@@ -141,6 +139,9 @@ export interface IndustryCapability {
 export interface IndustrySector {
   id: string;
   number?: string;
+  categoryId?: 'process' | 'manufacturing' | 'utilities';
+  categoryLabel?: string;
+  featuredOnHome?: boolean;
   filterLabel?: string;
   title: string;
   intro: string;

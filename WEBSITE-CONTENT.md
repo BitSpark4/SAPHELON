@@ -15,14 +15,15 @@
 - [2. About Us — Unified with Company Overview (`/about`)](#2-about-us--unified-with-company-overview-about)
 - [3. Services Hub (`/services`)](#3-services-hub-services)
 - [4. Individual Service Detail Pages (`/services/:slug`)](#4-individual-service-detail-pages-servicesslug)
-  - [Service 01 — Industrial Automation](#service-01--industrial-automation-servicesindustrial-automation)
-  - [Service 02 — IIoT & Industry 4.0](#service-02--iiot--industry-40-servicesiiot-industry-4-0)
-  - [Service 03 — Artificial Intelligence](#service-03--artificial-intelligence-servicesartificial-intelligence)
-  - [Service 04 — Software Solutions & Application Modernisation](#service-04--software-solutions--application-modernisation-servicessoftware-solutions)
-  - [Service 05 — Control Panel Design](#service-05--control-panel-design-servicescontrol-panel-design)
-  - [Service 06 — Application Modernisation](#service-06--application-modernisation-servicesapplication-modernisation)
-  - [Service 07 — Technical Support, AMC & Validation](#service-07--technical-support-amc--validation-servicestechnical-support-validation)
+  - [Service 01 — Industrial & Process Automation](#service-01--industrial--process-automation-servicesindustrial-automation)
+  - [Service 02 — IIoT & Industrial Intelligence](#service-02--iiot--industrial-intelligence-servicesiiot-industry-4-0)
+  - [Service 03 — AI, Vision & Immersive Analytics](#service-03--ai-vision--immersive-analytics-servicesartificial-intelligence)
+  - [Service 04 — Software Solutions, WMS & Modernisation](#service-04--software-solutions-wms--modernisation-servicessoftware-solutions)
+  - [Service 05 — PLC Control Panel Engineering](#service-05--plc-control-panel-engineering-servicescontrol-panel-design)
+  - [Service 06 — Plant, Electrical & Mechanical Engineering](#service-06--plant-electrical--mechanical-engineering-servicesplant-engineering)
+  - [Service 07 — Field Service, AMC & Verification](#service-07--field-service-amc--verification-servicestechnical-support-validation)
   - [Service 08 — Pharmaceutical & CSV Solutions](#service-08--pharmaceutical--csv-solutions-servicespharmaceutical-csv)
+  - [Dedicated Track — Application Modernisation (`/services/application-modernisation`)](#dedicated-track--application-modernisation-servicesapplication-modernisation)
 - [5. Industries (`/industries`)](#5-industries-industries)
 - [6. Our Approach (`/our-approach`)](#6-our-approach-our-approach)
 - [7. Careers (`/careers`)](#7-careers-careers)
@@ -63,15 +64,14 @@
   *(Note: Legacy `/overview` route redirects cleanly to `/about`)*
 - **Services Dropdown:**
   - *Core Services:*
-    1. `Industrial Automation` (`/services/industrial-automation`)
-    2. `IIoT & Industry 4.0` (`/services/iiot-industry-4-0`)
-    3. `Artificial Intelligence` (`/services/artificial-intelligence`)
-    4. `Software Solutions & Application Modernisation` (`/services/software-solutions`)
-  - *Supporting Services:*
-    5. `Control Panel Design` (`/services/control-panel-design`)
-    6. `Application Modernisation` (`/services/application-modernisation`)
-    7. `Technical Support, AMC & Validation` (`/services/technical-support-validation`)
-  - *Specialised:*
+    1. `Industrial & Process Automation` (`/services/industrial-automation`)
+    2. `IIoT & Industrial Intelligence` (`/services/iiot-industry-4-0`)
+    3. `AI, Vision & Immersive Analytics` (`/services/artificial-intelligence`)
+    4. `Software Solutions, WMS & Modernisation` (`/services/software-solutions`)
+  - *Engineering & Lifecycle Services:*
+    5. `PLC Control Panel Engineering` (`/services/control-panel-design`)
+    6. `Plant, Electrical & Mechanical Engineering` (`/services/plant-engineering`)
+    7. `Field Service, AMC & Verification` (`/services/technical-support-validation`)
     8. `Pharmaceutical & CSV Solutions` (`/services/pharmaceutical-csv`)
   - *Footer Link in Dropdown:* `Explore All Services →` (`/services`)
 
@@ -100,6 +100,12 @@
 | `BOM` | Bill of materials |
 | `I/O` | Input/output |
 | `API` | Application programming interface |
+| `P&ID` | Piping and instrumentation diagram |
+| `PFD` | Process flow diagram |
+| `MCC` | Motor control centre |
+| `WMS` | Warehouse management system |
+| `RUL` | Remaining useful life |
+| `CAPA` | Corrective and preventive action |
 
 ---
 
@@ -123,65 +129,59 @@
 
 ### 1.3 Core & Supporting Services (`home.services`)
 - **Eyebrow:** `OUR CORE SERVICES`
-- **Title:** `Integrated Engineering and Digital Solutions`
-- **Subtitle:** `Four service pillars to help you operate efficiently, make better use of data and prepare for what comes next.`
+- **Title:** `Integrated Engineering and Industrial Intelligence`
+- **Subtitle:** `Four core automation and digital pillars backed by PLC panel engineering, multidisciplinary plant engineering, field commissioning, and pharma CSV.`
 - **Explore Link:** `Explore All Services →` (`/services`)
 - **Core Cards (`01`–`04`, each with `Learn More →`):**
-  - `01` **Industrial Automation:** `Control system engineering, integration and commissioning support for industrial environments.`
-  - `02` **IIoT & Industry 4.0:** `Industrial Internet of Things (IIoT) connectivity, real-time dashboards and smart-manufacturing foundations that make plant data useful.`
-  - `03` **Artificial Intelligence:** `Practical AI for equipment data, documents and workflows, chosen by use case, not by trend.`
-  - `04` **Software Solutions & Application Modernisation:** `Custom web applications, operational dashboards, workflow tools, and phased modernisation of legacy desktop tools, databases, and spreadsheets into secure, maintainable web platforms.` *(cross-link: `Explore Application Modernisation →` `/services/application-modernisation`)*
+  - `01` **Industrial & Process Automation:** `Custom automation flows, PLC/DCS programming (Siemens, Allen-Bradley, Mitsubishi), HMI/SCADA deployment, and field instrumentation with P&ID documentation.`
+  - `02` **IIoT & Industrial Intelligence:** `5-layer OT-to-edge connectivity turning existing machines and meters into live OEE/MEE, downtime CAPA, and machine-level energy intelligence.`
+  - `03` **AI, Vision & Immersive Analytics:** `AI/ML predictive maintenance, CCTV safety and operational Vision analytics, AR/VR digital twins, and technical RAG knowledge search.`
+  - `04` **Software Solutions, WMS & Modernisation:** `Custom control modules, OEE/downtime portals, real-time Asset Traceability & WMS, OT/IT APIs, and phased modernisation of legacy tools.` *(cross-link: `Explore Legacy Modernisation →` `/services/application-modernisation`)*
 - **Supporting Section:**
-  - **Overline:** `TARGETED ENGINEERING DISCIPLINES`
-  - **Title:** `Supporting Services`
-  - **Supporting Cards (`05`–`07`, each with `Learn More →`):**
-    - `05` **Control Panel Design:** `Electrical schematics, GA layouts, I/O schedules, BOM specifications, and wiring documentation engineered before build.`
-    - `06` **Application Modernisation:** `Refactoring legacy desktop tools, databases, and spreadsheets into secure, maintainable web applications in phased cutovers.`
-    - `07` **Technical Support, AMC & Validation:** `Annual Maintenance Contracts (AMC) for Automation, OT/IT Infrastructure, and Computer System Validation (CSV), alongside preventive health checks, troubleshooting, and structured FAT/SAT verification.`
+  - **Overline:** `ENGINEERING, FIELD & VALIDATION SERVICES`
+  - **Title:** `Engineering, Field & Validation Services`
+  - **Supporting Cards (`05`–`08`, each with `Learn More →`):**
+    - `05` **PLC Control Panel Engineering:** `PLC-related control panel engineering, electrical schematics, GA layouts, I/O schedules, BOMs, and panel testing & FAT documentation.` *(no standalone panel manufacturing)*
+    - `06` **Plant, Electrical & Mechanical Engineering:** `Plant layout simulation, HV/LV & MCC electrical design, arc flash studies, 3D CAD (AutoCAD/SolidWorks), HVAC, and thermal/stress analysis.`
+    - `07` **Field Service, AMC & Verification:** `On-site commissioning and start-up, field instrumentation calibration, remote diagnostics, supply chain coordination, and SLA-backed AMC.`
+    - `08` **Pharmaceutical & CSV Solutions:** `Structured Computer System Validation (CSV) and ongoing CSV AMC support—including periodic reviews, change control documentation, audit trail reviews, and re-qualification.`
 
-### 1.4 From Plant Floor to Decision Pipeline (`home.pipeline`)
-- **Eyebrow:** `FROM PLANT FLOOR TO DECISION`
-- **Title:** `From Machine Signal to Business Decision`
-- **Subtitle:** `Automation, connectivity, software and AI work best as one connected path. We can help at any step, or across all of them.`
-- **Image:** `/images/iiot-smart-factory.jpg` · Badge: `Plant Floor Telemetry Active`
+### 1.4 Industrial Intelligence Pipeline (`home.pipeline`)
+- **Eyebrow:** `INDUSTRIAL INTELLIGENCE FOR PLANTS`
+- **Title:** `From Machine Signal to Shift-Level Decision`
+- **Subtitle:** `Your plant already has sensors, PLCs, and energy meters running. Connect existing assets—without rip-and-replace—and turn live telemetry into action while the shift is still running.`
+- **Image:** `/images/iiot-smart-factory.jpg` · Badge: `5-Layer Edge & OT Telemetry`
 - **Steps:**
-  - `01` **Control:** `Controllers, supervisory systems and operator screens that run your process reliably.`
-  - `02` **Connect:** `Sensors, gateways and edge data collection that bring machine data out of the plant.`
-  - `03` **Visualise:** `Dashboards, alerts and performance views that make operations visible.`
-  - `04` **Analyse:** `AI-assisted analysis that helps teams spot patterns and anomalies earlier.`
-- **Footer Note:** `Start with a single step. Grow as your priorities and budget allow.`
+  - `01` **Control & Field:** `PLCs, DCS, instrumentation, meters and safety interlocks running processes reliably on the plant floor.`
+  - `02` **Connect & Buffer:** `Industrial gateways speaking Modbus, OPC-UA, MQTT, PROFINET and EtherNet/IP—with edge data validation.`
+  - `03` **Visualise & Energy:** `Live OEE/MEE, downtime CAPA, WMS traceability and machine-level energy intelligence across utilities.`
+  - `04` **Predict & Train:** `AI/ML asset health scoring, Vision PPE/safety alerts, RAG knowledge search and AR/VR digital twins.`
+- **Footer Note:** `Deploy one module or the full stack—on-premise, cloud, or air-gapped inside your OT network.`
 
-### 1.5 Pharmaceutical & CSV Solutions Band (`home.csv`)
-- **Eyebrow:** `PHARMACEUTICAL CSV CAPABILITY`
-- **Title:** `Pharmaceutical & CSV Solutions`
-- **Tagline:** `Automation that is built to be validated.`
-- **Description:** `We provide Computer System Validation (CSV) and ongoing CSV Annual Maintenance Contract (AMC) support for pharmaceutical and regulated environments—focused on documented evidence, intended use, risk-based testing, periodic review, change control documentation, audit trail review, and re-qualification support.`
-- **Image:** `/images/pharma-csv-facility.jpg` · Badge: `GAMP 5 & 21 CFR Part 11 Aligned`
-- **Steps / Chips:** `01 Validation Planning` · `02 Requirements & Traceability` · `03 Risk-Based Testing & Re-Qualification` · `04 CSV AMC: Periodic & Audit Trail Review`
-- **CTA:** `Explore Pharmaceutical & CSV Solutions` → `/services/pharmaceutical-csv`
-
-### 1.6 Industries We Support (`home.industries`)
+### 1.5 Industries We Support (`home.industries`)
 - **Eyebrow:** `INDUSTRIES WE SUPPORT`
 - **Title:** `Built Around Your Industry’s Challenges`
-- **Subtitle:** `From pharmaceuticals and automotive manufacturing to process industries, our solutions start from the challenges of your sector.`
-- **Cards (from Industries List):**
+- **Subtitle:** `From pharmaceuticals, oil & gas, and food & beverage to automotive, heavy engineering, and utilities, our engineering starts with the demands of your sector.`
+- **Featured Cards (`featuredOnHome: true`, 4×2 Grid):**
   1. `Pharmaceuticals & Life Sciences` — `Controlled automation, digital record keeping, and structured computer system validation (CSV) and CSV AMC support engineered for regulated life-sciences facilities.`
-  2. `Automobile & Discrete Manufacturing` — `Assembly line automation, robotic cell integration, press/weld/paint shop telemetry, poka-yoke and part traceability systems, and real-time OEE monitoring for automotive OEMs and Tier-1/Tier-2 suppliers alongside discrete manufacturing operations.`
-  3. `Chemicals & Process Industries` — `Reliable batch and continuous control architectures designed for demanding chemical synthesis, blending, and utility operations.`
-  4. `Water & Wastewater Utilities (WTP / ETP / RO)` — `Automated supervisory control and remote telemetry for Water Treatment Plants (WTP), Effluent Treatment Plants (ETP), and Reverse Osmosis (RO) systems.`
-  5. `OEM Machine Builders & Industrial Equipment` — `Custom control system engineering, standardised electrical schematics, and digital interface software for Original Equipment Manufacturers (OEMs).`
-  6. `Digitally Transforming Businesses` — `Pragmatic software development, application modernisation, operational dashboards, and practical AI discovery to modernise legacy workflows and data flow.`
-- **Link:** `View All Industries →` (`/industries`)
+  2. `Chemicals & Process Industries` — `Reliable batch and continuous control architectures, P&ID instrumentation, and safety interlocks designed for chemical synthesis, blending, and utility operations.`
+  3. `Food & Beverage Manufacturing` — `High-speed bottling, packaging, CIP/SIP automation, live OEE/MEE tracking, and cold-chain energy intelligence engineered for food and beverage plants.`
+  4. `Oil, Gas & Petrochemicals` — `Rugged field instrumentation, P&ID/Hook-Up engineering, PLC/DCS process control, HV/LV electrical studies, and remote telemetry for oil and gas assets.`
+  5. `Automobile & Discrete Manufacturing` — `Assembly line automation, robotic cell integration, press/weld/paint shop telemetry, poka-yoke traceability, and real-time OEE monitoring for automotive OEMs and Tier-1/Tier-2 suppliers.`
+  6. `Textile & Spinning/Weaving Mills` — `Precision drive and tension control, loom and spinning telemetry, humidification/HVAC automation, machine-level energy intelligence, and fabric lot traceability for textile mills.`
+  7. `Energy & Power Utilities` — `HV/LV electrical engineering, substation design, MCC coordination, arc flash and grounding studies, and real-time power quality and solar-vs-grid telemetry.`
+  8. `Water & Wastewater Utilities (WTP / ETP / RO)` — `Automated supervisory control and remote telemetry for Water Treatment Plants (WTP), Effluent Treatment Plants (ETP), and Reverse Osmosis (RO) systems.`
+- **Link:** `View All 12 Industries →` (`/industries`)
 
 ### 1.7 Why SAPHELON (`home.why`)
 - **Eyebrow:** `WHY SAPHELON`
-- **Title:** `A Practical Partner for Technical Work`
+- **Title:** `Engineered for Operational Results`
 - **Points:**
-  - `01` **Problem first:** `We understand the requirement before proposing a solution.`
-  - `02` **Engineering and digital, together:** `Control systems, connectivity, software and AI coordinated around your operating goals.`
-  - `03` **Scope-driven delivery:** `Deliverables, responsibilities and acceptance criteria agreed up front.`
-  - `04` **Documentation you can trace:** `Requirements, tests, decisions and handover records kept clear.`
-  - `05` **Start small, scale with evidence:** `Begin with an assessment or pilot, then grow by priority and budget.`
+  - `01` **Works with your existing machines:** `No rip-and-replace: connects across Modbus, OPC-UA, MQTT, PROFINET and major PLC/DCS platforms.`
+  - `02` **Engineering and digital, together:** `Plant engineering, PLC panels, instrumentation, IIoT, software and AI delivered under one accountable team.`
+  - `03` **Your data, your deployment choice:** `Deploy on-premise, in the cloud, or air-gapped inside your OT network alongside existing SCADA, CMMS and ERP.`
+  - `04` **Deploy in weeks, scale with evidence:** `Start with one critical line, feeder or module, prove operational value, and expand systematically.`
+  - `05` **Client-first execution & traceability:** `Multi-domain specialists delivering documented schematics, P&IDs, FAT/SAT records and SLA-backed support.`
 
 ### 1.8 Our Approach Strip (`home.approach`)
 - **Overline:** `OUR DELIVERY PROCESS` *(eyebrow: `OUR APPROACH`)*
@@ -225,14 +225,14 @@
 - **Our Vision (`vision`):** `To be a trusted technology partner for industrial and pharmaceutical organisations as they modernise operations, connect systems and adopt new possibilities.`
 
 ### 2.3 Engineering Domains (`ENGINEERING DOMAINS — Capabilities Across the Full Operational Stack`)
-1. **01 Control (`domain-control`)** — `Control system engineering, electrical schematics, and field device integration that run physical processes safely and consistently.`
-   - `Industrial Automation` (`/services/industrial-automation`) · `Control Panel Design` (`/services/control-panel-design`)
-2. **02 Connect & Analyse (`domain-connect`)** — `Getting useful operational data out of plant equipment and using practical analytics and AI to support better decisions.`
-   - `IIoT & Industry 4.0` (`/services/iiot-industry-4-0`) · `Artificial Intelligence` (`/services/artificial-intelligence`)
-3. **03 Build (`domain-build`)** — `Custom web software and phased application modernisation that replace spreadsheet bottlenecks with structured, maintainable tools.`
-   - `Software Solutions & Application Modernisation` (`/services/software-solutions`) · `Application Modernisation` (`/services/application-modernisation`)
-4. **04 Support & Assure (`domain-assure`)** — `Keeping systems running through Annual Maintenance Contracts (AMC), routine health checks, structured verification, and regulatory validation.`
-   - `Technical Support, AMC & Validation` (`/services/technical-support-validation`) · `Pharmaceutical & CSV Solutions` (`/services/pharmaceutical-csv`)
+1. **01 Control & Plant Engineering (`domain-control`)** — `PLC/DCS automation, instrumentation & P&IDs, PLC panel engineering, and multidisciplinary plant, electrical & mechanical engineering.`
+   - `Industrial & Process Automation` (`/services/industrial-automation`) · `PLC Control Panel Engineering` (`/services/control-panel-design`) · `Plant, Electrical & Mechanical Engineering` (`/services/plant-engineering`)
+2. **02 Connect & Analyse (`domain-connect`)** — `Industrial intelligence that turns existing machine, energy, and CCTV signals into shift-level decisions and predictive insights.`
+   - `IIoT & Industrial Intelligence` (`/services/iiot-industry-4-0`) · `AI, Vision & Immersive Analytics` (`/services/artificial-intelligence`)
+3. **03 Build & Modernise (`domain-build`)** — `Custom operational modules, OEE portals, Asset Traceability & WMS, and phased legacy application modernisation.`
+   - `Software Solutions, WMS & Modernisation` (`/services/software-solutions`) · `Dedicated Legacy Modernisation Track` (`/services/application-modernisation`)
+4. **04 Field Support & Assure (`domain-assure`)** — `Commissioning, calibration, remote diagnostics, SLA-backed Annual Maintenance Contracts (AMC), and regulated CSV validation.`
+   - `Field Service, AMC & Verification` (`/services/technical-support-validation`) · `Pharmaceutical & CSV Solutions` (`/services/pharmaceutical-csv`)
 
 ### 2.4 Core Values (`What We Stand For`) & `Why SAPHELON` (The Name & The Mark)
 - **Values (`OUR VALUES — What We Stand For`):**
@@ -250,18 +250,17 @@
 - **Button:** `See Our Approach` → `/our-approach`
 
 ### 2.6 Leadership (`LEADERSHIP — Leadership`)
-- **Intro:** `SAPHELON's leadership combines hands-on industrial automation, OT/IT systems architecture, pharmaceutical validation, and disciplined project delivery to build long-term customer partnerships.`
+- **Intro:** `SAPHELON's leadership combines deep engineering expertise, business strategy, and disciplined project delivery to build long-term customer partnerships.`
 - **Profile 1 — Rakesh Jaiswal:**
   - **Portrait:** `/images/rakesh-jaiswal.jpeg`
-  - **Title:** `Founder & CEO · Director, Business & Client Relations`
-  - **Qualification & Experience:** `B.Tech in Electrical Engineering · 10+ Years in Industrial Automation, Industry 4.0 & Pharma IT`
-  - **Executive Bio:** `Rakesh Jaiswal leads business strategy, client partnerships, and automation architecture at Saphelon Labs Private Limited. With over ten years of hands-on experience bridging plant-floor PLC/SCADA systems with enterprise MES, LIMS, and cloud-native Industry 4.0 platforms, he has delivered compliant, audit-ready solutions across regulated pharmaceutical and industrial manufacturing facilities—including Emcure Pharmaceuticals, Mylan Laboratories, Mondelēz International, and Cipla.`
-  - **Highlights / Tags:** `Industry 4.0 & OT/IT` · `PLC / SCADA / MES / LIMS` · `21 CFR Part 11 & GMP` · `IQ / OQ / PQ & CSV`
+  - **Role Pill:** `Founder & CEO`
+  - **Title:** `Director, Business & Client Relations`
+  - **Qualification:** `B.Tech in Electrical Engineering`
+  - **Executive Bio:** `Rakesh Jaiswal leads business strategy, client partnerships, and enterprise delivery at Saphelon Labs Private Limited. With over ten years of hands-on leadership across complex industrial and regulated programmes, he has guided compliant, audit-ready engagements across pharmaceutical and manufacturing organisations—including Emcure Pharmaceuticals, Mylan Laboratories, Mondelēz International, and Cipla.`
 - **Profile 2 — Vishal Bhurke:**
-  - **Title:** `Co-Founder & COO · Director, Operations & Delivery`
-  - **Qualification:** `Software Engineering & Full-Stack Architecture · Operations & Digital Delivery`
-  - **Executive Bio:** `Vishal Bhurke leads operational execution, software engineering, and digital solution delivery at Saphelon Labs Private Limited. Specialising in modern web platforms, real-time IIoT dashboards, cloud-to-plant integrations, and legacy application modernisation, he ensures engineering projects move cleanly from defined requirements to reliable, maintainable production systems.`
-  - **Highlights / Tags:** `Full-Stack Architecture` · `IIoT Platforms` · `Application Modernisation` · `Operational Delivery`
+  - **Role Pill:** `Co-Founder & COO`
+  - **Title:** `Director, Operations & Delivery`
+  - **Executive Bio:** `Vishal Bhurke leads operational execution and project delivery at Saphelon Labs Private Limited. Focusing on structured execution, cross-functional coordination, and operational governance, he ensures every engineering engagement moves cleanly from defined requirements to reliable, maintainable production outcomes.`
 
 ### 2.7 Closing CTA
 - **Heading:** `Let's Build the Right Solution for Your Business.`
@@ -274,38 +273,32 @@
 
 ### 3.1 Split-Screen Hero & Domain Matrix
 - **Eyebrow:** `OUR SERVICES`
-- **Title:** `Integrated Engineering and Digital Solutions` *(accent: `Digital Solutions`)*
-- **Subtitle:** `From the plant floor to executive dashboards, our services address technical challenges across industrial operations and business workflows. Four core pillars are reinforced by three targeted supporting services—including Annual Maintenance Contracts (AMC)—and our specialised pharmaceutical computer system validation practice.`
+- **Title:** `Integrated Engineering and Industrial Intelligence` *(accent: `Industrial Intelligence`)*
+- **Subtitle:** `Eight equal engineering and digital services spanning automation, IIoT, AI, software & WMS, PLC panel engineering, plant engineering, field commissioning, and pharmaceutical CSV.`
 - **Actions:** `Explore Core Pillars ↓` (`#core-pillars`) · `Not Sure Where to Start?` (`#solution-finder`)
-- **8 Capabilities · 4 Technical Domains Matrix Card:** `01 Control` (`automation`) · `02 Connect & Analyse` (`iiot`) · `03 Build` (`software`) · `04 Assure & Maintain` (`pharma-csv`)
-- **Sticky Jump Bar:** `Core Pillars (01–04)` · `Supporting Disciplines (05–07)` · `Pharma & CSV (08)` · `Solution Finder` · `Engagement Models`
+- **8 Capabilities · 4 Technical Domains Matrix Card:** `01 Control & Plant Engineering` (`automation`) · `02 Connect & Analyse` (`iiot`) · `03 Build & Modernise` (`software`) · `04 Field Support & Assure` (`pharma-csv`)
+- **Sticky Jump Bar:** `Core Services (01–04)` · `Engineering & Validation (05–08)` · `Solution Finder` · `Engagement Models`
 
 ### 3.2 Core Pillars (`#core-pillars` — 2×2 Enterprise Grid)
-1. `01` **Industrial Automation** (`/images/service-industrial-automation.jpg`, `automation`, `/services/industrial-automation`) — `Control system engineering, integration and commissioning support for industrial environments.`
-2. `02` **IIoT & Industry 4.0** (`/images/iiot-smart-factory.jpg`, `iiot`, `/services/iiot-industry-4-0`) — `Industrial Internet of Things (IIoT) connectivity, real-time dashboards and smart-manufacturing foundations that make plant data useful.`
-3. `03` **Artificial Intelligence** (`/images/service-artificial-intelligence.jpg`, `ai`, `/services/artificial-intelligence`) — `Practical AI for equipment data, documents and workflows, chosen by use case, not by trend.`
-4. `04` **Software Solutions & Application Modernisation** (`/images/service-software-solutions.jpg`, `software`, `/services/software-solutions`) — `Custom web applications, operational dashboards, workflow tools, and phased modernisation of legacy desktop tools, databases, and spreadsheets into secure, maintainable web platforms.`
+1. `01` **Industrial & Process Automation** (`/images/service-industrial-automation.jpg`, `automation`, `/services/industrial-automation`) — `Custom automation flows, PLC/DCS programming (Siemens, Allen-Bradley, Mitsubishi), HMI/SCADA deployment, and field instrumentation with P&ID documentation.`
+2. `02` **IIoT & Industrial Intelligence** (`/images/iiot-smart-factory.jpg`, `iiot`, `/services/iiot-industry-4-0`) — `5-layer OT-to-edge connectivity turning existing machines and meters into live OEE/MEE, downtime CAPA, and machine-level energy intelligence.`
+3. `03` **AI, Vision & Immersive Analytics** (`/images/service-artificial-intelligence.jpg`, `ai`, `/services/artificial-intelligence`) — `AI/ML predictive maintenance, CCTV safety and operational Vision analytics, AR/VR digital twins, and technical RAG knowledge search.`
+4. `04` **Software Solutions, WMS & Modernisation** (`/images/service-software-solutions.jpg`, `software`, `/services/software-solutions`) — `Custom control modules, OEE/downtime portals, real-time Asset Traceability & WMS, OT/IT APIs, and phased modernisation of legacy tools.`
 
-### 3.3 Supporting Services (`#supporting-services` — 3-Column Grid)
-5. `05` **Control Panel Design** (`panel`, `/services/control-panel-design`) — `Electrical schematics, GA layouts, I/O schedules, BOM specifications, and wiring documentation engineered before build.`
-6. `06` **Application Modernisation** (`modernisation`, `/services/application-modernisation`) — `Refactoring legacy desktop tools, databases, and spreadsheets into secure, maintainable web applications in phased cutovers.`
-7. `07` **Technical Support, AMC & Validation** (`amc`, `/services/technical-support-validation`) — `Annual Maintenance Contracts (AMC) for Automation, OT/IT Infrastructure, and Computer System Validation (CSV), alongside preventive health checks, troubleshooting, and structured FAT/SAT verification.`
+### 3.3 Engineering, Field & Validation Services (`#supporting-services` — 2×2 Grid)
+5. `05` **PLC Control Panel Engineering** (`/images/service-control-panel-design.jpg`, `panel`, `/services/control-panel-design`) — `PLC-related control panel engineering, electrical schematics, GA layouts, I/O schedules, BOMs, and panel testing & FAT documentation.`
+6. `06` **Plant, Electrical & Mechanical Engineering** (`/images/service-plant-engineering.jpg`, `plant`, `/services/plant-engineering`) — `Plant layout simulation, HV/LV & MCC electrical design, arc flash studies, 3D CAD (AutoCAD/SolidWorks), HVAC, and thermal/stress analysis.`
+7. `07` **Field Service, AMC & Verification** (`/images/service-field-support-amc.jpg`, `amc`, `/services/technical-support-validation`) — `On-site commissioning and start-up, field instrumentation calibration, remote diagnostics, supply chain coordination, and SLA-backed AMC.`
+8. `08` **Pharmaceutical & CSV Solutions** (`/images/service-pharmaceutical-csv.jpg`, `pharma-csv`, `/services/pharmaceutical-csv`) — `Structured Computer System Validation (CSV) and ongoing CSV AMC support—including periodic reviews, change control documentation, audit trail reviews, and re-qualification—for pharmaceutical and regulated environments.`
 
-### 3.4 Specialised Practice Band (`#pharma-csv` — Service 08)
-- **Badge:** `SPECIALISED PRACTICE · SERVICE 08`
-- **Title:** `Pharmaceutical & CSV Solutions` (`/services/pharmaceutical-csv`, photo `/images/pharma-csv-facility.jpg`, `pharma-csv`)
-- **Description:** `Structured Computer System Validation (CSV) and ongoing CSV AMC support—including periodic reviews, change control documentation, audit trail reviews, and re-qualification—for pharmaceutical and regulated environments.`
-- **Scope Notice:** `Explicit QA Sign-Off Boundary: SAPHELON provides structured technical, validation, and ongoing CSV AMC support aligned with GAMP 5 and 21 CFR Part 11. Final release, qualification sign-offs, and compliance endorsement remain the responsibility of your Quality Assurance unit.`
-- **CTA:** `Explore CSV Solutions` → `/services/pharmaceutical-csv`
-
-### 3.5 Not Sure Where to Start? (`#solution-finder` — 4×2 Scenario Grid)
-- `Your equipment needs better control or integration` (`automation`) → **View Industrial Automation**
-- `You want to see what your machines and plant are doing` (`iiot`) → **View IIoT & Industry 4.0**
-- `You have data or documents that people spend too long searching` (`ai`) → **View Artificial Intelligence**
-- `You need a tool built around your own workflow or legacy software modernised` (`software`) → **View Software & Modernisation**
-- `You need clean electrical schematics or panel engineering` (`panel`) → **View Control Panel Design**
-- `Your existing desktop software or spreadsheet macro is slow or hard to maintain` (`modernisation`) → **View Application Modernisation**
-- `You need an Annual Maintenance Contract (AMC), troubleshooting, or FAT/SAT verification` (`amc`) → **View Support, AMC & Validation**
+### 3.4 Not Sure Where to Start? (`#solution-finder` — 4×2 Scenario Grid)
+- `Your plant needs PLC/DCS control, SCADA, or P&ID instrumentation engineering` (`automation`) → **View Industrial & Process Automation**
+- `You want live OEE/MEE, downtime CAPA, and machine-level energy intelligence` (`iiot`) → **View IIoT & Industrial Intelligence**
+- `You need predictive asset health, CCTV safety vision, AR/VR training, or RAG search` (`ai`) → **View AI, Vision & Immersive**
+- `You need custom control dashboards, Asset Traceability & WMS, or legacy upgrades` (`software`) → **View Software, WMS & Modernisation**
+- `You need PLC control panel schematics, GA layouts, BOMs, or FAT documentation` (`panel`) → **View PLC Panel Engineering**
+- `You need plant simulation, HV/LV & MCC design, 3D CAD, HVAC, or stress analysis` (`plant`) → **View Plant, Electrical & Mechanical**
+- `You need commissioning start-up, calibration, remote diagnostics, or preventive AMC` (`amc`) → **View Field Service, AMC & Verification**
 - `You operate in a regulated pharmaceutical or life sciences environment` (`pharma-csv`) → **View Pharmaceutical & CSV**
 
 ### 3.6 How We Can Work Together (`#engagement-models` — 4-Column Matrix)
@@ -329,81 +322,81 @@
 - **Framework Prefix:** `Framework Alignment: `
 - **FAQ Overline:** `COMMON QUESTIONS`
 
-### Service 01 — Industrial Automation (`/services/industrial-automation`)
-- **Promise:** `Improve Control. Strengthen Operations.`
+### Service 01 — Industrial & Process Automation (`/services/industrial-automation`)
+- **Image:** `/images/service-industrial-automation.jpg`
+- **Promise:** `Custom Automation Flows. Field Instrumentation to Supervisory Control.`
 - **Highlights:** `PLC / SCADA: Multi-Vendor` · `Batch Standard: ISA-88` · `Commissioning: FAT / SAT` · `Engineering Hub: Pune, India`
-- **Key Solutions:** PLC, SCADA & HMI Engineering · Batch & Skid Automation (CIP/SIP & ISA-88) · Legacy PLC & SCADA Migration · Control Panel Schematics & Partner Integration · FAT / SAT & Commissioning Support · Fieldbus & Device Communication
+- **Key Solutions:** Custom Automation Flows & PLC/DCS Programming · HMI / SCADA Systems & Process Monitoring · Field Instrumentation & P&ID Documentation · Batch & Skid Automation (CIP/SIP & ISA-88) · Legacy PLC & SCADA Migration · Fieldbus Networking & FAT/SAT Commissioning
 - **CTA:** `Ready to Modernise Your Control Systems?` → `Discuss an Automation Project`
 
-### Service 02 — IIoT & Industry 4.0 (`/services/iiot-industry-4-0`)
-- **Promise:** `Connect Equipment. Make Data Useful.`
+### Service 02 — IIoT & Industrial Intelligence (`/services/iiot-industry-4-0`)
+- **Image:** `/images/iiot-smart-factory.jpg`
+- **Promise:** `Industrial Intelligence for Plants That Run on Data.`
 - **Highlights:** `Edge Protocol: MQTT / OPC UA` · `Plant Visibility: Live OEE` · `Data Integrity: Store & Forward` · `Architecture: Cloud / On-Prem`
-- **Key Solutions:** Edge Gateways & Sensor Integration · Real-Time OEE & Production Dashboards · Electronic Logbooks (e-Logbooks) · Digital Weighing & Scale Integration · MES & ERP Data Connectivity · Condition Monitoring & Automated Alerts
+- **Key Solutions:** Smart Manufacturing & Process Excellence (OEE / MEE) · Energy Intelligence & Sustainability Monitoring · 5-Layer End-to-End Connectivity & Edge Intelligence · Electronic Logbooks (e-Logbooks) · Digital Weighing & Scale Integration · MES & ERP Data Connectivity
 - **CTA:** `Ready to Connect Your Plant Floor?` → `Explore IIoT Solutions`
 
-### Service 03 — Artificial Intelligence (`/services/artificial-intelligence`)
-- **Promise:** `Apply AI Where It Creates Value.`
+### Service 03 — AI, Vision & Immersive Analytics (`/services/artificial-intelligence`)
+- **Image:** `/images/service-artificial-intelligence.jpg`
+- **Promise:** `Predict Failures Early. Turn CCTV & SOPs into Actionable Intelligence.`
 - **Highlights:** `Evaluation: Use-Case First` · `Analytics: Anomaly Detection` · `Knowledge: RAG Search` · `Deployment: Private / On-Prem`
-- **Key Solutions:** Industrial Use-Case Discovery & Feasibility · Equipment Anomaly & Pattern Analytics · Vision-Based Quality Inspection Concepts · Document Extraction & Information Processing · RAG Knowledge Search & Technical Query · Operational Workflow & AI Integration
+- **Key Solutions:** AI/ML Predictive Maintenance & Asset Health · Vision IQ — Safety, Security & Operations Analytics · Immersive Intelligence — AR/VR & Digital Twins · Document Extraction & Batch Record Processing · RAG Knowledge Search & Technical Query · Use-Case Discovery & Data Readiness Audits
 - **CTA:** `Explore Practical AI for Your Operations` → `Explore AI Opportunities`
 
-### Service 04 — Software Solutions & Application Modernisation (`/services/software-solutions`)
-- **Promise:** `Software Designed Around Real Workflows.`
+### Service 04 — Software Solutions, WMS & Modernisation (`/services/software-solutions`)
+- **Image:** `/images/service-software-solutions.jpg`
+- **Promise:** `Custom Control Modules, WMS & Software Built Around Real Operations.`
 - **Highlights:** `Frontend Stack: React / TypeScript` · `Integration: REST / WebSocket` · `Access Control: Granular RBAC` · `Deployment: Docker / Cloud`
-- **Key Solutions:** Custom Web Applications · Operational Reporting Dashboards · Digital Shift & Quality Checklists · OT / IT API Integrations · Data-Driven Internal Tools · Application Modernisation & Refactoring
+- **Key Solutions:** Customised Control Modules & Dashboards · OEE, Downtime & Operational Reporting · Asset Traceability & Warehouse Management (WMS) · Digital Shift & Quality Checklists · OT / IT API Integrations · Application Modernisation & Refactoring
 - **Cross-Reference:** Dedicated Application Modernisation programme available at `/services/application-modernisation`
 - **CTA:** `Need Software Built or Modernised for Your Engineers?` → `Discuss a Software Requirement`
 
-### Service 05 — Control Panel Design (`/services/control-panel-design`)
-- **Promise:** `Design It Right Before It Is Built.`
+### Service 05 — PLC Control Panel Engineering (`/services/control-panel-design`)
+- **Image:** `/images/service-control-panel-design.jpg`
+- **Promise:** `PLC-Related Panel Engineering, Schematics & FAT Testing.`
 - **Highlights:** `Electrical CAD: Standard-Compliant` · `Signal Safety: AC / DC Segregation` · `Deliverables: Complete BOM & GA` · `Fabrication: Partner-Built`
-- **Key Solutions:** Requirement Review & Panel Specification · Electrical Schematics & Single Line Diagrams · I/O Lists & Signal Definition · Panel Layout & General Arrangement (GA) · BOM & Component Selection Support · Wiring & Terminal Documentation · Update of Existing Drawings (As-Built Redlines) · Support During Build & Testing
+- **Key Solutions:** PLC Panel Specification & Requirement Review · Electrical Schematics & Single Line Diagrams · I/O Lists & Signal Conditioning · Panel Layout & General Arrangement (GA) · BOM & Component Selection · Wiring Schedules & As-Built Redlines · Panel Testing & FAT Documentation
 - **CTA:** `Need Precision Control Panel Engineering?` → `Discuss Panel Design`
 
-### Service 06 — Application Modernisation (`/services/application-modernisation`)
-- **Promise:** `Keep What Works. Improve What Holds You Back.`
-- **Highlights:** `Approach: Phased Cutover` · `Business Logic: Documented & Verified` · `Tech Stack: React / Web / APIs` · `Validation: Pharma-Ready (CSV)`
-- **Key Solutions:** Application Assessment & Code Audit · Migration to Modern Web Platforms · User Interface (UI) Refresh & Usability · API Enablement & System Integration · Database & Data Migration · Performance, Security & Maintainability · Documentation & Knowledge Capture · Phased Delivery & Risk-Managed Cutover
-- **CTA:** `Ready to Modernise Your Legacy Tools?` → `Discuss Application Modernisation`
+### Service 06 — Plant, Electrical & Mechanical Engineering (`/services/plant-engineering`)
+- **Image:** `/images/service-plant-engineering.jpg`
+- **Promise:** `Concept-to-Commissioning Multidisciplinary Plant Engineering.`
+- **Highlights:** `Plant: Layout & Simulation` · `Electrical: HV/LV, MCC & Arc Flash` · `Mechanical: AutoCAD / SolidWorks` · `Audits: Energy & Thermal`
+- **Key Solutions:** Plant Engineering & Process Simulation · Electrical Engineering Solutions (HV / LV & MCC) · Mechanical Engineering & Equipment Design · 3D CAD Modelling, Piping & Stress Analysis
+- **CTA:** `Planning a Plant Expansion, Utility Upgrade, or Retrofit?` → `Discuss Plant Engineering`
 
-### Service 07 — Technical Support, AMC & Validation (`/services/technical-support-validation`)
-- **Promise:** `Keep Systems Running. Maintain Compliance. Confirm They Work as Specified.`
-- **Intro:** `Reliable industrial operations require proactive Annual Maintenance Contracts (AMC), responsive technical support for Automation and OT/IT Infrastructure, and structured validation for Computer System Validation (CSV) and engineering verification. SAPHELON provides disciplined lifecycle support and objective testing across plant, OT/IT, and regulated environments.`
+### Service 07 — Field Service, AMC & Verification (`/services/technical-support-validation`)
+- **Image:** `/images/service-field-support-amc.jpg`
+- **Promise:** `On-Site Commissioning. Remote Diagnostics. SLA-Backed AMC.`
 - **Highlights:** `AMC Coverage: Automation, OT/IT & CSV` · `Part 1: Support: Preventive & SLA` · `Part 2: Validate: FAT / SAT & Loop` · `Integrity: Traceable Evidence`
-- **Key Solutions:** Annual Maintenance Contracts (AMC) — Automation, OT/IT & CSV · Remote & On-Site Engineering Support · Preventive Health Checks & System Audits · Controlled Changes & Engineering Updates · Test Planning & Test Case Authoring · FAT & SAT Execution Support · Functional & Integration Testing · Verification Summary & System Handover
+- **Key Solutions:** Commissioning & On-Site Expertise · Remote Diagnostics & Troubleshooting · Supply Chain, Calibration & Field Services · Annual Maintenance Contracts (AMC) & Health Checks · FAT & SAT Execution & Verification Dossiers
 - **CTA:** `Need an AMC, Ongoing Support, or Acceptance Testing?` → `Discuss Support, AMC & Testing`
 
 ### Service 08 — Pharmaceutical & CSV Solutions (`/services/pharmaceutical-csv`)
+- **Image:** `/images/service-pharmaceutical-csv.jpg`
 - **Promise:** `Structured Validation & Ongoing CSV AMC Support for Computerised Systems.`
 - **Intro:** `Computer System Validation (CSV) helps demonstrate that a computerised system is suitable for its intended use and meets applicable requirements. SAPHELON offers project-based CSV execution and ongoing CSV Annual Maintenance Contracts (AMC)—covering periodic reviews, change control documentation, audit trail reviews, and re-qualification support—for pharmaceutical and regulated environments.`
 - **Highlights:** `Lifecycle: GAMP 5 V-Model` · `Data Integrity: 21 CFR Part 11` · `Qualification: IQ / OQ / PQ` · `Ongoing Support: CSV AMC`
 - **Key Solutions:** GAMP 5 V-Model Lifecycle Support · Qualification Protocol Execution (IQ / OQ / PQ) · 21 CFR Part 11 Audit Trail & Access Reviews · Cleanroom BMS / EMS Monitoring Qualification · CSV Annual Maintenance Contracts (AMC) & Periodic Reviews · Validation Summary & Handover Dossiers
 - **CTA:** `Need Validation or CSV AMC Support for Regulated Systems?` → `Discuss CSV Support`
 
+### Dedicated Track — Application Modernisation (`/services/application-modernisation`)
+- **Promise:** `Keep What Works. Improve What Holds You Back.`
+- **Highlights:** `Approach: Phased Cutover` · `Business Logic: Documented & Verified` · `Tech Stack: React / Web / APIs` · `Validation: Pharma-Ready (CSV)`
+- **Key Solutions:** Application Assessment & Code Audit · Migration to Modern Web Platforms · User Interface (UI) Refresh & Usability · API Enablement & System Integration · Database & Data Migration · Performance, Security & Maintainability · Documentation & Knowledge Capture · Phased Delivery & Risk-Managed Cutover
+- **CTA:** `Ready to Modernise Your Legacy Tools?` → `Discuss Application Modernisation`
+
 ---
 
 ## 5. Industries (`/industries`)
 
-- **Split-Screen Hero (`INDUSTRIES WE SUPPORT`):** `Technology for Industry-Specific Challenges` + **Sector Coverage Matrix (`6 TARGET SECTORS`)** with quick-jump anchors (`01`–`06`).
-- **Sticky Sector Filter Bar:** `All Sectors` · `Pharma & Life Sciences` · `Automobile & Manufacturing` · `Chemicals & Process` · `Water & Wastewater` · `OEM Machine Builders` · `Digital Transformation`
-- **2-Column Enterprise Sector Cards:**
-  1. **`01` Pharmaceuticals & Life Sciences (`pharma`)** · *Status Badge:* `GAMP 5 & 21 CFR Part 11` · *Tags:* `Automation`, `IIoT`, `CSV`, `AMC`
-     - *Deliverables:* `GAMP 5 V-Model specifications, IQ/OQ/PQ protocols & RTM packages` · `21 CFR Part 11 audit trail, electronic signature & access reviews` · `Cleanroom BMS/EMS qualification & ongoing CSV AMC periodic reviews`
-  2. **`02` Automobile & Discrete Manufacturing (`manufacturing`)** · *Status Badge:* `Robotic Cell & Line OEE` · *Tags:* `Automation`, `IIoT`, `Software`, `AI`
-     - *Deliverables:* `Assembly line PLC/HMI engineering & robotic cell safety integration` · `Press, weld & paint shop telemetry with real-time OEE dashboards` · `Poka-yoke interlocks, barcode/RFID traceability & MES/ERP bridges`
-  3. **`03` Chemicals & Process Industries (`chemicals`)** · *Status Badge:* `Batch & Continuous Control` · *Tags:* `Automation`, `IIoT`, `Software`, `AMC`
-     - *Deliverables:* `ISA-88 modular batch recipe control & dosing sequence logic` · `Centralised SCADA mimics, dynamic alarms & safety interlocks` · `Fieldbus instrumentation integration & digital batch trend logs`
-  4. **`04` Water & Wastewater Utilities (WTP / ETP / RO) (`water-utilities`)** · *Status Badge:* `SCADA & Remote Telemetry` · *Tags:* `Automation`, `IIoT`, `Software`, `AMC`
-     - *Deliverables:* `Automated filtration backwash & RO skid sequence protection` · `Edge gateway telemetry streaming flow, pH, turbidity & tank levels` · `Tamper-resistant regulatory effluent logging & threshold alerts`
-  5. **`05` OEM Machine Builders & Industrial Equipment (`oem-machinery`)** · *Status Badge:* `Custom OEM Control Panels` · *Tags:* `Automation`, `Panel Design`, `IIoT`, `FAT/SAT`
-     - *Deliverables:* `Modular, reusable machine PLC/HMI libraries & touch interfaces` · `CAD electrical schematics, GA panel layouts & complete BOMs` · `Plug-and-play IIoT remote diagnostics & structured FAT protocols`
-  6. **`06` Digitally Transforming Businesses (`digital-transformation`)** · *Status Badge:* `Legacy-to-Cloud Modernisation` · *Tags:* `Software`, `Modernisation`, `AI`, `IIoT`
-     - *Deliverables:* `Phased legacy desktop & spreadsheet modernisation to React web apps` · `Custom workflow portals, shift checklists & OT/IT REST APIs` · `Use-case-driven AI feasibility, OCR extraction & RAG search`
-- **Cross-Industry Compliance & Engineering Standards Strip:**
-  1. `21 CFR Part 11 & GAMP 5` — *Audit-ready validation & electronic records*
-  2. `ISA-88 / ISA-95` — *Standardised batch & enterprise-control integration*
-  3. `OPC UA / MQTT / Profinet` — *Vendor-neutral plant-floor connectivity*
-  4. `FAT / SAT & AMC Support` — *Verified commissioning & SLA lifecycle care*
+- **Split-Screen Hero (`INDUSTRIES WE SUPPORT`):** `Engineering & Intelligence Across 13 Sectors` + **Sector Coverage Matrix (`13 TARGET SECTORS`)** with quick-jump anchors (`01`–`13`).
+- **Sticky Hierarchical Sector Filter Bar:** `All Sectors (13)` · `Process & Regulated` · `Manufacturing, Textile & OEM` · `Utilities & Infrastructure` + individual sector pills.
+- **Sector Hierarchy (13 Sectors across 3 Clusters):**
+  - *Process & Regulated (`01`–`04`):* Pharmaceuticals & Life Sciences (`/images/pharma-csv-facility.jpg`) · Chemicals & Process Industries (`/images/industry-chemicals.jpg`) · Food & Beverage Manufacturing (`/images/industry-food-beverage.jpg`) · Oil, Gas & Petrochemicals (`/images/industry-oil-gas.jpg`)
+  - *Manufacturing, Textile & OEM (`05`–`09`):* Automobile & Discrete Manufacturing (`/images/industry-automobile-manufacturing.jpg`) · Textile & Spinning/Weaving Mills (`/images/industry-textile.jpg`) · OEM Machine Builders & Industrial Equipment (`/images/industry-oem-machinery.jpg`) · Heavy Engineering & Capital Equipment (`/images/industry-heavy-engineering.jpg`) · Pulp & Paper Processing (`/images/industry-pulp-paper.jpg`)
+  - *Utilities, Infrastructure & Digital (`10`–`13`):* Energy & Power Utilities (`/images/industry-energy-utilities.jpg`) · Water & Wastewater Utilities (WTP / ETP / RO) (`/images/industry-water-utilities.jpg`) · Civil Construction & Infrastructure Projects (`/images/industry-infrastructure.jpg`) · Digitally Transforming Enterprises (`/images/service-immersive-intelligence.jpg`)
+- **Note:** Home page displays 8 featured sectors (`featuredOnHome: true`) in a balanced 4×2 grid and links to `/industries` for all 13 sectors.
 
 ---
 

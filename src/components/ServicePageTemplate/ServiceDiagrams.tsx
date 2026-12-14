@@ -506,6 +506,54 @@ export const ServiceDiagram: React.FC<ServiceDiagramProps> = ({ type = 'automati
         </svg>
       );
 
+    case 'plant-engineering':
+      return (
+        <svg {...commonProps}>
+          <rect x="10" y="10" width="520" height="300" rx="12" fill="var(--color-section-alt-bg)" stroke="var(--color-card-border)" strokeWidth="1" />
+          <line x1="60" y1="160" x2="480" y2="160" stroke="var(--brand-saphelon-blue)" strokeWidth="2.5" strokeDasharray="6 4" />
+
+          <g transform="translate(25, 95)">
+            <rect x="0" y="0" width="105" height="130" rx="8" fill="var(--color-card-bg)" stroke="var(--color-card-border)" strokeWidth="1.8" />
+            <rect x="24" y="22" width="56" height="32" rx="4" stroke="var(--color-text-highlight)" strokeWidth="1.8" fill="var(--color-section-alt-bg)" />
+            <path d="M 32 38 L 44 38 L 50 30 L 68 30" stroke="var(--brand-saphelon-blue)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="52" y="76" fill="var(--color-text-primary)" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">Process & P&ID</text>
+            <text x="52" y="92" fill="var(--color-text-secondary)" fontSize="9" textAnchor="middle" fontFamily="sans-serif">Plant Simulation</text>
+            <text x="52" y="108" fill="var(--color-text-highlight)" fontSize="8.5" textAnchor="middle" fontFamily="monospace">PFD & Utilities</text>
+          </g>
+
+          <g transform="translate(148, 95)">
+            <rect x="0" y="0" width="105" height="130" rx="8" fill="var(--color-card-bg)" stroke="var(--color-card-border)" strokeWidth="1.8" />
+            <path d="M 54 20 L 42 38 L 52 38 L 48 54 L 64 34 L 54 34 Z" stroke="var(--color-text-highlight)" strokeWidth="1.8" fill="var(--color-section-alt-bg)" strokeLinejoin="round" />
+            <text x="52" y="76" fill="var(--color-text-primary)" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">Electrical Eng.</text>
+            <text x="52" y="92" fill="var(--color-text-secondary)" fontSize="9" textAnchor="middle" fontFamily="sans-serif">HV/LV, MCC & Loads</text>
+            <text x="52" y="108" fill="var(--color-text-highlight)" fontSize="8.5" textAnchor="middle" fontFamily="monospace">Arc Flash & Earth</text>
+          </g>
+
+          <g transform="translate(272, 85)">
+            <rect x="0" y="0" width="112" height="150" rx="10" fill="var(--color-card-bg)" stroke="var(--brand-saphelon-blue)" strokeWidth="2.2" />
+            <polygon points="56,20 78,32 78,52 56,64 34,52 34,32" stroke="var(--color-text-highlight)" strokeWidth="1.8" fill="var(--color-section-alt-bg)" />
+            <line x1="56" y1="20" x2="56" y2="42" stroke="var(--brand-saphelon-blue)" strokeWidth="1.5" />
+            <line x1="56" y1="42" x2="78" y2="32" stroke="var(--brand-saphelon-blue)" strokeWidth="1.5" />
+            <line x1="56" y1="42" x2="34" y2="32" stroke="var(--brand-saphelon-blue)" strokeWidth="1.5" />
+            <text x="56" y="88" fill="var(--color-text-primary)" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">3D CAD & Sim</text>
+            <text x="56" y="104" fill="var(--color-text-highlight)" fontSize="9" fontWeight="600" textAnchor="middle" fontFamily="monospace">AutoCAD / SolidWorks</text>
+            <text x="56" y="122" fill="var(--color-text-secondary)" fontSize="9" textAnchor="middle" fontFamily="sans-serif">HVAC & Thermal</text>
+          </g>
+
+          <g transform="translate(402, 95)">
+            <rect x="0" y="0" width="110" height="130" rx="8" fill="var(--color-card-bg)" stroke="var(--color-card-border)" strokeWidth="1.8" />
+            <circle cx="55" cy="36" r="14" stroke="#27C93F" strokeWidth="2" fill="var(--color-section-alt-bg)" />
+            <path d="M 49 36 L 53 40 L 62 31" stroke="#27C93F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <text x="55" y="76" fill="var(--color-text-primary)" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="sans-serif">Energy & Safety</text>
+            <text x="55" y="92" fill="var(--color-text-secondary)" fontSize="9" textAnchor="middle" fontFamily="sans-serif">Audits & Retrofit</text>
+            <text x="55" y="108" fill="var(--color-text-highlight)" fontSize="8.5" textAnchor="middle" fontFamily="monospace">Commissioning Ready</text>
+          </g>
+
+          <text x="30" y="44" fill="var(--color-text-highlight)" fontSize="11" fontWeight="700" letterSpacing="0.1em" fontFamily="sans-serif">PLANT, ELECTRICAL & MECHANICAL ENGINEERING</text>
+          <text x="510" y="44" fill="var(--color-text-muted)" fontSize="10" textAnchor="end" fontFamily="monospace">Concept → CAD → Commissioning</text>
+        </svg>
+      );
+
     default:
       return null;
   }
