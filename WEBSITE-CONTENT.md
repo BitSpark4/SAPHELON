@@ -431,7 +431,7 @@
 - **Culture & Expectations (2-Column Architectural Cards):** **How We Work** (`checklist`: *Problem First*, *Rigorous Documentation*, *Design Architecture*, *Collaborative Craft*) & **What We Look For** (`careers`).
 - **How We Hire (Connected 4-Stage Horizontal Timeline):** `Stage 01 Profile Review` (`review`) → `Stage 02 Technical Discussion` (`call`) → `Stage 03 Practical Exercise` (`engineering-lab`) → `Stage 04 Offer & Welcome` (`propose`).
 - **General Engineering Talent Pool (`#talent-pool` — 8 Clickable Tracks):** `Industrial Automation Engineer` · `Electrical & Control Panel Designer` · `IIoT & Edge Connectivity Engineer` · `Full-Stack Web Developer` · `Industrial AI & Data Analytics Engineer` · `Computer System Validation (CSV) Engineer` · `Field Commissioning & FAT/SAT Engineer` · `Technical Support & AMC Engineer`.
-- **Split Application Section (`#apply-form`):** Application Tips & Direct Desks (`careers@saphelon.com` / `info@saphelon.com`) + Engineering Profile Form synced with the 8 open tracks.
+- **Split Application Section (`#apply-form`):** Application Tips & Direct Desks (`careers@saphelon.com` / `info@saphelon.com`) + Engineering Profile Form synced with the 8 open tracks, supporting Netlify Forms `multipart/form-data` CV/Resume file uploads (`.pdf`, `.doc`, `.docx`, max `10 MB`) alongside an optional Drive link/note.
 
 ---
 

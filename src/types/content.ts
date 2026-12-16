@@ -329,6 +329,7 @@ export interface CareersFormData {
   areaOfExpertise: string;
   experienceYears: string;
   portfolioUrl: string;
+  resumeFile?: File | null;
   resumeNote?: string;
   briefNote: string;
   consent: boolean;

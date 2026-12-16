@@ -55,6 +55,7 @@
       name="careers"
       method="POST"
       action="/"
+      enctype="multipart/form-data"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
       hidden
@@ -65,17 +66,20 @@
       <input type="email" name="email" />
       <input type="tel" name="phone" />
       <select name="areaOfExpertise">
-        <option value="Industrial Automation (PLC / SCADA / HMI)">Industrial Automation (PLC / SCADA / HMI)</option>
-        <option value="Electrical & Control Panel Design">Electrical & Control Panel Design</option>
-        <option value="IIoT & Edge Connectivity (IoT / Gateways / Telemetry)">IIoT & Edge Connectivity (IoT / Gateways / Telemetry)</option>
-        <option value="Software Solutions (Full-Stack / Web Apps / APIs)">Software Solutions (Full-Stack / Web Apps / APIs)</option>
-        <option value="Artificial Intelligence (Industrial Data / Anomaly Detection / RAG)">Artificial Intelligence (Industrial Data / Anomaly Detection / RAG)</option>
-        <option value="Computer System Validation (CSV / GAMP 5 / QA)">Computer System Validation (CSV / GAMP 5 / QA)</option>
-        <option value="Instrumentation & Commissioning (FAT / SAT)">Instrumentation & Commissioning (FAT / SAT)</option>
+        <option value="Industrial Automation Engineer">Industrial Automation Engineer</option>
+        <option value="Electrical &amp; Control Panel Designer">Electrical &amp; Control Panel Designer</option>
+        <option value="IIoT &amp; Edge Connectivity Engineer">IIoT &amp; Edge Connectivity Engineer</option>
+        <option value="Full-Stack Web Developer">Full-Stack Web Developer</option>
+        <option value="Industrial AI &amp; Data Analytics Engineer">Industrial AI &amp; Data Analytics Engineer</option>
+        <option value="Computer System Validation (CSV) Engineer">Computer System Validation (CSV) Engineer</option>
+        <option value="Field Commissioning &amp; FAT/SAT Engineer">Field Commissioning &amp; FAT/SAT Engineer</option>
+        <option value="Technical Support &amp; AMC Engineer">Technical Support &amp; AMC Engineer</option>
         <option value="Other Engineering Discipline">Other Engineering Discipline</option>
       </select>
       <input type="text" name="experienceYears" />
       <input type="url" name="portfolioUrl" />
+      <input type="file" name="resume" accept=".pdf,.doc,.docx" />
+      <input type="text" name="resumeNote" />
       <textarea name="briefNote"></textarea>
       <input type="checkbox" name="consent" value="yes" />
     </form>

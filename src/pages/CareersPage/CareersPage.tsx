@@ -8,7 +8,7 @@
  * 6. Split Application Section (#apply-form — Tips card + Netlify-integrated profile form)
  */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './CareersPage.module.css';
 import {
@@ -20,6 +20,15 @@ import {
 } from '../../components';
 import { CAREERS_CONTENT, ROUTES } from '../../constants';
 import type { CareersFormData } from '../../types';
+
+const ALLOWED_RESUME_EXTENSIONS = ['.pdf', '.doc', '.docx'];
+const MAX_RESUME_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 export const CareersPage: React.FC = () => {
   const {
@@ -49,8 +58,11 @@ export const CareersPage: React.FC = () => {
   };
 
   const [formData, setFormData] = useState<CareersFormData>(initialFormData);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const [isDraggingFile, setIsDraggingFile] = useState<boolean>(false);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -68,6 +80,67 @@ export const CareersPage: React.FC = () => {
       setStatus('idle');
     }
     scrollToSection('apply-form');
+  };
+
+  const validateAndSetResumeFile = (file: File | null) => {
+    if (!file) {
+      setResumeFile(null);
+      return;
+    }
+
+    const lowerName = file.name.toLowerCase();
+    const hasAllowedExt = ALLOWED_RESUME_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
+    if (!hasAllowedExt) {
+      setStatus('error');
+      setErrorMessage('Please upload a PDF (.pdf) or Word (.doc, .docx) resume file.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    if (file.size > MAX_RESUME_SIZE_BYTES) {
+      setStatus('error');
+      setErrorMessage('Resume file size must be 10 MB or smaller.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    if (status === 'error') {
+      setStatus('idle');
+      setErrorMessage('');
+    }
+    setResumeFile(file);
+  };
+
+  const handleResumeInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] || null;
+    validateAndSetResumeFile(file);
+  };
+
+  const handleClearResume = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setResumeFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const handleFileDragOver = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    setIsDraggingFile(true);
+  };
+
+  const handleFileDragLeave = () => {
+    setIsDraggingFile(false);
+  };
+
+  const handleFileDrop = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    setIsDraggingFile(false);
+    const droppedFile = e.dataTransfer.files?.[0] || null;
+    if (droppedFile) {
+      validateAndSetResumeFile(droppedFile);
+    }
   };
 
   const handleChange = (
@@ -115,7 +188,7 @@ export const CareersPage: React.FC = () => {
     setErrorMessage('');
 
     try {
-      const body = new URLSearchParams();
+      const body = new FormData();
       body.append('form-name', 'careers');
       body.append('fullName', formData.fullName.trim());
       body.append('email', formData.email.trim());
@@ -123,25 +196,31 @@ export const CareersPage: React.FC = () => {
       body.append('areaOfExpertise', formData.areaOfExpertise);
       body.append('experienceYears', formData.experienceYears.trim());
       body.append('portfolioUrl', formData.portfolioUrl.trim());
+      if (resumeFile) {
+        body.append('resume', resumeFile, resumeFile.name);
+      }
       body.append('resumeNote', (formData.resumeNote || '').trim());
       body.append('briefNote', formData.briefNote.trim());
       body.append('consent', formData.consent ? 'yes' : 'no');
 
       const response = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
+        body,
       });
 
       if (response.ok) {
         setStatus('success');
         setFormData(initialFormData);
+        setResumeFile(null);
+        if (fileInputRef.current) fileInputRef.current.value = '';
       } else if (
         typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
       ) {
         setStatus('success');
         setFormData(initialFormData);
+        setResumeFile(null);
+        if (fileInputRef.current) fileInputRef.current.value = '';
       } else {
         throw new Error(`Netlify form submission failed with HTTP status ${response.status}`);
       }
@@ -517,6 +596,7 @@ export const CareersPage: React.FC = () => {
                       name="careers"
                       method="POST"
                       action="/"
+                      encType="multipart/form-data"
                       data-netlify="true"
                       data-netlify-honeypot="bot-field"
                       onSubmit={handleSubmit}
@@ -640,10 +720,69 @@ export const CareersPage: React.FC = () => {
                           />
                         </div>
 
-                        {/* CV / Resume Link or Note */}
+                        {/* Upload CV / Resume (PDF or Word) */}
+                        <div className={`${styles.formGroup} ${styles.fullWidth}`}>
+                          <label htmlFor="resume" className={styles.label}>
+                            Upload CV / Resume (PDF or Word)
+                          </label>
+                          <label
+                            htmlFor="resume"
+                            className={`${styles.fileDropZone} ${
+                              isDraggingFile ? styles.fileDropZoneActive : ''
+                            }`}
+                            onDragOver={handleFileDragOver}
+                            onDragLeave={handleFileDragLeave}
+                            onDrop={handleFileDrop}
+                          >
+                            <input
+                              ref={fileInputRef}
+                              type="file"
+                              id="resume"
+                              name="resume"
+                              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                              className={styles.fileHiddenInput}
+                              onChange={handleResumeInputChange}
+                            />
+                            <div className={styles.fileUploadContent}>
+                              <span className={styles.fileUploadIcon} aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                  <polyline points="14 2 14 8 20 8" />
+                                  <path d="M12 18v-6" />
+                                  <path d="m9 15 3-3 3 3" />
+                                </svg>
+                              </span>
+                              <div className={styles.fileUploadTextWrap}>
+                                <span className={styles.fileUploadTitle}>
+                                  {resumeFile
+                                    ? resumeFile.name
+                                    : 'Click to upload or drag & drop your CV / Resume'}
+                                </span>
+                                <span className={styles.fileUploadHint}>
+                                  {resumeFile
+                                    ? `${formatFileSize(resumeFile.size)} · Ready to submit`
+                                    : 'Accepted formats: PDF, DOC, DOCX (Max 10 MB)'}
+                                </span>
+                              </div>
+                            </div>
+                            {resumeFile ? (
+                              <button
+                                type="button"
+                                className={styles.fileRemoveBtn}
+                                onClick={handleClearResume}
+                              >
+                                Remove
+                              </button>
+                            ) : (
+                              <span className={styles.fileBrowseBadge}>Choose File</span>
+                            )}
+                          </label>
+                        </div>
+
+                        {/* CV / Resume Drive Link or Note (Optional) */}
                         <div className={`${styles.formGroup} ${styles.fullWidth}`}>
                           <label htmlFor="resumeNote" className={styles.label}>
-                            CV / Resume Drive Link or Attachment Note
+                            CV / Resume Drive Link or Note (Optional)
                           </label>
                           <input
                             type="text"
@@ -652,7 +791,7 @@ export const CareersPage: React.FC = () => {
                             className={styles.input}
                             value={formData.resumeNote || ''}
                             onChange={handleChange}
-                            placeholder="Paste a Google Drive / Dropbox CV link, or note if emailing PDF to careers@saphelon.com"
+                            placeholder="Optional: Google Drive / Dropbox link or note if emailing careers@saphelon.com"
                           />
                         </div>
 
