@@ -630,6 +630,7 @@ export const ABOUT_CONTENT = {
     overline: 'LEADERSHIP',
     title: 'Leadership',
     p: "SAPHELON's leadership combines deep engineering expertise, business strategy, and disciplined project delivery to build long-term customer partnerships.",
+    showSection: false,
     showFounderCards: true,
     founders: [
       {

@@ -346,61 +346,63 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* 6. Leadership Section (Balanced 2-Column Executive Cards) */}
-        <section className={styles.section}>
-          <div className={styles.container}>
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionOverline}>
-                {leadership.overline}
-              </span>
-              <h2 className={styles.sectionTitle}>{leadership.title}</h2>
-              <p className={styles.sectionSubtitle}>{leadership.p}</p>
-            </div>
-
-            {leadership.showFounderCards && leadership.founders && (
-              <div className={styles.foundersGrid}>
-                {leadership.founders.map((founder, idx) => (
-                  <article key={founder.name} className={styles.founderCard}>
-                    <div className={styles.founderTopBar}>
-                      <span className={styles.founderRolePill}>
-                        {founder.role || (idx === 0 ? 'Founder & CEO' : 'Co-Founder & COO')}
-                      </span>
-                      <span className={styles.founderEntityLabel}>Saphelon Labs</span>
-                    </div>
-
-                    <div className={styles.founderHeader}>
-                      <FounderAvatar founder={founder} />
-                      <div className={styles.founderIdentity}>
-                        <h3 className={styles.founderName}>{founder.name}</h3>
-                        <p className={styles.founderTitle}>{founder.title}</p>
-                        {founder.qualification && (
-                          <p className={styles.founderQualification}>
-                            {founder.qualification}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    {founder.bio && (
-                      <div className={styles.founderBioWrap}>
-                        <p className={styles.founderBio}>{founder.bio}</p>
-                      </div>
-                    )}
-
-                    {founder.tags && founder.tags.length > 0 && (
-                      <div className={styles.founderTags}>
-                        {founder.tags.map((tag) => (
-                          <span key={tag} className={styles.founderTag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </article>
-                ))}
+        {leadership.showSection && (
+          <section className={styles.section}>
+            <div className={styles.container}>
+              <div className={styles.sectionHeader}>
+                <span className={styles.sectionOverline}>
+                  {leadership.overline}
+                </span>
+                <h2 className={styles.sectionTitle}>{leadership.title}</h2>
+                <p className={styles.sectionSubtitle}>{leadership.p}</p>
               </div>
-            )}
-          </div>
-        </section>
+
+              {leadership.showFounderCards && leadership.founders && (
+                <div className={styles.foundersGrid}>
+                  {leadership.founders.map((founder, idx) => (
+                    <article key={founder.name} className={styles.founderCard}>
+                      <div className={styles.founderTopBar}>
+                        <span className={styles.founderRolePill}>
+                          {founder.role || (idx === 0 ? 'Founder & CEO' : 'Co-Founder & COO')}
+                        </span>
+                        <span className={styles.founderEntityLabel}>Saphelon Labs</span>
+                      </div>
+
+                      <div className={styles.founderHeader}>
+                        <FounderAvatar founder={founder} />
+                        <div className={styles.founderIdentity}>
+                          <h3 className={styles.founderName}>{founder.name}</h3>
+                          <p className={styles.founderTitle}>{founder.title}</p>
+                          {founder.qualification && (
+                            <p className={styles.founderQualification}>
+                              {founder.qualification}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {founder.bio && (
+                        <div className={styles.founderBioWrap}>
+                          <p className={styles.founderBio}>{founder.bio}</p>
+                        </div>
+                      )}
+
+                      {founder.tags && founder.tags.length > 0 && (
+                        <div className={styles.founderTags}>
+                          {founder.tags.map((tag) => (
+                            <span key={tag} className={styles.founderTag}>
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* 7. Closing CTA Band */}
         <section className={styles.ctaSection}>

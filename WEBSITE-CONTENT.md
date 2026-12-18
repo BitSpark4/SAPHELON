@@ -249,7 +249,7 @@
 - **Body:** `We start from your process and your constraints, agree scope and acceptance criteria up front, and keep requirements, tests and decisions traceable through to handover.`
 - **Button:** `See Our Approach` → `/our-approach`
 
-### 2.6 Leadership (`LEADERSHIP — Leadership`)
+### 2.6 Leadership (`LEADERSHIP — Leadership`) *(Currently hidden via `showSection: false`)*
 - **Intro:** `SAPHELON's leadership combines deep engineering expertise, business strategy, and disciplined project delivery to build long-term customer partnerships.`
 - **Profile 1 — Rakesh Jaiswal:**
   - **Portrait:** `/images/rakesh-jaiswal.jpeg`
