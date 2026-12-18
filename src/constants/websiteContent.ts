@@ -49,10 +49,9 @@ export const BRAND: BrandConstants = {
   eyebrow: 'INDUSTRIAL TECHNOLOGY. DIGITAL SOLUTIONS.',
   location: 'Pune, Maharashtra, India',
   email: 'info@saphelon.com',
-  phone: '+91 99889 97808',
+  phone: '+91 7028242253',
   phones: [
-    { display: '+91 99889 97808', href: EXTERNAL_LINKS.phone },
-    { display: '+91 7028242253', href: EXTERNAL_LINKS.secondaryPhone },
+    { display: '+91 7028242253', href: EXTERNAL_LINKS.phone },
   ],
   website: null, // [TBD]
   address: null, // Hidden until supplied; Pune, Maharashtra, India shown currently
@@ -4037,8 +4036,8 @@ export const CONTACT_CONTENT = {
         title: 'AMC & SLA Client Support',
         sticker: 'amc' as const,
         description: 'Direct telephone desk for scheduled preventive visits, break-fix SLA tickets, and active plant maintenance support.',
-        actionLabel: '+91 99889 97808',
-        href: 'tel:+919988997808',
+        actionLabel: '+91 7028242253',
+        href: 'tel:+917028242253',
         isInternal: false,
         meta: 'Priority support for active Automation, OT/IT & CSV AMC clients',
       },

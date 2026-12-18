@@ -3,7 +3,7 @@
 > **Source of Truth (Code):** `src/constants/websiteContent.ts`  
 > **Legal Entity:** Saphelon Labs Private Limited  
 > **Location:** Pune, Maharashtra, India  
-> **Contact:** `info@saphelon.com` · `+91 99889 97808 / +91 7028242253`  
+> **Contact:** `info@saphelon.com` · `+91 7028242253`  
 > **Spelling Standard:** British / Indian English (`Organisations`, `Specialised`, `Modernisation`, `Visualise`, `Analyse`)
 
 ---
@@ -46,7 +46,7 @@
 | Eyebrow | `INDUSTRIAL TECHNOLOGY. DIGITAL SOLUTIONS.` |
 | Location | `Pune, Maharashtra, India` |
 | Email | `info@saphelon.com` |
-| Phone | `+91 99889 97808 / +91 7028242253` |
+| Phone | `+91 7028242253` |
 | Website | `null` *(pending / hidden)* |
 | Address | `null` *(hidden until supplied)* |
 | CIN | `null` *(hidden until supplied)* |
@@ -79,7 +79,7 @@
 - **Brand Column:** `SAPHELON` · `Industrial Technology, Software & AI Solutions` · `Saphelon Labs Private Limited` · `Pune, Maharashtra, India` *(GSTIN hidden until supplied)*
 - **Quick Links:** `Home` (`/`) · `About Us` (`/about`) · `Services` (`/services`) · `Industries` (`/industries`) · `Our Approach` (`/our-approach`) · `Careers` (`/careers`) · `Contact Us` (`/contact`)
 - **Our Services (4 shown + More button):** `Industrial Automation` · `IIoT & Industry 4.0` · `Artificial Intelligence` · `Software Solutions & Application Modernisation` · **[`More Services →`](/services)**
-- **Get in Touch:** `Pune, Maharashtra, India` · `info@saphelon.com` · `+91 99889 97808 / +91 7028242253` *(LinkedIn & YouTube hidden until real URLs exist)*
+- **Get in Touch:** `Pune, Maharashtra, India` · `info@saphelon.com` · `+91 7028242253` *(LinkedIn & YouTube hidden until real URLs exist)*
 - **Bottom Bar:** `© 2026 SAPHELON Labs Private Limited. All rights reserved.` · `Privacy Policy` (`/privacy-policy`) · `Terms of Use` (`/terms-of-use`)
 
 ### 0.4 Technical Glossary (`<Abbr>` Tooltips)
@@ -438,7 +438,7 @@
 ## 8. Contact Us (`/contact`)
 
 - **Split-Screen Hero (`GET IN TOUCH`):** `Let's Talk About Your Next Project.` with a `256px` animated `consultation` vector showcase and 3 floating trust pills (`24–48H Response` · `Technical Review` · `Zero-Obligation Consult`).
-- **Company:** `Saphelon Labs Private Limited` · `Pune, Maharashtra, India` · `info@saphelon.com` · `+91 99889 97808 / +91 7028242253` (`office` badge).
+- **Company:** `Saphelon Labs Private Limited` · `Pune, Maharashtra, India` · `info@saphelon.com` · `+91 7028242253` (`office` badge).
 - **What Happens Next (Connected Timeline):** `01 We Review` (`review`) · `02 We Reach Out` (`call`) · `03 We Propose` (`propose`).
 - **Helpful to Include (`checklist`):** Industry/domain, equipment/process, target improvement/AMC/validation scope, timeline/constraints.
 - **Service Dropdown Options:** `Industrial Automation` · `IIoT & Industry 4.0` · `Artificial Intelligence` · `Software Solutions & Application Modernisation` · `Control Panel Design` · `Technical Support, AMC & Validation` · `Pharmaceutical & CSV Solutions` · `Multiple / Not Sure Yet`
@@ -447,7 +447,7 @@
 - **Direct Channels & Support Strip (3 Columns):**
   - `General & Project Enquiries` (`email`): `info@saphelon.com` · *Typical 24-hour engineering response*
   - `Careers & Engineering Roles` (`careers`): `Explore open positions at our Pune lab →` (`/careers`)
-  - `AMC & SLA Client Support` (`amc`): `+91 99889 97808` · *Priority support for active Automation, OT/IT & CSV AMC clients*
+  - `AMC & SLA Client Support` (`amc`): `+91 7028242253` · *Priority support for active Automation, OT/IT & CSV AMC clients*
 
 ---
 
